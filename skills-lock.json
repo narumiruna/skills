@@ -17,17 +17,17 @@
     },
     "diagram-design": {
       "source": "cathrynlavery/diagram-design",
-      "commit": "b228c5d77794a84150fca41b22940bb316b1398d",
+      "commit": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
       "sourceType": "github",
       "skillPath": "skills/diagram-design/SKILL.md",
-      "computedHash": "186dff1f5c079a23fb994e5196f65c86a437373cc45777703b956c736cd79203"
+      "computedHash": "45fd5074301f4caaf500049f00da7e6e5fa7cdacda106e823ada264b7c44f3a5"
     },
     "modern-web-guidance": {
       "source": "GoogleChrome/modern-web-guidance",
       "sourceType": "github",
       "skillPath": "skills/modern-web-guidance/SKILL.md",
-      "computedHash": "1a97aea5d1c5abbf1b7b022ae7a2833a014627f741ba3cbd8cb6249a3ab359db",
-      "commit": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f"
+      "computedHash": "3bbe99737af239ef4acf33763f7cdf2c9695a0f9a46d07597908a264708d7002",
+      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6"
     },
     "security-audit": {
       "source": "cloudflare/security-audit-skill",

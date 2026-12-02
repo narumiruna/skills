@@ -1,23 +1,24 @@
-# Export to PNG, SVG, or PDF
+# Export to PNG / SVG
 
-Convert a diagram HTML file to SVG, PNG, or PDF. **Export only when the user asks.**
+Convert a generated diagram HTML file into a portable `.svg` and/or `.png` next to it. **Manual only — never run unprompted.**
 
 ## Trigger
 
 Load this file when:
 
-- The user invokes `/diagram-design:export-diagram <html-file>` in the upstream plugin.
-- The user asks to export, save, rasterize, convert, or download a diagram as SVG, PNG, or PDF. Typical phrasings:
+- The user invokes `/diagram-design:export-diagram <html-file>` (the plugin's slash command — defined in `commands/export-diagram.md` at the repo root).
+- The user asks in natural language to export, save, rasterize, convert, or download a diagram in `.svg` or `.png` form. Typical phrasings:
   - "export this as PNG"
   - "save as SVG"
   - "give me a PNG of that diagram"
   - "rasterize it"
   - "convert to png and svg"
-  - "export a printable PDF"
+
+The slash command is a thin wrapper that delegates here — both paths run the same procedure below.
 
 ## Scope
 
-Exports contain only the diagram (the `<svg>` node) by default. For PDF, add `--full-page` to keep the header, summary cards, and footer from the HTML.
+Both formats are **diagram-only** — just the `<svg>` node. Editorial wrappers (header, summary cards, footer in `-full` variants) are intentionally dropped: the export deliverable is the diagram itself, suitable for Figma, slides, social cards, or blog images.
 
 The SVG-only export keeps the source `<title>` and `<desc>` with the diagram. Their per-diagram and per-variant prefixed IDs keep accessible names unique when several figures share a page.
 
@@ -329,9 +330,9 @@ The helper's overflow release matters for the wide presets. `min-width` equals t
 
 ## PDF export procedure
 
-Render the original HTML with Playwright Chromium into a single-page vector PDF. Use the Python interpreter that passed the Playwright check above. Do not install Playwright or Chromium automatically.
+Render the original HTML with Playwright Chromium into a single-page vector `.pdf` so text stays selectable and lines stay sharp at any zoom level. Reuses the same Playwright detection rule above — never auto-install Playwright.
 
-Run the helper by its absolute path. If only `python` passed the check, use it instead of `python3`:
+Invoke the packaged helper by its absolute path under the resolved skill directory:
 
 ```
 python3 <skill-dir>/scripts/export_pdf.py <src.html> [<out.pdf>] [--page-size a4|a3|letter] [--full-page]
@@ -341,7 +342,7 @@ python3 <skill-dir>/scripts/export_pdf.py <src.html> [<out.pdf>] [--page-size a4
 - **`--page-size a4|a3|letter`:** Switches to print media and fits the diagram cleanly onto a landscape A4, A3, or US Letter sheet with 10 mm margins.
 - **`--full-page`:** Retains the editorial header, summary cards, and footer from `-full` variants while removing motion controls and decorative overlays. With `--page-size`, the whole layout is scaled down to fit the same sheet, so it still prints on one page.
 - **Refusals (exit 2):** Refuses missing files, gallery `assets/index.html`, files without an `<svg>`, and root `<svg>` elements lacking a nonzero finite `viewBox`.
-- **Upstream plugin only:** `/diagram-design:export-diagram` still exports SVG and PNG by default. Add `--pdf` to include PDF, or `--pdf-only` to export only PDF. Do not combine the `--svg-only`, `--png-only`, and `--pdf-only` flags.
+- **Defaults & mutual exclusion:** `/diagram-design:export-diagram` with no format flags continues to emit `.svg` + `.png` only. Pass `--pdf` to also emit `.pdf`, or `--pdf-only` to emit only `.pdf` (`--svg-only`, `--png-only`, and `--pdf-only` are mutually exclusive).
 
 ## Sizing the export
 
@@ -373,14 +374,14 @@ If the target aspect ratio doesn't match the `viewBox` aspect ratio, say so and 
 
 - **Source is `assets/index.html`** (the gallery, multiple SVGs in one file): refuse the export and ask the user which specific diagram file they meant. Don't guess.
 - **No `<svg>` block found**: the source isn't a diagram file. Tell the user; don't write anything.
-- **The user wants the surrounding HTML**: use PDF with `--full-page`, or suggest a full-page browser screenshot if they need an image.
+- **Surrounding HTML matters to the user**: they want cards/header in the image. Tell them this skill exports diagrams only, and recommend a browser-based full-page screenshot (or a separate PDF print).
 - **Source is missing fonts at runtime**: Playwright will substitute, the screenshot will look off. Check that the source HTML has the `<link href="...fonts.googleapis.com...">` tag in `<head>`. If absent, the file isn't from a current template — fix the source rather than working around it in export.
 
 ## What this command never does
 
 - Modifies the source HTML.
 - Adds export buttons or `<script>` tags. Static diagrams remain script-free; an already motion-enabled source may retain the scoped controller from [`animation.md`](animation.md), but export never injects another controller.
-- Exports SVG, PNG, or PDF automatically when it generates HTML.
+- Auto-emits `.svg` or `.png` alongside HTML generation. Manual on every call.
 - Embeds an HTML wrapper (cards, headers) into the SVG via `foreignObject`. Too fragile across renderers.
 
 The exporter preserves `@font-face` and scopes ordinary rules within block at-rules such as `@supports`, `@media`, `@layer`, and `@container` without flattening their conditions. Groups containing only keyframes or font faces are also retained, including nested groups, so references outside the group keep their definitions. Declaration-only unsupported blocks are dropped with a warning rather than aborting the export. System-font mode continues to omit custom font-face declarations. Semicolons inside parenthesized CSS functions, including unquoted data URLs, remain value text instead of ending a statement.

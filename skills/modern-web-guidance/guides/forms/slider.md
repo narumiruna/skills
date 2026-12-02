@@ -181,3 +181,4 @@ function syncSliderValue() {
   slider.style.setProperty('--control-value', slider.value);
 }
 ```
+

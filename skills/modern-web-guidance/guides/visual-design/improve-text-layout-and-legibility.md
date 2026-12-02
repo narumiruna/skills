@@ -8,7 +8,7 @@ The `text-wrap: pretty` CSS property allows you to improve the typographic quali
 
 ## Implementation
 
-### 1. **Identify text elements**:
+### 1. **Identify text elements**: 
 
 For `text-wrap: balance`, select short text blocks like headings and table headers. Avoid elements that have visible boxes such as borders or backgrounds, as this can create unexpected visually empty areas in the layout.
 
@@ -27,7 +27,7 @@ For `text-wrap: pretty`, select elements potentially containing long runs of tex
 | **Line Constraints** | Up to 6–10 lines (algorithm limit) | Best for 3 to many lines | No limit |
 | **Perf Cost** | **High**: Binary search algorithm | **Medium**: Look-back algorithm | **Low**: Standard greedy algorithm |
 
-### 2. **Apply the chosen wrapping**:
+### 2. **Apply the chosen wrapping**: 
 
 Apply `text-wrap: balance` specifically to short, multi-line elements such as headings (`h1`-`h6`), subheadings, or pullquotes.
 

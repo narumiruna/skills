@@ -110,7 +110,7 @@ If the tooltip text is particularly long, use an inner container in the tooltip 
 .tooltip-content-inner {
   max-block-size: calc(50dvb - var(--trigger-height));
   overflow-block: auto;
-}
+} 
 ```
 
 ## Best practices
@@ -168,6 +168,15 @@ Caveats when using the polyfill:
 [popover]:is(:popover-open, .\:popover-open) {
   display: block;
 }
+```
+
+The polyfill patches `querySelector`, `querySelectorAll`, `matches`, and `closest` on documents and elements to match the `.\:popover-open` class when `:popover-open` is queried, so you do not need to list both.
+
+```js
+// Good:
+const isOpen = element.matches(':popover-open');
+// Bad:
+const isOpen = element.matches(':popover-open, .\:popover-open');
 ```
 
 To prevent popovers from showing before the polyfill loads, hide them with CSS:

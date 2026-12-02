@@ -115,7 +115,7 @@ document.getElementById('action-target').addEventListener('command', (event) => 
 
   if (command === '--spin') {
     const isSpun = target.classList.toggle('is-spun');
-
+    
     // Polyfill tip: Manually update ARIA to match the new state
     source?.setAttribute('aria-pressed', isSpun);
   }
@@ -150,6 +150,15 @@ Caveats when using the polyfill:
 [popover]:is(:popover-open, .\:popover-open) {
   display: block;
 }
+```
+
+The polyfill patches `querySelector`, `querySelectorAll`, `matches`, and `closest` on documents and elements to match the `.\:popover-open` class when `:popover-open` is queried, so you do not need to list both.
+
+```js
+// Good:
+const isOpen = element.matches(':popover-open');
+// Bad:
+const isOpen = element.matches(':popover-open, .\:popover-open');
 ```
 
 To prevent popovers from showing before the polyfill loads, hide them with CSS:

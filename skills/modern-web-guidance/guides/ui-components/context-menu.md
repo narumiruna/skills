@@ -93,15 +93,15 @@ card.addEventListener('pointerup', (e) => {
 
 ### 3. Method B: Visible Menu Button (Element-Anchored)
 
-For touch users or general discovery, add a visible button that toggles the same popover. Use the `command` and `commandfor` attributes for a declarative approach. Place the popover element immediately after this `<button>`.
+For touch users or general discovery, add a visible button that toggles the same popover. Use the `command` and `commandfor` attributes for a declarative approach. Place the popover element immediately after this `<button>`. 
 
 The button must be a minimum size of 24 by 24 CSS pixels if it is positioned directly on top of interactive content. If the button is not positioned on top of interactive content, there must not be any interactive elements within a 12 pixel radius, and this must not intersect the 24 CSS pixel diameter circle of other undersized targets.
 
 For optimal discoverability, especially for people who use voice control software or have cognitive disabilities, keep the button always visible. Avoid patterns like only showing the button on hover or focus.
 
 ```html
-<button type="button"
-  command="toggle-popover"
+<button type="button" 
+  command="toggle-popover" 
   commandfor="context-menu"
   aria-haspopup="menu" aria-expanded="false"
   aria-label="Actions for item 1">
@@ -161,6 +161,15 @@ Caveats when using the polyfill:
 }
 ```
 
+The polyfill patches `querySelector`, `querySelectorAll`, `matches`, and `closest` on documents and elements to match the `.\:popover-open` class when `:popover-open` is queried, so you do not need to list both.
+
+```js
+// Good:
+const isOpen = element.matches(':popover-open');
+// Bad:
+const isOpen = element.matches(':popover-open, .\:popover-open');
+```
+
 To prevent popovers from showing before the polyfill loads, hide them with CSS:
 
 ```css
@@ -179,7 +188,7 @@ Supported by: Chrome 135 (Apr 2025), Edge 135 (Apr 2025), Firefox 144 (Oct 2025)
 If your Baseline target does not support Invoker Commands, use `popovertarget`.
 
 ```html
-<button type="button"
+<button type="button" 
   popovertarget="context-menu"
   aria-haspopup="menu" aria-expanded="false"
   aria-label="Actions for item">
@@ -193,7 +202,7 @@ Browser support for Anchor positioning: Limited availability.
 Supported by: Chrome 157 (Nov 2026), Edge 157 (Nov 2026), and Safari 27 (Sep 2026).
 Unsupported in: Firefox.
 
-If your Baseline target does not support CSS Anchor Positioning, you must manually calculate the `inset` coordinates of the popover in JavaScript. When triggered with a right click, set the insets in `openContextMenu` to the click position. When triggered by a button click, set the insets to the bottom edge of the button. This allows you to differentiate placement based on the trigger, but note that this does not handle overflow.
+If your Baseline target does not support CSS Anchor Positioning, you must manually calculate the `inset` coordinates of the popover in JavaScript. When triggered with a right click, set the insets in `openContextMenu` to the click position. When triggered by a button click, set the insets to the bottom edge of the button. This allows you to differentiate placement based on the trigger, but note that this does not handle overflow. 
 
 ```js
 const openContextMenu = (event) => {
@@ -241,7 +250,7 @@ const openContextMenu = (event) => {
     if(!'source' in ToggleEvent.prototype){
       popover.style.setAttribute('position-area', 'block-end span-inline-end')
     }
-  }
+  } 
   // ...
 };
 

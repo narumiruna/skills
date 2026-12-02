@@ -1,11 +1,4 @@
-#!/usr/bin/env -S uv run --script
-# /// script
-# requires-python = ">=3.10"
-# dependencies = [
-#     "playwright",
-# ]
-# ///
-
+#!/usr/bin/env python3
 """Export a diagram-design HTML file to a print-ready vector PDF with Playwright."""
 
 from __future__ import annotations
@@ -14,8 +7,7 @@ import argparse
 import pathlib
 import sys
 
-from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError, sync_playwright
 
 NETWORK_IDLE_TIMEOUT_MS = 15_000
 FALLBACK_SETTLE_MS = 4_000
@@ -48,15 +40,11 @@ def export_pdf(
     if not src.is_file():
         _fail(f"source file not found: {src}")
     if page_size is not None and page_size not in PAGE_SIZES:
-        _fail(
-            f"unsupported page size {page_size!r}; choose from {', '.join(sorted(PAGE_SIZES))}"
-        )
+        _fail(f"unsupported page size {page_size!r}; choose from {', '.join(sorted(PAGE_SIZES))}")
 
     resolved = src.resolve()
     if resolved.name == "index.html" and resolved.parent.name == "assets":
-        _fail(
-            "refusing to export gallery assets/index.html; specify a single diagram HTML file"
-        )
+        _fail("refusing to export gallery assets/index.html; specify a single diagram HTML file")
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
@@ -136,11 +124,7 @@ def export_pdf(
                             svg.style.setProperty('display', 'block', 'important');
                             document.body.appendChild(svg);
                         }""",
-                        {
-                            "sheetW": sheet_w,
-                            "sheetH": sheet_h,
-                            "marginMm": PAGE_MARGIN_MM,
-                        },
+                        {"sheetW": sheet_w, "sheetH": sheet_h, "marginMm": PAGE_MARGIN_MM},
                     )
                 else:
                     sheet_w, sheet_h = PAGE_SIZES[page_size]
@@ -166,11 +150,7 @@ def export_pdf(
                             root.style.zoom = String(Math.floor(scale * 1000) / 1000);
                             root.style.margin = '0 auto';
                         }""",
-                        {
-                            "sheetW": sheet_w,
-                            "sheetH": sheet_h,
-                            "marginMm": PAGE_MARGIN_MM,
-                        },
+                        {"sheetW": sheet_w, "sheetH": sheet_h, "marginMm": PAGE_MARGIN_MM},
                     )
                 width, height = PAGE_SIZES[page_size]
                 page.pdf(
@@ -178,10 +158,7 @@ def export_pdf(
                     width=width,
                     height=height,
                     print_background=True,
-                    margin={
-                        side: f"{PAGE_MARGIN_MM}mm"
-                        for side in ("top", "right", "bottom", "left")
-                    },
+                    margin={side: f"{PAGE_MARGIN_MM}mm" for side in ("top", "right", "bottom", "left")},
                 )
             elif full_page:
                 page.emulate_media(media="screen")
@@ -257,13 +234,7 @@ def export_pdf(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("src", type=pathlib.Path, help="diagram HTML input")
-    parser.add_argument(
-        "out",
-        nargs="?",
-        type=pathlib.Path,
-        default=None,
-        help="PDF output (default: <src>.pdf)",
-    )
+    parser.add_argument("out", nargs="?", type=pathlib.Path, default=None, help="PDF output (default: <src>.pdf)")
     parser.add_argument(
         "--page-size",
         choices=sorted(PAGE_SIZES),

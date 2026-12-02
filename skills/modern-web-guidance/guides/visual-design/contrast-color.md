@@ -87,7 +87,7 @@ Supported by: Chrome 4 (Jan 2010), Edge 15 (Apr 2017), Firefox 49 (Sep 2016), Sa
   -webkit-text-stroke: 4px black;
 }
 ```
-
+  
 #### Option 2: Text Stroke with `paint-order` to preserve letterforms
 
 Baseline status for paint-order: Widely available. It's been Baseline since 2024-03-22.

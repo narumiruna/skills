@@ -247,3 +247,4 @@ See `motion` (via `npx -y modern-web-guidance@latest retrieve "motion"`). For re
 
 ## 11. Generated content
 See `accessible-generated-content` (via `npx -y modern-web-guidance@latest retrieve "accessible-generated-content"`) for adding decorative or supplementary content with CSS without breaking screen readers or copy-paste.
+
