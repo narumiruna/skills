@@ -10,10 +10,13 @@ For a request to execute a plan, use `execute-plans`, which opens a PR by defaul
 Do not infer implementation or publication permission from a request to draft, revise, or track a plan.
 
 Save a drafted plan to a file unless the user requests chat-only output.
-Default to `~/.agents/plans/<repo>/` in the user's home directory and update the plan in place during authorized execution.
-`<repo>` is the basename of the repository root directory.
+Save new plans directly in `/tmp/plans/` as `.md` files by default, without repository subdirectories.
+Create `/tmp/plans/` with mode `0700` and use it only if it is a directory owned by the current user, has mode `0700`, and is not a symlink.
+The system can clear `/tmp`; use a persistent path if the user requests one.
+Update saved plans in place during authorized execution.
 Use `<type>_<scope>_<topic>.md`, where `type` describes the work, such as `feat`, `fix`, `refactor`, or `docs`.
 The scope is optional; use a module, package, or skill name when useful, or omit it and use `<type>_<topic>.md`.
+If a different plan already uses the filename, choose a more specific scope or topic.
 Do not use placeholder scopes such as `general` or `misc`.
 Separate fields with underscores and use concise lowercase kebab-case within each field; do not include dates in the filename.
 
