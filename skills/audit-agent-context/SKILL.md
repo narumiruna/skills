@@ -53,7 +53,7 @@ For a read-only request, report proposed changes without applying them.
 - Apply the recorded prune rule only when the evaluation is valid, then remove the in-scope text it excludes.
 - Turn recurring failures into tests or lints if the repository permits it and the failures are mechanically detectable.
 - Create a new temporary directory with `mktemp -d /tmp/skill-audit-agent-context.XXXXXXXX` for each audit.
-- Write the audit results to `report.md` in that directory, even if the evaluation is skipped or blocked.
+- Save a Markdown report in that directory, even if the evaluation is skipped or blocked.
   - If the evaluation ran, include scores for each task and condition, which guidance was never opened, where extra text helped or hurt, and what changed.
   - If the evaluation is blocked, explain what is missing and leave the untested candidate guidance intact.
-- Summarize the results in your response and give the absolute path to `report.md`.
+- Summarize the results in your response and give the absolute path to the report.
