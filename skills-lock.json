@@ -15,13 +15,6 @@
       "computedHash": "63f55b279f1298d3cabe91999063920cdc2a2f16a671cb8fbd87ddecc7fde216",
       "commit": "792440e8a560a4a3f63748cdee70491ecd412982"
     },
-    "diagram-design": {
-      "source": "cathrynlavery/diagram-design",
-      "commit": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6",
-      "sourceType": "github",
-      "skillPath": "skills/diagram-design/SKILL.md",
-      "computedHash": "45fd5074301f4caaf500049f00da7e6e5fa7cdacda106e823ada264b7c44f3a5"
-    },
     "modern-web-guidance": {
       "source": "GoogleChrome/modern-web-guidance",
       "sourceType": "github",
