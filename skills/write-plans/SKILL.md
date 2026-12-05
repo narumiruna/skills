@@ -37,17 +37,18 @@ Include `Rollback / Recovery` for production data, migrations, infrastructure, r
 ## Tasks
 
 Use dependency-ordered Markdown checkboxes that each name one action, its object, expected result, and acceptance evidence.
-Limit tasks and finite completion checks to work the agent can perform with available tools, safely prepared dependencies, and granted authorization.
+Use checkboxes in `Plan` and `Completion Checklist` only for work the agent can perform with available tools, safely prepared dependencies, and granted authorization.
 Keep checks in scope when the agent can safely prepare their environment; do not classify work by test type alone.
 Turn material unknowns into early discovery tasks.
-Keep dependent tasks blocked when a missing external prerequisite prevents safe implementation.
+If an external prerequisite prevents the agent from proceeding safely, mark the dependent agent task as blocked and name the handoff item it depends on.
 
 ## External Handoff
 
-Record work the agent cannot perform in the optional `External Handoff` section using the template's bullet format.
+Put actions that require human intervention or are otherwise outside the agent's capabilities or authorization in `External Handoff`, using the template's bullets instead of checkboxes.
 This includes human-operated physical-device tests, subjective visual or usability acceptance, unavailable platform or native UI checks, account-owner actions such as MFA and credential setup, unauthorized external or costly operations, and external approvals or upstream dependencies.
 Create agent tasks to prepare available evidence, such as before/after captures for visual review, and the handoff, not to wait for another actor.
-Do not require user acceptance merely to close the coding plan; preserve acceptance requirements explicitly imposed by the user or higher-priority instructions, even when they block completion.
+Record acceptance explicitly required by the user or higher-priority instructions as an external gate, even when it blocks completion.
+Do not add a user acceptance gate merely to close the coding plan.
 External handoff does not authorize external writes, costly operations, or requests for secrets in chat.
 
 ## Present the Plan
