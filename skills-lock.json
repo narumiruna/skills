@@ -20,13 +20,6 @@
       "skillPath": "skills/security-audit/SKILL.md",
       "source": "cloudflare/security-audit-skill",
       "sourceType": "github"
-    },
-    "sentry-cli": {
-      "computedHash": "5c6f7fc49b0b9e6b738dd2b655fbf626e693ca7bfaea028f9ec3a7b8def3f1f3",
-      "source": "cli.sentry.dev",
-      "sourceType": "well-known",
-      "sourceUrl": "https://cli.sentry.dev",
-      "wellKnownDigest": "sha256:2a5358c998b2b6365804bcb6f98b5fbe60d1ce0c43416bea97428046d7e2cd71"
     }
   },
   "version": 2
