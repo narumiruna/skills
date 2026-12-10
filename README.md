@@ -241,9 +241,6 @@ External skills recorded in [`skills-lock.json`](skills-lock.json):
 | `modern-web-guidance` | [GoogleChrome/modern-web-guidance][googlechrome-skills] |
 | `security-audit` | [cloudflare/security-audit-skill][cloudflare-skills] |
 
-This repository no longer bundles the `sentry-cli` skill. Separately installed
-copies of the skill and the [Sentry CLI](https://cli.sentry.dev/) are unaffected.
-
 [googlechrome-skills]: https://github.com/GoogleChrome/modern-web-guidance
 [cloudflare-skills]: https://github.com/cloudflare/security-audit-skill
 
