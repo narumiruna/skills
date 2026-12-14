@@ -135,7 +135,7 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `execute-plans` | Executing a plan identified in the current conversation on a focused branch and opening a PR by default after required local checks pass. Use `write-plans` to draft or track plans. |
 | `give-language-feedback` | Proactive, one-sentence grammar or wording feedback in any language alongside the main task, without requiring a language-help request. |
 | `improve-agent-harnesses` | Testing and automatically applying measured improvements to skills under `~/.agents/skills/`, including itself, on request or after a reproducible skill failure. |
-| `lean-find-bugs` | Finding and proving bugs in a file or directory (default: the current working directory). Report a defect only if `lean-verify` checks a Lean 4 counterexample and the original program reproduces it. |
+| `lean-find-bugs` | Finding internal contradictions in a file or directory (default: the current working directory). Derive both sides from the code itself and report only conflicts proved with `lean-verify` in Lean 4 and reproduced in the original program. |
 | `lean-verify` | Mathematical proof requests, even without an explicit Lean request, and formal verification of claims such as program properties and algorithm correctness. For ordinary proof requests, check with Lean when an existing setup is sufficient. |
 | `propose-ranked-options` | Explicitly requesting improvement proposals for a target, such as naming, code refactoring, or UI/UX, ranked by a total score out of 100. |
 | `prune-code-comments` | Auditing and pruning source comments, tracking workarounds as issues, moving decisions to ADRs, and preventing new comments with a lint baseline. |
