@@ -1,52 +1,62 @@
 ---
 name: lean-find-bugs
-description: Use when asked to find and prove bugs or report only proven defects in a file, directory, or codebase, even if verification tools are unavailable. Discover the claims to check. Require both a Lean 4 counterexample and reproduction in the original program; execution alone never qualifies. Skip ordinary code review and use lean-verify directly for a supplied claim.
-compatibility: Confirming a defect requires the lean-verify skill, Lean 4 with Lake, and a way to run the target code in isolation.
+description: Find and prove internal contradictions in a file, directory, or codebase. Use when asked where code contradicts itself, within a branch or across functions, without needing an external specification. Report only conflicts proved in Lean 4 and reproduced in the original program. Skip ordinary code review and use lean-verify directly for a supplied claim.
+compatibility: Confirming a contradiction requires the lean-verify skill, Lean 4 with Lake, and a way to run the target code in isolation.
 ---
 
-# Find Bugs with Lean 4
+# Find Internal Contradictions in Code
 
-Report a defect only when a checked Lean counterexample and an execution of the original program demonstrate the **same contract violation**.
-Do not present unconfirmed candidates, even in progress updates.
-Do not modify the target project or apply fixes.
+Ask **what does the program itself require to be true, and where does its own logic make that false?**
+Derive both sides from executable code, not from documentation, names, or guesses about intended behavior.
+Keep the target project unchanged and omit unconfirmed candidates from progress updates and findings.
 
-## Inventory the scope
+## Set the scope
 
-1. Resolve the requested file or directory relative to the current working directory.
-   With no path, start at the current working directory, not the Git root.
-   If an explicit path is missing or unreadable, report the error instead of falling back to a wider search.
-2. Inventory source files recursively before selecting candidates, including untracked code, not just a diff.
-   By default, exclude third-party dependencies, generated files, build outputs, and caches.
-   Track which files were inventoried, examined, or skipped so a partial review is visible.
-3. Trace entry points, callers, and state changes to find potential violations of boundaries, invariants, or error handling.
-   Prioritize reachable paths with the greatest impact and continue after the first confirmed defect.
+- Resolve the requested file or directory from the current working directory.
+  Default to that directory, not the Git root.
+  If the supplied path is missing or unreadable, report the error and stop.
+- Inventory source files recursively, including untracked files and code outside the diff.
+  Exclude third-party dependencies, generated files, build outputs, and caches by default.
+  Distinguish files examined from those merely listed or skipped.
+- Trace control flow, data flow, and state changes across callers and callees.
+  Prioritize high-impact reachable paths and continue after the first finding.
 
-## Check each candidate
+## Trace both sides of the conflict
 
-1. Establish the expected behavior independently of the suspect logic from a specification, API contract, test, or caller requirement.
-   Discard candidates with ambiguous expectations or no reachable trigger.
-   Record the source hashes and reduce the trigger to a small input, initial state, and any relevant environment or event sequence.
-2. Load `lean-verify` and follow its workspace and proof checks outside the target project, normally in `~/.agents/lean`.
-   Define the contract separately from the implementation model and map each relevant operation to the source, including numeric limits, errors, and state effects.
-   Prove that the concrete trigger satisfies the preconditions and that the modeled result violates the contract.
-   Do not assume the disputed result or hard-code it in place of the implementation.
-3. Run `lake build`, check the proof file directly with `lake env lean`, and inspect `#print axioms` for the final theorem as required by `lean-verify`.
+Identify what one operation establishes and what another requires of that same value or state.
+Show why the two must agree: a branch reaches an assertion, a producer feeds a consumer that assumes its output is valid, or a state transition breaks an invariant the next operation relies on.
+
+For example, `if (n <= 10) assert(n < 10)` reaches a failing assertion at `n = 10`.
+Two unrelated functions using `< 10` and `<= 10` are not evidence of a contradiction.
+Check for different domains, modes, intervening mutations, conversions, and deliberate rejection paths before treating a difference as a conflict.
+
+Record both source locations and hashes.
+Reduce the trigger to the essential input, initial state, environment, and event order.
+
+## Prove and reproduce the same conflict
+
+1. **Prove a reachable counterexample.** Load `lean-verify` and use its workspace outside the target project, normally `~/.agents/lean`.
+   Model both operations and the path connecting them, including relevant numeric limits, errors, and state changes.
+   Prove that a concrete trigger reaches the check and violates the condition the code requires there.
+   For the example, prove `n ≤ 10 ∧ ¬ (n < 10)` at `n = 10`, not that the two comparisons always disagree.
+   Do not assume contradictory premises, hard-code the outcome, or treat an unreachable branch alone as a reproduced defect.
+2. **Check the proof.** Run `lake build`, check the proof file with `lake env lean`, and inspect `#print axioms` for the final theorem.
    Reject incomplete proofs, `sorry`, `admit`, and unapproved axioms, including those in dependencies.
-   A failed proof, `#eval`, or successful build alone is not evidence of a defect.
-4. In an isolated, non-destructive environment, run the unchanged original entry point with the same trigger and capture its actual result.
-   A harness may supply inputs and observe outputs, but must not replace the logic under review.
-   Check that the source hashes still match and that the observed result matches the modeled violation, not just any failure.
-   If the source changed, repeat both checks on one revision or omit the finding.
+   Neither `#eval` nor a successful build alone establishes the claim.
+3. **Replay the trigger.** Run the unchanged entry point in an isolated, non-destructive environment.
+   A harness may supply inputs and observe results, but must not replace the logic under investigation.
+   Confirm the same conflict, not just any failure.
+   If the source hashes changed, repeat both checks on one revision or omit the finding.
 
-If a required skill, tool, or safe execution environment is unavailable, report the verification limitation without weakening either check or listing unverified suspicions.
+## Report confirmed contradictions
 
-## Report
+Report only conflicts that passed both Lean verification and replay.
+Group findings by cause, order them by impact, and include:
 
-- Order confirmed defects by impact and group repeated instances of the same cause.
-  Include the file and line, source hashes, contract and its basis, minimal trigger, expected and observed behavior, and impact.
-  Give a self-contained reproduction command or include the harness it needs.
-  Provide the Lean theorem, absolute proof path, versions, check commands and results, axiom dependencies, and any gap between the model and the source.
-  Distinguish the proof about the model from the observed execution; neither proves general equivalence.
-- If none qualify, say that no defect passed both Lean verification and reproduction in the original program.
-  Do not claim the code is correct.
-- Summarize coverage, exclusions, unfinished areas, and blockers separately from findings.
+- **Conflict:** both file and line references, source hashes, what each side establishes or requires, why they must agree, and the observed impact.
+- **Lean proof:** theorem, absolute proof path, versions, check commands and results, axiom dependencies, and differences between the model and source.
+- **Reproduction:** minimal trigger, observed behavior, runnable command, and any required harness.
+
+The evidence establishes a conflict, not which side should change or whether the model matches the program for every input.
+If nothing qualifies, say that no internal contradiction passed both checks, not that the program is consistent.
+Report coverage, exclusions, unfinished work, and verification blockers separately.
