@@ -1,6 +1,6 @@
 ---
 name: propose-ranked-options
-description: Use only on explicit invocation to propose and rank improvements for a target, such as better names, code refactors, or UI/UX changes.
+description: Use only on explicit invocation to propose and rank improvements such as better names, code refactors, or UI/UX changes. Show the differences with examples, diagrams, or interactive HTML previews when helpful.
 disable-model-invocation: true
 ---
 
@@ -46,3 +46,25 @@ disable-model-invocation: true
 3.  Sort the rows by total score from highest to lowest.
     If totals tie, prefer the higher score on the most important criterion.
     Check the totals and sort order before you send the table.
+
+## Show the differences
+
+Honor the user's requested format.
+Otherwise, choose how to supplement the ranking table based on what could change the user's decision:
+
+- When trying the options would help the user choose, create an interactive HTML preview without waiting for a request.
+  Let the user try a core workflow or change inputs to see how a system responds.
+- Use an HTML mockup to compare layouts or visual hierarchy.
+- Use Mermaid to show dependencies, data flow, or the order of events.
+- Use code snippets or diffs to show implementation differences.
+- Use prose and the table alone when they make the tradeoffs clear.
+
+For HTML previews:
+
+1. Create a standalone local file separate from the target and link to it in the response.
+   Use the proposal names from the table and let the user switch between options or view them side by side.
+2. Use the same scenario and sample data for each option.
+   Simulate actions and their effects without calling live services.
+3. Open the preview and check each option against the same scenario.
+   Fix and recheck issues until the user can compare the key differences.
+   If you cannot run the preview, state what remains unverified.
