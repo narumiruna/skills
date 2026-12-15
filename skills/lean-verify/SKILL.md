@@ -26,9 +26,10 @@ Verify the intended claim, not only a simpler replacement that Lean can prove.
 
 ## Prepare the Workspace
 
-1. Read [installation and project setup](references/installation.md) before installing tools, initializing a project, or changing dependencies.
-2. Use `~/.agents/lean` as the persistent Lean 4 project unless the user specifies another location under `~/.agents/`.
-3. Keep verification artifacts outside the target repository unless the user requests integration there.
+1. Use `<initial-cwd>/lean/` as the verification workspace, where `<initial-cwd>` is the working directory at task start.
+   Resolve this path once and keep it fixed regardless of the repository root, target path, or later directory changes.
+2. Read [installation and project setup](references/installation.md) before installing tools, initializing a project, or changing dependencies.
+3. Keep the Lean 4 project and verification artifacts in that workspace.
 4. Reuse existing proofs and dependencies without overwriting unrelated work.
 5. Choose a unique Lean module and namespace for each task, such as `Verifier/TaskName.lean` and `Verifier.TaskName` in a newly initialized project.
    - For an existing project, follow its library layout instead.
