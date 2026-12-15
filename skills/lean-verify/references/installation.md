@@ -39,9 +39,10 @@ For Windows or other platform-specific installation, follow the upstream elan in
 
 ## Initialize or Reuse the Project
 
-These steps use the default workspace; substitute the user's chosen path when one was specified.
+Set `workspace="$PWD/lean"` once in `<initial-cwd>`, before changing directories.
+Reuse that absolute path in later shells.
 
-1. Inspect `~/.agents/lean` before writing there.
+1. Inspect `"$workspace"` before writing there.
    - If it contains a `lean-toolchain` and either `lakefile.toml` or `lakefile.lean`, inspect and reuse that project.
    - If it contains unrelated files or an incomplete project, stop and resolve the layout with the user rather than overwriting or reinitializing it.
    - Initialize only when the directory is absent or confirmed empty.
@@ -50,7 +51,7 @@ These steps use the default workspace; substitute the user's chosen path when on
    - For a new core/Std-only project, prefer a suitable installed toolchain; use a stable Lean 4 release if none is available.
    - When using a library, select a compatible revision first and inspect its `lean-toolchain`, Lake configuration, and transitive dependency pins at that revision.
    - Do not combine independently selected latest revisions and assume they are compatible.
-3. Create the directory with `mkdir -p "$HOME/.agents/lean"`, then run `cd "$HOME/.agents/lean"`.
+3. Run `mkdir -p "$workspace" && cd "$workspace"` to create the directory if needed and enter it.
 4. Run `lake +<toolchain> init verifier lib`, replacing `<toolchain>` with the selected full toolchain ID.
    - For example, an installed `leanprover/lean4:v4.35.0` can be selected with `lake +leanprover/lean4:v4.35.0 init verifier lib`.
    - This creates a library project with a `Verifier` root module and records the toolchain in `lean-toolchain`.
