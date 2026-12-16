@@ -1,7 +1,11 @@
 ---
 name: terminal-browser
-description: A real browser running inside the terminal. It splits the human's terminal pane automatically, so you can show a website side by side with the conversation, render HTML to visualize something, and drive whatever tab is open — snapshot, click, fill, eval — with the `terminal-browser action` subcommand.
+description: A real browser running inside the terminal. It splits the human's terminal pane automatically, so you can show a website side by side with the conversation, render HTML to visualize something, and drive whatever tab is open — snapshot, click, fill, eval — with the `terminal-browser action` subcommand. If another terminal-browser skill is listed from a shared skills directory, use this one instead.
 ---
+
+When using the `terminal-browser` cli, run it with escalated permissions. The sandbox
+blocks commands terminal-browser needs internally to determine the terminal pane
+this codex TUI is being ran from, so that it can split relative to the currently opened terminal pane
 
 `terminal-browser open <url>` puts a browser in a terminal pane. On its own it
 takes over the current pane. `--split right` (or `down`, `left`, `up`) opens a
@@ -46,9 +50,6 @@ Usage: terminal-browser [url] [options]
   upgrade              Upgrade to the latest release
   new-tab              Open a tab here, and a browser too if there is none
   clear-browsing-data  Clear cookies, site data and cache, like a browser's Clear browsing data
-  apps                 Lists registered terminal-browser apps
-  register-app         Register a terminal-browser application
-  unregister-app       Unregister a terminal-browser application
   shutdown             Stop the daemon
   config               Get and set settings and shortcuts
   action               Use the open browser through the agent-browser CLI
@@ -73,10 +74,7 @@ Options:
                         proxy the result back to the local terminal-browser instance
   --allow-clipboard-read
                         Lets websites read from clipboard.
-  --transparent         [placeholder copy: Let the terminal show through pages that do not paint
-                        a background. Persist it with terminal-browser config set window.transparent on]
-  --no-merge            Do not open the terminal-browser instance as a tab in a neighbor terminal-browser
-
+  --transparent         Draw websites with no background colors as transparent pixels
 
 Examples:
   terminal-browser open localhost:3000
@@ -150,30 +148,6 @@ Options:
 Examples:
   terminal-browser clear-browsing-data
   terminal-browser clear-browsing-data --yes --cookies
-```
-
-```
-$ terminal-browser apps --help
-Usage: terminal-browser apps [--json]
-
-Lists the id, name, and binary path of registered terminal-browser apps. Apps can be registered
-using terminal-browser register-app. If an app is registered it can be opened through the terminal-browser
-new tab command palette after searching for its name.
-```
-
-```
-$ terminal-browser register-app --help
-Usage: terminal-browser register-app --name <name> --bin <path> [--id <id>] [--args "…"]
-
-Registers metadata for a terminal-browser application to ~/.local/share/terminal-browser-interop/apps/<id>.json. This enables functionality
-when a user is using terminal-browser, and lets other applications discover terminal-browser apps.
-```
-
-```
-$ terminal-browser unregister-app --help
-Usage: terminal-browser unregister-app <id>
-
-Remove application metadata from ~/.local/share/terminal-browser-interop/apps/<id>.json.
 ```
 
 ```
