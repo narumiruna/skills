@@ -1,6 +1,6 @@
 ---
 name: create-docs
-description: Create a new architecture decision record (ADR), request for comments (RFC), product requirements document (PRD), project README, glossary, contributor guide (CONTRIBUTING.md), issue draft, or pull request draft from a Markdown template. Use only when the target document does not already exist. Do not use to revise or review an existing document.
+description: Create a new architecture decision record (ADR), request for comments (RFC), product requirements document (PRD), project README, glossary, contributor guide (CONTRIBUTING.md), Jira Task draft, issue draft, or pull request draft from a Markdown template. Use only when the target document does not already exist. Do not use to revise or review an existing document.
 ---
 
 # Create Docs
@@ -17,7 +17,8 @@ Use the document type the user requests, or choose one by the outcome they need.
 | Explain what a project or package does and help a reader get started | [README](assets/readme.md) | `README.md` at the project or package root |
 | Define shared project terms and distinguish similar concepts | [Glossary](assets/glossary.md) | `GLOSSARY.md` at the project or package root |
 | Explain how to report issues, verify changes, and contribute | [Contributor guide](assets/contributing.md) | `CONTRIBUTING.md` at the repository root |
-| Report a problem, request a change, or track work | [Issue](assets/issue.md) | Draft in chat |
+| Draft a Jira Task with a clear purpose and acceptance criteria | [Jira Task](assets/jira-task.md) | Draft in chat |
+| Report a problem, request a change, or track work in a general issue | [Issue](assets/issue.md) | Draft in chat |
 | Explain a change and how you verified it for reviewers | [Pull request](assets/pull-request.md) | Draft in chat |
 
 Use `write-plans` for an implementation task list and `write-agents-md` for agent instructions instead.
