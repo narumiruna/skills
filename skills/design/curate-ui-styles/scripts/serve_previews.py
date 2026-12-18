@@ -2,20 +2,21 @@
 # requires-python = ">=3.10"
 # dependencies = []
 # ///
-"""Serve one UI style interview and collect its A/B/C answers on loopback."""
+"""Serve an interview on loopback with 3 to 5 choices per question."""
 
 import argparse
-from http import server as http_server
 import json
 import pathlib
 import re
 import tempfile
 import threading
 import time
+from http import server as http_server
+from typing import NamedTuple
 
 HOST = "127.0.0.1"
 PREVIEW_NAME = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\.html")
-CHOICES = ("A", "B", "C")
+CHOICES_BY_COUNT = {str(n): tuple("ABCDE"[:n]) for n in (3, 4, 5)}
 WAIT_SECONDS = 180
 ASSETS = pathlib.Path(__file__).resolve().parent.parent / "assets"
 VIEWER_POLICY = (
@@ -65,10 +66,29 @@ def _write_state(path: pathlib.Path, value: str) -> None:
             temporary.unlink(missing_ok=True)
 
 
-def _current(directory: pathlib.Path) -> tuple[str, str] | None:
-    mode, _, name = _read_state(directory / ".current-preview").partition(" ")
-    if mode in ("question", "review") and _valid_preview(directory, name):
-        return mode, name
+class Preview(NamedTuple):
+    mode: str
+    name: str
+    choices: tuple[str, ...]
+
+
+def _current(directory: pathlib.Path) -> Preview | None:
+    mode, _, rest = _read_state(directory / ".current-preview").partition(" ")
+    name, _, count = rest.partition(" ")
+    if not _valid_preview(directory, name):
+        return None
+    if mode == "review":
+        return Preview(mode, name, ())
+    # Older question files stored only the mode and filename.
+    if mode == "question" and (choices := CHOICES_BY_COUNT.get(count or "3")):
+        return Preview(mode, name, choices)
+    return None
+
+
+def _active_question(directory: pathlib.Path, name: str) -> Preview | None:
+    current = _current(directory)
+    if current and current.mode == "question" and current.name == name:
+        return current
     return None
 
 
@@ -76,12 +96,12 @@ def _answer_path(directory: pathlib.Path, name: str) -> pathlib.Path:
     return directory / f".{name}.answer"
 
 
-def _wait_for_answer(directory: pathlib.Path, name: str) -> bool:
+def _wait_for_answer(directory: pathlib.Path, question: Preview) -> bool:
     """Print the answer for exactly this question, or return false on timeout."""
     deadline = time.monotonic() + WAIT_SECONDS
     while True:
-        answer = _read_state(_answer_path(directory, name))
-        if answer in CHOICES:
+        answer = _read_state(_answer_path(directory, question.name))
+        if answer in question.choices:
             print(answer)
             return True
         remaining = deadline - time.monotonic()
@@ -130,14 +150,18 @@ def serve(directory: pathlib.Path) -> None:
                 payload = json.loads(self.rfile.read(length))
                 name = payload["preview"]
                 choice = payload["choice"]
-                if not isinstance(name, str) or choice not in CHOICES:
-                    raise ValueError("invalid answer")
+                if not isinstance(name, str) or not isinstance(choice, str):
+                    raise TypeError("invalid answer")
             except (ValueError, TypeError, KeyError):
                 self.send_error(400)
                 return
             with answer_lock:
-                if _current(directory) != ("question", name):
+                current = _active_question(directory, name)
+                if not current:
                     self.send_error(409, "This question is no longer active")
+                    return
+                if choice not in current.choices:
+                    self.send_error(400, "Choose one of the displayed options")
                     return
                 path = _answer_path(directory, name)
                 if path.exists() or path.is_symlink():
@@ -168,12 +192,12 @@ def serve(directory: pathlib.Path) -> None:
                 current = _current(directory)
                 state = None
                 if current:
-                    mode, name = current
-                    answer = _read_state(_answer_path(directory, name))
+                    answer = _read_state(_answer_path(directory, current.name))
                     state = {
-                        "mode": mode,
-                        "preview": name,
-                        "answer": answer if answer in CHOICES else None,
+                        "mode": current.mode,
+                        "preview": current.name,
+                        "choices": current.choices,
+                        "answer": answer if answer in current.choices else None,
                     }
                 self._send(200, json.dumps(state).encode("ascii"), "application/json")
             elif route.startswith("/") and _valid_preview(directory, route[1:]):
@@ -216,7 +240,7 @@ def main() -> int:
     )
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument(
-        "--show-question", metavar="HTML", help="show an A/B/C question"
+        "--show-question", metavar="HTML", help="show a question preview"
     )
     actions.add_argument(
         "--show-review", metavar="HTML", help="show a read-only review"
@@ -224,10 +248,20 @@ def main() -> int:
     actions.add_argument(
         "--wait-for-answer",
         metavar="HTML",
-        help="print A/B/C, or exit 3 after 180 seconds",
+        help="print the selected letter, or exit 3 after 180 seconds",
     )
-    parser.epilog = "Without an option, open the printed URL. Press Ctrl+C to stop."
+    parser.add_argument(
+        "--choices",
+        choices=CHOICES_BY_COUNT,
+        help="number of options for --show-question (default: 3 for new questions)",
+    )
+    parser.epilog = (
+        "Without an option, open the printed URL. Press Ctrl+C to stop. "
+        "Example: %(prog)s previews --show-question 01-main-style.html --choices 5"
+    )
     args = parser.parse_args()
+    if args.choices is not None and args.show_question is None:
+        parser.error("--choices requires --show-question")
     try:
         directory = args.preview_dir.resolve(strict=True)
     except (OSError, RuntimeError):
@@ -237,9 +271,10 @@ def main() -> int:
     try:
         if args.wait_for_answer is not None:
             name = args.wait_for_answer
-            if _current(directory) != ("question", name):
+            current = _active_question(directory, name)
+            if not current:
                 parser.error("show this question before waiting for its answer")
-            return 0 if _wait_for_answer(directory, name) else 3
+            return 0 if _wait_for_answer(directory, current) else 3
         for mode, name in (
             ("question", args.show_question),
             ("review", args.show_review),
@@ -249,7 +284,15 @@ def main() -> int:
                     parser.error(
                         "provide the filename of an existing preview HTML, not a path"
                     )
-                _write_state(directory / ".current-preview", f"{mode} {name}")
+                state = f"{mode} {name}"
+                if mode == "question":
+                    current = _active_question(directory, name)
+                    if current:
+                        if args.choices and len(current.choices) != int(args.choices):
+                            parser.error("use a new filename when changing the options")
+                        return 0
+                    state += f" {args.choices or '3'}"
+                _write_state(directory / ".current-preview", state)
                 return 0
         serve(directory)
     except KeyboardInterrupt:
