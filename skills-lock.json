@@ -8,15 +8,15 @@
       "sourceType": "github"
     },
     "modern-web-guidance": {
-      "commit": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
-      "computedHash": "3bbe99737af239ef4acf33763f7cdf2c9695a0f9a46d07597908a264708d7002",
+      "commit": "f86bda736bdb4cf7391e097b74adb0c2c8b700d0",
+      "computedHash": "cea4e1fd92b904de76fde0c8509b57ee371872d132aedcf67ba343579371d5f9",
       "skillPath": "skills/modern-web-guidance/SKILL.md",
       "source": "GoogleChrome/modern-web-guidance",
       "sourceType": "github"
     },
     "security-audit": {
-      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
-      "computedHash": "8513eb3b2c39b8d05ef4f47b32ef4d18280b93a5efb91d8df6272f7435034af5",
+      "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "computedHash": "df23e2827245d1e3128c698319ab88fbda0837053ba5d91ef08df8e4bb3211f7",
       "skillPath": "skills/security-audit/SKILL.md",
       "source": "cloudflare/security-audit-skill",
       "sourceType": "github"
