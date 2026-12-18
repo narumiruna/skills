@@ -1,6 +1,6 @@
 ---
 name: create-docs
-description: Create a new architecture decision record (ADR), request for comments (RFC), product requirements document (PRD), project README, glossary, contributor guide (CONTRIBUTING.md), Jira Task draft, issue draft, or pull request draft from a Markdown template. Use only when the target document does not already exist. Do not use to revise or review an existing document.
+description: Create a new system architecture overview (ARCHITECTURE.md), architecture decision record (ADR), request for comments (RFC), product requirements document (PRD), project README, glossary, contributor guide (CONTRIBUTING.md), Jira Task draft, issue draft, or pull request draft from a Markdown template. Use only when the target document does not already exist. Do not use to revise or review an existing document.
 ---
 
 # Create Docs
@@ -11,6 +11,7 @@ Use the document type the user requests, or choose one by the outcome they need.
 
 | Outcome | Template | Default output if the project has no convention |
 | --- | --- | --- |
+| Explain how the current system is organized and how its components interact | [Architecture overview](assets/architecture.md) | `ARCHITECTURE.md` at the project or package root |
 | Preserve a specific architecture decision and why it was made | [ADR](assets/adr.md) | `docs/decisions/NNNN-title-with-dashes.md` |
 | Propose a change and ask reviewers for feedback | [RFC](assets/rfc.md) | `docs/rfc/<topic>.md` |
 | Define a user problem, product requirements, and how to verify them | [PRD](assets/prd.md) | `docs/prd/<topic>.md` |
