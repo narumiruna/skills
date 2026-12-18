@@ -1,9 +1,13 @@
 ---
 name: write-roadmap
-description: Create, revise, review, or track concise, outcome-oriented product and system roadmaps with phased milestone checkboxes and evidence-based progress, and delete them when complete; use write-plans for executable task planning and implementation tracking.
+description: Deprecated internal reference for creating, revising, reviewing, and tracking strategic roadmaps and deleting them when complete.
+metadata:
+  internal: true
 ---
 
-# Writing Roadmaps
+# Writing Roadmaps (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 A roadmap expresses strategic direction and sequencing, not a promise of delivery dates or an implementation checklist.
 Creating or revising a roadmap authorizes changes to the roadmap artifact only, not implementation of its initiatives.

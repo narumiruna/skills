@@ -1,9 +1,13 @@
 ---
 name: use-jira-cli
-description: Inspect Jira or prepare and perform precisely authorized Jira mutations with ankitpokhrel/jira-cli (`jira`), including issues, comments, worklogs, epics, sprints, releases, projects, boards, and script-friendly output.
+description: Deprecated internal reference for inspecting Jira and making explicitly authorized changes with ankitpokhrel/jira-cli (`jira`).
+metadata:
+  internal: true
 ---
 
-# Using Jira CLI
+# Using Jira CLI (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Use read-only discovery freely. Jira creates, edits, transitions, assignments, comments, worklogs, links, sprint/epic changes, and deletes are external writes and require authorization for the exact operation, target, and content. Supplying values for a draft does not authorize execution.
 
