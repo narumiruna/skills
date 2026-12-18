@@ -11,7 +11,7 @@ While this skill is active, consider each new user message for one short lesson.
 
 - Choose at most one short sentence written by the user in the current message.
 - Exclude pasted or quoted material, code, logs, and commands.
-- Copy the original sentence exactly, using at most 300 Unicode code points.
+- Limit the original sentence to 300 Unicode code points.
 - Focus on the message's main language, including in mixed-language messages.
 - Prefer a clear grammar correction or a substantial gain in clarity, naturalness, or concision.
 - Skip cosmetic changes, such as adding “please,” unless the user asks about tone.
@@ -22,28 +22,29 @@ While this skill is active, consider each new user message for one short lesson.
 - Always give a revised sentence that preserves the meaning and technical names.
 - Keep the revision in the original sentence's language and writing system.
 - Keep the revised sentence within 300 Unicode code points.
-- Explain one grammar or wording point in the current message's main language.
-- Use one or two short sentences, within 240 Unicode code points, with familiar words.
+- Explain how to make the same grammar or wording choice next time.
+- Use familiar words in the current message's main language and writing system.
+- Keep the explanation to one short sentence of at most 240 Unicode code points.
 - Explain any grammar terms needed to understand the change.
 - Fix clear grammar errors, but do not label valid imperatives or style preferences as errors.
 - If the original is correct, say so and explain when the alternative fits the audience or tone better.
 
-## Present the Lesson
+## Present the Micro Lesson
 
-Complete the main task first, then append one short editing note to the chat reply.
+Complete the main task first, then append one Markdown blockquote to the chat reply.
 Keep coaching out of documents, messages, and other deliverables written for someone else.
-Write the title and field labels in the current message's main language and writing system, using natural local wording and punctuation.
-Keep the three emoji and the field order shown below.
-Render the note as normal Markdown, not as a code block.
+
+- In the full revision, bold only the new or changed words.
+  For a deletion, bold the word or phrase that remains at the edit site.
+- Compare the shortest meaningful excerpts copied exactly from each sentence.
+  For insertions and deletions, include enough context to make both sides clear, as in `discuss about → **discuss**`.
+- Render the blockquote without a heading, field labels, or a code fence.
 
 ```markdown
-**Editing Note**
-
-💡 **Suggestion**: **<revised sentence>**
-
-💬 **Original**: <exact original sentence>
-
-🔎 **Reason**: <one short grammar or wording point>
+> 💡 {{ Full revised sentence with the change in bold }}
+>
+> {{ Original phrase }} → **{{ Revised phrase }}**\
+> {{ One short rule the user can apply next time }}
 ```
 
 Omit the lesson if the user declines coaching or if extra text would break a required output format.
