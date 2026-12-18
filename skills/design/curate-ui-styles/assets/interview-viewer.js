@@ -18,7 +18,26 @@ function setStatus(message) {
   }
 }
 
+function renderChoices(letters) {
+  const labels = letters.map(letter => {
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'choice';
+    input.value = letter;
+    input.required = true;
+    const label = document.createElement('label');
+    label.append(input, letter);
+    return label;
+  });
+  const legend = choices.querySelector('legend');
+  const submit = choices.querySelector('button');
+  choices.replaceChildren(legend, ...labels, submit);
+}
+
 function showState(state) {
+  if (state?.choices.length !== current?.choices.length) {
+    renderChoices(state?.choices ?? []);
+  }
   if (state?.preview !== current?.preview) {
     frameReady = false;
     form.reset();
@@ -39,13 +58,14 @@ function showState(state) {
 
   current = state;
   form.hidden = state?.mode !== 'question';
-  choices.disabled = !frameReady || submitting || Boolean(state?.answer);
+  choices.disabled = form.hidden || !frameReady || submitting || Boolean(state?.answer);
 
   if (!state) {
     setStatus('Waiting for the first preview.');
   } else if (state.mode === 'review') {
     setStatus('Review the style, then confirm in Pi if you want to save it.');
   } else if (state.answer) {
+    form.elements.choice.value = state.answer;
     setStatus(`Answer ${state.answer} received. Keep this tab open for the next question. ` +
         'If Pi stopped waiting, type "continue" in Pi.');
   } else if (frameReady && !submitting) {

@@ -51,14 +51,9 @@
 
     .choices {
       display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
       gap: 1rem;
       margin-block: 0.75rem 1rem;
-    }
-
-    @media (min-width: 52rem) {
-      .choices {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
     }
 
     .choice {
@@ -138,12 +133,12 @@
 <body>
   <main>
     <header>
-      <span class="eyebrow">UI Style Interview · Detail · Sample question 9 of 12</span>
+      <span class="eyebrow">UI Style Interview · Follow-up · Corner shapes</span>
       <h1>Which corner shape do you prefer?</h1>
-      <p>The three cards use the same content, colors, and dimensions. Only the card and button corners change.</p>
+      <p>All cards use the same content, colors, and dimensions. Only the card and button corners change.</p>
     </header>
     <section aria-labelledby="comparison">
-      <h2 id="comparison">Compare three corner shapes</h2>
+      <h2 id="comparison">Compare corner shapes</h2>
       <div class="choices">
         <article class="choice square">
           <h3 class="choice-name">A. Square</h3>

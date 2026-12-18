@@ -130,7 +130,7 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `collect-evolve-cases` | Explicitly previewing and importing reviewed evolve cases from local Pi sessions for one project. |
 | `configure-ghostty` | Configuring, validating, diagnosing, and operating Ghostty with version-aware file, keybinding, runtime, and launch guidance. |
 | `create-docs` | Creating a new ADR, RFC, PRD, project README, glossary, contributor guide (`CONTRIBUTING.md`), Jira Task draft, issue draft, or pull request draft from a Markdown template when the target document does not already exist. |
-| `curate-ui-styles` | Create, compare, and fine-tune reusable UI style skills by comparing and answering A/B/C questions in one local browser tab. |
+| `curate-ui-styles` | Create, compare, and fine-tune reusable UI style skills in one local browser tab. Choose the main style first, then refine only what you want to change. Compare 3–5 visual options per question. |
 | `eli5` | Short explanations with no assumed background, including “explain like I’m five” requests or requests for the gist. Leads with one compact visual, then gives the main answer in plain language and uses short steps when needed. Use `explain-step-by-step` for a detailed walkthrough. |
 | `execute-plans` | Executing a plan identified in the current conversation on a focused branch and opening a PR by default after required local checks pass. Use `write-plans` to draft or track plans. |
 | `give-language-feedback` | Proactive, one-sentence grammar or wording feedback in any language alongside the main task, without requiring a language-help request. |
