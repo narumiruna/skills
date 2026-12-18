@@ -1,42 +1,47 @@
 ---
 name: ui-style-minimalist
-description: "將 Minimalist UI 風格套用至 Web app 的總覽與儀表板畫面。僅在使用者明確指定 Minimalist、ui-style-minimalist 或此檔案路徑時使用。"
+description: "Apply the Minimalist UI style to web app overviews and dashboards. Use only when the user explicitly specifies Minimalist, ui-style-minimalist, or the path to this file."
 ---
 
 # Minimalist
 
-僅在使用者明確選用此風格時，套用至指定的 Web app 總覽或儀表板畫面。
-保留既有的產品行為、品牌要求、文字對比、可見的鍵盤焦點和必要的操作目標尺寸。
+Apply this style to the specified web app overview or dashboard only when the user explicitly selects it.
+Preserve existing product behavior, brand requirements, text contrast, visible keyboard focus, and required target sizes.
 
-## 整體
+## Overall
 
-- 空間足夠時，將兩個主要區塊排成等寬雙欄；空間不足時，依內容順序改為單欄。
-- 在頁面標題列與主要區塊之間保留 `2rem` 的垂直間距。
-- 以 `1.875rem`、字重 `750` 的頁面標題作為主要視覺焦點，讓列表項目與操作標籤保持次要。
-- 只將強調色用於主要操作和主要區塊的標題；頁面標題列與其他主要表面維持中性色。
+- Place the two main sections in equal-width columns when space allows.
+  Otherwise, stack them in a single column in content order.
+- Leave `2rem` of vertical space between the page header and the main sections.
+- Make the page title the visual focus with a font size of `1.875rem` and a weight of `750`.
+  Keep list items and action labels less prominent.
+- Reserve the accent color for primary actions and main section headings.
+  Keep the page header and other main surfaces neutral.
 
-## 元件
+## Components
 
-- 總覽列表採開放式排列，只用空白區隔項目，不加群組外框、列分隔線或單項卡片。
-- 列表項目上、下各留 `0.25rem` 內距，不縮小必須保留的操作範圍。
-- 總覽列表沒有資料時，以小型單色線條圖示作為裝飾，並保留說明沒有資料的提示文字。
-- 水平導覽用底線標記目前頁面，並保留獨立的鍵盤焦點指示。
-- 主要操作使用中性色背景，外框、文字和既有圖示使用強調色，不使用強調色實心填滿。
+- Separate overview list items with whitespace alone.
+  Do not add a border around the list, dividers between rows, or cards around individual items.
+- Give each list item `0.25rem` of top and bottom padding without reducing the required target size.
+- When an overview list is empty, add a small, decorative monochrome outline icon and keep the message explaining that no data is available.
+- In horizontal navigation, underline the current page and keep a separate keyboard focus indicator.
+- Give primary actions a neutral background and use the accent color for the border, text, and any existing icons.
+  Do not use a solid accent fill.
 
-## 細節
+## Details
 
-- 只為主要操作設定 `0.375rem` 圓角。
-- 頁面標題使用字體預設字距（`letter-spacing: normal`）。
-- 在淺色模式下，於頂部導覽下方加一條 `1px`、`#7c887a` 的分隔線。
-- 使用 Green and stone 淺色配色：
-  - 頁面背景：`#edefe7`。
-  - 內容表面：`#fbfcf7`。
-  - 主要文字：`#222a21`。
-  - 次要文字：`#52614e`。
-  - 強調色：`#356245`。
+- Apply a `0.375rem` corner radius only to primary actions.
+- Use the font’s default letter spacing for the page title (`letter-spacing: normal`).
+- In light mode, add a `1px` divider in `#7c887a` below the top navigation.
+- Use the Green and stone palette for light mode:
+  - Page background: `#edefe7`
+  - Content surfaces: `#fbfcf7`
+  - Primary text: `#222a21`
+  - Secondary text: `#52614e`
+  - Accent: `#356245`
 
-## 檢查
+## Checks
 
-在寬、窄兩種畫面檢查欄位順序、主要操作和鍵盤焦點。
-分別查看有資料和沒有資料的列表，確認兩種狀態下的文字都清楚可讀。
-若無法預覽，說明哪些項目尚未確認。
+Check column order, primary actions, and keyboard focus at both wide and narrow viewport widths.
+Verify that text is easy to read in both populated and empty lists.
+If you cannot preview the screen, report which checks remain unverified.
