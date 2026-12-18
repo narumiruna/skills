@@ -22,9 +22,10 @@ Available references:
 - [GPT-5.4](references/gpt-5.4.md)
 - [GPT-5.5](references/gpt-5.5.md)
 - [GPT-5.6](references/gpt-5.6.md)
-- [GPT-6 family](references/gpt-6.md): `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-luna`, and `gpt-6-sol`.
+- [GPT-6 and GPT-6.1](references/gpt-6.md): `gpt-6-astra`, `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-luna`, and `gpt-6-sol`.
+- [GPT-6.2](references/gpt-6.2.md): `gpt-6.2-astra` and `gpt-6.2-sol`.
+- [GPT-6.3](references/gpt-6.3.md): `gpt-6.3-astra`.
 
-For current GPT-6 work, use the family guide.
-The [earlier GPT-6 Astra reference](references/gpt-6-astra.md) is retained for comparison.
+Use the [earlier GPT-6 Astra reference](references/gpt-6-astra.md) only for comparison.
 
 For Programmatic Tool Calling, confirm support in the selected guide before consulting the [API and output notes](references/gpt-5.6.md#programmatic-tool-calling).
