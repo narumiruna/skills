@@ -166,7 +166,6 @@ Source: `writing/skills/`.
 | `apply-asd-ste100` | Drafting, revising, and reviewing technical documentation with ASD-STE100 rule and vocabulary checks for the requested issue (Issue 9 by default), or clarity principles without a compliance claim. |
 | `apply-imrad` | Evidence-traceable IMRaD fit checks, reviews, transformations, and drafts. |
 | `calibrate-writing-style` | Explicit-invocation interviews that refine reusable English and Taiwan Traditional Chinese writing-style prompts. |
-| `create-telegraph-pages` | Preparing and publishing one explicitly authorized Telegra.ph article. |
 | `prompt-gpt` | Creating, revising, and reviewing prompts with GPT-specific behavior, API constraints, and migration references for the user-specified or detected runtime model. |
 
 #### Research and Explanation
@@ -249,6 +248,7 @@ does not discover them.
 
 | Skill | Notes |
 | --- | --- |
+| `create-telegraph-pages` | Legacy workflow for preparing and publishing one explicitly authorized Telegra.ph article. |
 | `grill-designs` | Legacy interview for stress-testing a plan or design one decision at a time. |
 | `write-roadmap` | Legacy workflow for creating, reviewing, and tracking strategic roadmaps and deleting them when complete. |
 | `use-jira-cli` | Legacy workflow for inspecting Jira and making explicitly authorized changes with the Jira CLI. |
