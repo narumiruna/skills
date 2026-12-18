@@ -103,10 +103,7 @@ Existing evaluator formats do not need conversion.
 Start a fresh run with empty SIM.
 To resume the same run, load the saved checkpoint and verify that the settings still match.
 To continue in a new setting, carry forward the retained harness and SIM only if the harness interface is compatible.
-For a controlled transfer, change either the model or the benchmark.
-On a model change, run the unchanged skill on the same cases at the same reasoning effort before editing it.
-If the target cannot use that effort, record the difference and avoid attributing the result to the model alone.
-On a benchmark change, measure the unchanged skill on the new cases first.
+For a controlled transfer, change either the model or the benchmark, and measure the inherited harness in the target setting before editing it.
 Use earlier diagnoses and outcomes as hypotheses, not proof that an edit still works in the target setting.
 To measure the benefit of SIM itself, compare continuation runs with the same starting harness, target setting, and budget, with and without SIM.
 

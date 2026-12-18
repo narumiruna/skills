@@ -99,11 +99,6 @@ location.
 
 ## 🧭 How To Use In Codex
 
-To use the global skills, including the design and SIM groups, with GPT-6.3 Astra,
-start a Codex CLI session with `codex --model gpt-6.3-astra`.
-The skills use the session model.
-In an existing session, select GPT-6.3 Astra with `/model` and check `/status`.
-
 - Run `/skills` to inspect the installed collection.
 - Type `$review-code`, `$apply-imrad`, or another skill name to invoke one explicitly.
 - Describe the task normally and let Codex choose a matching skill.
