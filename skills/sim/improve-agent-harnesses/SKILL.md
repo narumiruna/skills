@@ -44,7 +44,7 @@ Existing evaluator formats do not need conversion.
 ## Set up the run
 
 - Save a recoverable baseline of the installed files in the private run directory before trials.
-- Pin the exact model version, evaluator, task split, and run settings for all comparisons.
+- Pin the exact model version, reasoning effort, evaluator, task split, and run settings for all comparisons within a run.
 - Before scoring candidates, define the metric, minimum gain over the current round's baseline, allowed regressions, and any run-level score target.
   By default, require at least one previously failing evolve case to pass and no previously passing case to fail.
 - Set a round limit, candidate limit per round, and execution timeout; default to at most two rounds and two candidates per round.

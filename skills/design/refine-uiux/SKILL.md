@@ -15,7 +15,8 @@ Improve the user's main task without redesigning the interface.
    - For graphical interfaces, test desktop and mobile layouts where supported.
    - For a TUI, test representative wide and narrow terminal sizes.
      Use a non-interactive test harness to exercise relevant key sequences when one is available.
-   - If you cannot observe the task at all, report the blocker and stop without editing.
+   - If the walkthrough fails, try another available way to observe the same task under the same constraints.
+     If you still cannot observe it, report the blocker and stop without editing.
    - Before editing, record the test data and screen sizes (columns × rows for a TUI).
      Capture the affected steps in screenshots or terminal output.
 3. List up to three problems in order of impact on the task.
@@ -32,7 +33,7 @@ Improve the user's main task without redesigning the interface.
 
 1. Give a numbered list of two or three distinct ways to address the same finding.
    For each, state the change, the user benefit, and the main tradeoff.
-   Recommend one and explain why.
+   Recommend the option that best addresses the observed problem and explain the tradeoff.
    If only one approach is viable, explain why rather than invent alternatives.
 2. When feasible, show samples before asking the user to choose.
    - Use a standalone local preview or annotated mockup for a graphical interface, a monospaced mockup for a TUI, or text examples for wording-only changes.

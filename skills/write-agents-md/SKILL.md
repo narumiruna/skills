@@ -26,7 +26,7 @@ Give the agent the context, limits, authority, and evidence needed to finish the
 - Check the instruction chain for conflicts.
   - Run checks that match the size and risk of the change.
   - Inspect the diff for repeated rules or extra scope.
-  - Label facts that you could not verify.
+  - Report unverified claims to the user and keep them out of the guide.
 - For reviews, check wrong commands, stale paths, conflicting scope, unsafe permissions, and missing checks first.
   - Give each finding a severity, location, evidence, and replacement.
   - If no findings remain, say so and name any important missing evidence.
@@ -63,8 +63,8 @@ Include only verified guidance the agent needs, then replace placeholders and re
 ## Writing Rules
 
 - Organize rules under descriptive `##` section headings and write each rule as a concise, enforceable, one-sentence bullet list item.
-- State the outcome, useful context, hard limits, actions that need approval, and success criteria.
-- Describe a sequence only when its order matters.
+- Name the required outcome, how to check it, and which actions need approval.
+- Require a particular method or sequence only when alternatives would violate a project constraint or change the result.
 - State each rule once in the smallest scope where it belongs.
 - Use direct wording and exact paths, commands, conditions, evidence, and stopping points.
 - Include only the scope, commands, code and test conventions, security or data limits, and collaboration or release rules that an agent needs.

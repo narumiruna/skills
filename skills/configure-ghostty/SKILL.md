@@ -83,8 +83,10 @@ Quote a sequence passed as a shell argument so `>` is not interpreted as redirec
 
 1. Run `ghostty +validate-config --help` to confirm supported validation syntax.
 2. Run `ghostty +validate-config --config-file='<path>'` for the changed file when supported.
-3. Re-read the changed lines and inspect the relevant `+show-config`, `+list-keybinds`, font, or theme output.
-4. Report the Ghostty version, relevant file or runtime evidence, validation result when applicable, platform or reload limitations, and the smallest next action.
+3. Compare the requested values with the effective settings in the relevant `+show-config`, `+list-keybinds`, font, or theme output.
+   If validation passes but a value differs, recheck file precedence and includes before changing another setting.
+4. Report the Ghostty version, file and validation evidence, and any remaining platform or reload step.
+   Distinguish a valid file from a change observed in a running terminal.
 
 The default reload binding is `ctrl+shift+,` on Linux and `cmd+shift+,` on macOS.
 Some options require new terminals or a full restart, so use the exact option documentation instead of promising a live reload.

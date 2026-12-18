@@ -6,6 +6,7 @@ description: Audit or prune source-code comments across a codebase or a specifie
 # Prune Code Comments
 
 Review every source comment in the requested scope using a tokenizer or parser for each language.
+If a parser fails, try another syntax-aware tool or report the uncovered files and continue with the rest.
 Keep required notices, tool directives, and public API documentation; defer comments whose meaning is unclear.
 If asked only to audit, plan, or estimate, do not make changes.
 
@@ -32,5 +33,5 @@ Verify through the hook that retained comments pass and new or replacement comme
 ## Report
 
 Summarize category counts, exceptions, deferrals, issue and ADR references, and verification results.
-Report the all-comments upper bound, the estimated removable lines, and the actual lines removed.
+Report the all-comments upper bound, estimated removable lines, and actual lines removed for the files successfully parsed.
 Count only physical source lines occupied entirely by comments: removing an inline comment does not save a line.

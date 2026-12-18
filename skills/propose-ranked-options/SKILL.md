@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Propose Ranked Options
 
+Rank options only when the user explicitly invokes this skill.
+
 ## Inspect the target
 
 - Read the arguments as a target followed by a focus and any constraints.
@@ -46,6 +48,10 @@ disable-model-invocation: true
 3.  Sort the rows by total score from highest to lowest.
     If totals tie, prefer the higher score on the most important criterion.
     Check the totals and sort order before you send the table.
+
+If the user questions a score, check its evidence against the stated criteria.
+Explain why the score holds or correct it and rerank.
+If the user changes a priority, apply the revised criteria to every option and the baseline when present.
 
 ## Show the differences
 

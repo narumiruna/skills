@@ -22,7 +22,8 @@ description: Create and maintain Agent Skills. Use when turning a repeatable wor
    - Give the agent one default path.
    - Add a step, branch, or exception only if omitting it would change the required outcome, cross an authorization boundary, or leave success unclear.
    - Prescribe the order, approvals, and checks for fragile or irreversible steps; leave flexible decisions to the agent.
-   - State what evidence proves the task is done and where to stop.
+   - State how to verify the requested outcome and where to stop.
+     Allow another approach within scope if a step fails, and identify any work that can continue independently.
    - Keep critical rules in `SKILL.md` and link optional material directly with a condition for loading it.
 5. Add supporting files only when they have a job.
    - Use `references/` for details needed on demand and `assets/` for templates or other files used in outputs.

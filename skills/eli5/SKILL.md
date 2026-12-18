@@ -21,7 +21,7 @@ description: Explain a topic briefly with one compact visual and plain language 
    Add a second visual only if the user asks for multiple views or a separate essential point needs its own visual.
 2. Begin the supporting text with the main answer in plain language, with no assumed background.
    For a "why" question, state the core reason in the first sentence of the supporting text.
-   Use as much supporting text as needed to make the answer clear.
+   Explain the key relationship in the visual without restating every label.
 3. If the reader needs to follow more than one event to see how the result happens, put those events in a short numbered list after the main answer.
    Start each step with a short bold label that says what happens.
    Explain how each step leads to the next.
@@ -32,5 +32,5 @@ description: Explain a topic briefly with one compact visual and plain language 
    If you use an analogy, connect it to the real idea and note where it breaks down if that could mislead.
 5. Keep important distinctions and caveats that would change the answer.
    Briefly correct a likely misconception if it would distort the main idea.
-   Use a respectful tone: simplify the explanation, not the facts.
-   Stop when the main idea is clear, and add deeper technical details only when requested.
+   Stop once the reader can explain the main idea in everyday words.
+   Add deeper technical details only when requested.
