@@ -197,8 +197,6 @@ Source: `design/skills/`.
 | Skill | Use it for |
 | --- | --- |
 | `design-user-experiences` | Design, review, or implement bounded interfaces and approval-gated end-to-end digital experiences. |
-| `grill-designs` | Evidence-informed, one-decision-at-a-time design grilling. |
-| `write-roadmap` | Creating, revising, reviewing, and tracking evidence-grounded strategic roadmaps, then deleting them when complete. |
 
 #### Code Quality and Architecture
 
@@ -219,7 +217,6 @@ Source: `workflow/skills/`.
 
 | Skill | Use it for |
 | --- | --- |
-| `use-jira-cli` | Read-only Jira inspection and precisely authorized CLI mutations. |
 | `write-git-commits` | Drafting, validating, or creating focused Conventional Commits from diffs. |
 
 ### Saved UI Styles
@@ -252,6 +249,9 @@ does not discover them.
 
 | Skill | Notes |
 | --- | --- |
+| `grill-designs` | Legacy interview for stress-testing a plan or design one decision at a time. |
+| `write-roadmap` | Legacy workflow for creating, reviewing, and tracking strategic roadmaps and deleting them when complete. |
+| `use-jira-cli` | Legacy workflow for inspecting Jira and making explicitly authorized changes with the Jira CLI. |
 | `audit-code-security` | Legacy read-only security audit workflow; use `security-audit` for maintained security guidance and audits. |
 | `checking-cli-help` | Legacy decision rule for focused command-help inspection. |
 | `cleaning-atuin-history` | Legacy Atuin audit and exact-approval cleanup preparation. |

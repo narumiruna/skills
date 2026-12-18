@@ -1,9 +1,13 @@
 ---
 name: grill-designs
-description: Interview the user one decision at a time to stress-test a plan or design until goals, constraints, assumptions, tradeoffs, risks, and verification are explicit. Use only when the user asks to be grilled or names “grilling designs.”
+description: Deprecated internal reference for stress-testing a plan or design through an interview that covers one decision at a time.
+metadata:
+  internal: true
 ---
 
-# Grilling Designs
+# Grilling Designs (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Build a live decision tree from the user's goal, constraints, stakeholders, flows, dependencies, risks, and success criteria.
 

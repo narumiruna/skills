@@ -1,6 +1,6 @@
 ---
 name: write-plans
-description: Draft, revise, or track implementation plan files for non-trivial work with sequencing, tradeoffs, unknowns, or risks, including completion evidence, external handoff, and completed-plan cleanup; use execute-plans for implementation-to-PR delivery and write-roadmap for strategy.
+description: Draft, revise, or track implementation plan files for non-trivial work with sequencing, tradeoffs, unknowns, or risks, including completion evidence, external handoff, and completed-plan cleanup; use execute-plans for implementation-to-PR delivery.
 ---
 
 # Writing Plans
