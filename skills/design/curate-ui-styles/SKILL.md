@@ -83,7 +83,8 @@ Stop only this interview's server when the user explicitly pauses, cancels, or f
    - Accept skip, go back, replace the variants, custom choices, or early finish in chat, not as additional visual options.
    - Show A/B/C in the generated preview as labels, not as a second set of answer controls.
 6. Update the draft after each reply and before presenting the next question.
-   - Record the actual design choice, not just the letter.
+   - Resolve the letter against the preview the user answered and record the actual design choice.
+     Preserve any reason the user gives without inferring approval of unrelated details in the sample.
    - Record a skip as unresolved or as “keep current” for refinement.
    - When revising a question, write a new preview file and keep each letter tied to the file it was shown in.
    - If an earlier decision changes, revisit only downstream answers that depend on it and preserve the rest.
@@ -103,5 +104,6 @@ Never trade contrast, focus visibility, or required UI behavior for a preference
    - If a symlink changes where the destination points, show the resolved path as well.
    - For a new style, require an unused directory; do not overwrite an existing skill.
 5. Write the style skill only after confirmation, or retain only the draft if the user pauses or cancels.
-6. Check that the saved skill has valid frontmatter, uses the confirmed choices without contradictions, and can stand alone without the interview files.
+6. Check the saved skill against the confirmed preview and answers.
+   Verify valid frontmatter, consistent rules, and enough detail to reproduce the style without interview files.
 7. Report the saved skill path and how to reuse it, or report the draft path and how to resume if nothing was saved.

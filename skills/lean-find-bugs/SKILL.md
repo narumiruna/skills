@@ -49,6 +49,9 @@ Reduce the trigger to the essential input, initial state, environment, and event
    Confirm the same conflict, not just any failure.
    If the source hashes changed, repeat both checks on one revision or omit the finding.
 
+If a proof or replay is blocked for one path, continue checking independent paths.
+Report the coverage gap without describing the unconfirmed candidate.
+
 ## Report confirmed contradictions
 
 Report only conflicts that passed both Lean verification and replay.

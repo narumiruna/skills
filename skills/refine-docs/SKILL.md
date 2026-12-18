@@ -22,7 +22,7 @@ Do not stage or commit changes.
      Remove duplicates or merge overlaps without losing unique details.
      Keep repetition that a document needs to stand on its own.
    - Preserve the original meaning, facts, requirements, conditions, and exceptions.
-     Do not guess when the documents leave an ambiguity or contradiction unresolved.
+     Leave ambiguous or conflicting claims intact and continue with independent edits.
 3. **Verify:** Reread the edited passages in context and review the diff.
    Check that prerequisites still come first, links and heading references still work, and unrelated content is unchanged.
 4. **Report:** Use the saved pre-edit contents as the baseline and report only this run's changes.
@@ -35,4 +35,4 @@ Do not stage or commit changes.
      Include totals when more than one file changed.
    - Give a brief Git-style summary in a fenced `diff` block with `-` for before and `+` for after.
      Label it as a summary, not an apply-ready patch.
-   Report any unresolved issues.
+   Report unresolved issues with their locations in the reply, keeping editorial questions out of the document.

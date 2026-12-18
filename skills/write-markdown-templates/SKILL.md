@@ -7,7 +7,8 @@ description: Create or revise reusable Markdown document templates, including th
 
 ## Identify the output
 
-Identify the document type, who fills it in, and what each finished document must contain.
+Identify who fills in the template, who reads the finished document, and what the reader needs to decide or do.
+Use that purpose to determine the document type and required content.
 Inspect the intended destination, nearby templates, and any instructions or code that use the template.
 Create or revise the template itself; do not fill it in or introduce a template engine.
 
@@ -34,7 +35,8 @@ Replace its sample headings and prompts with ones specific to the document.
   - Use `[ ... ]` for optional values, such as `[Supporting link]`.
     If no value applies, remove the placeholder and any label or Markdown used only for that value.
 - Use HTML comments for short writing prompts.
-  Tell the writer what to include or how to tell the section is complete; do not repeat the heading or add a second placeholder that says the same thing.
+  Tell the writer what the reader needs or how to tell the section is complete.
+  Keep drafting instructions out of the finished text and avoid repeating the heading or placeholder.
 - Show the expected Markdown structure when it matters, such as a task checkbox or a table row.
   Do not prefill decisions or other facts that can differ between documents.
 

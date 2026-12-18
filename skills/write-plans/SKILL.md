@@ -43,6 +43,7 @@ Use dependency-ordered Markdown checkboxes that each name one action, its object
 Use checkboxes in `Plan` and `Completion Checklist` only for work the agent can perform with available tools, safely prepared dependencies, and granted authorization.
 Keep checks in scope when the agent can safely prepare their environment; do not classify work by test type alone.
 Turn material unknowns into early discovery tasks.
+State which later tasks depend on the answer and which can proceed independently.
 If an external prerequisite prevents the agent from proceeding safely, mark the dependent agent task as blocked and name the handoff item it depends on.
 
 ## External Handoff
@@ -56,8 +57,8 @@ External handoff does not authorize external writes, costly operations, or reque
 
 ## Present the Plan
 
-After drafting or revising a plan, lead the reply with the plan's main goal and the specific changes it proposes, not a confirmation that the plan was written.
-Explain the practical difference between what happens now and what users, operators, or maintainers can expect after implementation; do not just list tasks.
+Lead with the goal and what will change for users, operators, or maintainers.
+When revising a plan, explain which new evidence or requirement changes the approach or acceptance checks.
 Unless the user requests another format, use a short `diff` block with `-` for current behavior and `+` for expected behavior, and label it as a summary, not a patch.
 Pair the summary with one compact Mermaid diagram when the diagram clarifies relationships the summary alone does not show.
 Choose the diagram type that fits the change, such as an architecture diagram for components and dependencies, a sequence diagram for message order, or a flowchart for steps and decisions.

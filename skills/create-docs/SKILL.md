@@ -33,8 +33,9 @@ For the default ADR path, use the next four-digit number (start at `0001`) and a
 
 ## Create the document
 
-1. Identify the audience and what the reader should know or do after reading.
-   Inspect nearby examples and relevant sources such as code, configuration, or decisions supplied by the user.
+1. Identify who will read the document and what they need to decide or do.
+   Check nearby examples, code, configuration, and decisions supplied by the user.
+   Include background from the conversation only when it helps that audience and is appropriate to share.
 2. Follow the project's templates, naming, numbering, and status conventions.
    Read only the matching bundled template if no project template applies or if it leaves gaps.
    Include sections marked `(optional)` only when their prompts apply, and remove the marker from headings you keep.
@@ -46,7 +47,7 @@ For the default ADR path, use the next four-digit number (start at `0001`) and a
    Fill optional placeholders only when a value applies; otherwise remove them and any text or markup used only for those fields.
    Remove unused sections and template comments.
    Check local links, verify technical claims against sources, and run only safe, non-destructive examples when practical.
-   Say what could not be verified.
+   Report verification gaps to the user separately unless they affect a reader's decision.
 5. Return the draft in chat or create the new local document, as determined above.
    Do not implement or publish a change as part of drafting.
    Do not post an issue or open a pull request.

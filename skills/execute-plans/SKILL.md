@@ -53,6 +53,9 @@ Do not publish packages, create version tags, or dispatch release workflows.
    If the repository or base branch is unclear, or you cannot use the current working tree, explain the blocker and ask how to proceed instead of moving the task elsewhere.
 2. In that working tree, create and switch to a focused new branch from the verified base and implement every requirement, including repository-permitted tests, documentation, and plausible in-scope failure cases.
    During execution, apply `write-plans` tracking to the selected plan, recording completed tasks and their acceptance evidence.
+   If an approach fails, try another within the approved scope and continue independent work.
+   Flag blockers that change the plan or require a decision as soon as you identify them.
+   Obtain approval before substituting a different outcome.
 3. Review the full diff for correctness, security, lifecycle safety, compatibility, regressions, and scope.
 4. Stage only intended changes, inspect the staged diff, and commit them.
 5. Run focused and required local checks on the exact delivery commit in the same working tree, using only committed source and documented prerequisites.
@@ -67,7 +70,8 @@ Do not publish packages, create version tags, or dispatch release workflows.
    - Tie each check result to the commit it verified.
      Report the final commit's evidence in the PR rather than updating the plan again just to record the commit ID.
 6. Push the validated commit to the verified repository and open a PR against the verified base only after all required local checks pass.
-   Include a concise summary, verification evidence, and relevant risks or unverified paths.
+   Explain the behavior change, verification evidence, and remaining risks or unverified paths for reviewers.
+   Omit private planning notes and local handoff details.
    Use closing keywords only for resolved issues, such as `Closes #123`; link unresolved issues without them.
 7. Verify that the remote commit and PR target match the validated commit and verified base.
    Run or inspect required remote checks and apply the same fix and verification steps to any failures.

@@ -21,6 +21,11 @@ See [optimizing skill descriptions](https://agentskills.io/skill-creation/optimi
 
 ## Check the result after activation
 
+For a model migration, establish a baseline on the target model with the original instructions.
+For example, start Codex CLI with `codex --model gpt-6.3-astra` when testing GPT-6.3 Astra.
+Change one instruction at a time and keep reasoning effort, tools, and cases fixed.
+Check required output formats and approval boundaries even when removing general style guidance.
+
 1. Start with two or three realistic prompts, including one that exercises an edge case or action boundary.
    Record the prompt, any input files, and the expected output for each case.
 2. Run each case in clean sessions with the same client, model, prompt, and inputs.

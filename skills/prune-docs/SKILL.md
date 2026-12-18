@@ -22,7 +22,8 @@ Do not create commits unless explicitly requested.
    Treat code as authoritative for implementation behavior.
    Require concrete evidence of a semantic match or contradiction rather than relying on similar wording, names, comments, or isolated declarations.
    Check implementation history when needed to verify that behavior was removed or superseded.
-   Treat an unsuccessful search as insufficient evidence, not proof that a feature is absent.
+   If the first search fails, trace the relevant entry point or configuration before classifying the claim as `NO_CODE_MATCH`.
+   Keep unresolved claims and continue verifying the rest.
 5. **Classify** each claim using the table below.
 6. **Modify** documentation according to the classification.
    Capture each file's working-tree contents before editing so you can verify and summarize only this run's edits.

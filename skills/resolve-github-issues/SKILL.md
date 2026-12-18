@@ -50,10 +50,13 @@ For bug reproduction, keep setup and reproduction files in the sandbox's tempora
        Routine setup, dependency installation, builds, and existing tests are not reasons to skip this.
      - Skip only for unsafe or destructive steps, unavailable credentials, hardware, data, or services, or unusable instructions; name the blocker.
      - Report the environment, steps, inputs, expected and observed behavior, and a result of **Reproduced**, **Not reproduced**, or **Not attempted**.
-     - If not reproduced, seek supporting and contradicting evidence in the repository, separate claims, observations, and inferences, and do not confirm the bug or root cause.
+     - If reproduction fails or is blocked, continue the source and history review.
+       Look for evidence both for and against the reported diagnosis.
+       Separate observations from hypotheses and leave the bug and root cause unconfirmed.
    - **Feature:** Identify users, use cases, constraints, compatibility needs, and measurable acceptance criteria.
 4. Present an implementation plan covering scope, expected outcome, approach, risks, and verification.
    For a bug, lead with the reproduction result and evidence.
+   If the evidence contradicts the proposed fix, explain which behavior it would leave broken or change unintentionally.
    Do not implement until the user explicitly approves the plan, regardless of its verdict.
 
 ## After Approval: Plan and Execution Handoff

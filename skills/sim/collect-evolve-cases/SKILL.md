@@ -6,7 +6,8 @@ disable-model-invocation: true
 
 # Collect evolve cases
 
-Turn selected historical requests into cases for `improve-agent-harnesses`.
+Only on explicit invocation, turn selected historical requests into cases for `improve-agent-harnesses`.
+Never scan session history in the background.
 Do not modify sessions, installed skills, SIM, or held-out sets.
 
 ## Select a project
@@ -22,7 +23,8 @@ Do not modify sessions, installed skills, SIM, or held-out sets.
 
 1. Run `scan` to list eligible session and message IDs without printing conversation text.
    It checks the last 30 days by file modification and processes at most 100 in-scope sessions by default.
-   A listed next user message is potential feedback, not proof of a failure.
+   A follow-up may clarify the task, change a preference, or correct a mistake.
+   Rely on the user's review to distinguish these cases.
 2. Let the user choose requests from their own Pi history, and run `draft --session ID --request ENTRY --benchmark-id BENCHMARK --skill SKILL`.
    Repeat `--request` for multiple entries from the same session.
    If it has multiple branches, ask for the leaf from the scan; pass `--leaf ID` without `--request` to preview that branch's IDs.

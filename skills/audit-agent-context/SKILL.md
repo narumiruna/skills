@@ -40,10 +40,10 @@ For a read-only request, report proposed changes without applying them.
    | C — Minimal | Only minimal root instructions if they are in scope, otherwise no in-scope text. |
 
 3. Run three fresh, isolated replicates per task and condition.
-   Hold the task prompt, model, harness, tool access, and scoring probes fixed.
+   Hold the task prompt, model version, reasoning effort, harness, tool access, and scoring probes fixed.
    Use disposable workspaces and do not let runs share transcripts or artifacts.
 4. Check the traces for text leaks and record which guidance appeared in the initial context and which files the agent actually opened.
-   Invalidate and rerun contaminated trials before scoring.
+   Rerun trials with leaked text or mismatched settings before scoring.
 5. Diff each run against its own starting commit so the condition setup is not part of the result.
    Give a separate judge model only those diffs and build artifacts, with condition labels, branch names, commit IDs, and run notes removed.
    Run the same automated probes on every output and use the recorded rubric to combine the results.

@@ -16,9 +16,11 @@ description: Compare two or more subjects when the user asks to compare them, as
      - For a direct comparison of two branch snapshots, compare their tips.
      - For a merged PR, verify the target branch's state immediately before and after the merge, then compare those two states.
        Do not compare the PR head with the current target tip.
-2. Report only supported differences and distinguish intended behavior from verified results where applicable.
+2. Check each claimed difference against both subjects, including differences suggested by the user.
+   Distinguish intended behavior from verified results.
    For a verified addition or deletion, treat the absent side as empty.
-   If there are no material differences or required information is missing, say so.
+   If one side cannot be checked, identify the gap and continue with comparisons the evidence supports.
+   Say when no material differences remain.
 3. Keep comparisons read-only except for the preference updates defined below.
    Do not stage, commit, or push those updates.
 

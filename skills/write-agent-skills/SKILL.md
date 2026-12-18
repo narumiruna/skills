@@ -9,6 +9,8 @@ description: Create and maintain Agent Skills. Use when turning a repeatable wor
 
 1. Read the target repository's rules, nearby skills, discovery configuration, and any model guide that explicitly covers the target model.
    Use the repository's scaffold if it has one.
+   For a model migration, locate where the client or bundled code selects the model.
+   Start with the existing skill instructions, tools, and supported reasoning settings.
 2. Define the task, the result, and what is outside the skill's scope.
    Start from a successful run, user corrections, or reliable project artifacts such as runbooks, schemas, and failure reports.
    When fixing an existing skill, reproduce the reported problem if practical.
@@ -22,7 +24,8 @@ description: Create and maintain Agent Skills. Use when turning a repeatable wor
    - Give the agent one default path.
    - Add a step, branch, or exception only if omitting it would change the required outcome, cross an authorization boundary, or leave success unclear.
    - Prescribe the order, approvals, and checks for fragile or irreversible steps; leave flexible decisions to the agent.
-   - State what evidence proves the task is done and where to stop.
+   - State how to verify the requested outcome and where to stop.
+     Allow another approach within scope if a step fails, and identify any work that can continue independently.
    - Keep critical rules in `SKILL.md` and link optional material directly with a condition for loading it.
 5. Add supporting files only when they have a job.
    - Use `references/` for details needed on demand and `assets/` for templates or other files used in outputs.
@@ -48,7 +51,7 @@ description: Create and maintain Agent Skills. Use when turning a repeatable wor
 
   Use the [format and naming rules](references/format-and-naming.md) to verify optional field contents and bundled links separately.
 - Exercise changed scripts on safe, realistic inputs.
-- Read [skill evaluation](references/evaluate-skills.md) when creating a skill, changing its trigger or workflow, or investigating a behavioral failure.
+- Read [skill evaluation](references/evaluate-skills.md) when creating a skill, changing its trigger or workflow, migrating models, or investigating a behavioral failure.
   Check discovery, activation, and output separately; a format check cannot verify them.
 - Report what changed, which checks ran, and which failed or could not run.
   Do not claim runtime behavior without observing it.

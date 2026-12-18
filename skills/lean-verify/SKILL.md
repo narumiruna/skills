@@ -41,7 +41,8 @@ Verify the intended claim, not only a simpler replacement that Lean can prove.
 2. Check that each statement matches the original claim and that its hypotheses are meaningful and jointly satisfiable.
 3. Search the installed libraries for existing definitions and lemmas before creating replacements.
 4. Include each new module in the library's import graph so the project build checks it.
-5. Do not weaken the conclusion, strengthen the hypotheses, or change the model just to obtain a proof without explaining and agreeing on that scope change.
+5. If a proof attempt fails, try another argument or look for a counterexample under the original hypotheses.
+   Explain and get agreement on any change to the claim or model before proving a substitute.
 6. Do not substitute `sorry`, `admit`, new axioms, or unsafe declarations for a proof.
 
 ## Check the Result
