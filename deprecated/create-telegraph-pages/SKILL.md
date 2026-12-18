@@ -1,9 +1,13 @@
 ---
 name: create-telegraph-pages
-description: Prepare and publish one explicitly authorized public Telegra.ph article through the official Telegraph API, including safe node conversion, optional account setup, credential handling, and page verification.
+description: Deprecated internal reference for preparing and publishing one explicitly authorized public Telegra.ph article through the Telegraph API.
+metadata:
+  internal: true
 ---
 
-# Creating Telegraph Pages
+# Creating Telegraph Pages (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Use the bundled `scripts/telegraph.py` by absolute path. A page is a public external write. An exact request authorizes one page only when final title, content, and any byline/link are explicit; otherwise present those fields for approval before publishing. Account creation is a separate external-state change.
 
