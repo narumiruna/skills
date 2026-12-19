@@ -20,6 +20,12 @@ If a different plan already uses the filename, choose a more specific scope or t
 Do not use placeholder scopes such as `general` or `misc`.
 Separate fields with underscores and use concise lowercase kebab-case within each field; do not include dates in the filename.
 
+## Clarify the Intended Outcome
+
+When drafting or revising a plan, check the request and repository evidence for the user's priorities.
+If several outcomes still fit and the choice would change the scope or acceptance criteria, you may use `propose-ranked-options` to explain the tradeoffs.
+If you rank alternatives, ask which outcome the user wants instead of treating the highest score as their decision.
+
 ## Plan Content
 
 For new plans, start from the [implementation plan template](assets/PLAN.md), including for chat-only drafts.
