@@ -1,6 +1,6 @@
 # Skills
 
-Reusable agent skills for coding, writing, research, and design. This repo is organized for Codex-first workflows and can also be installed as a standard skills repo.
+Reusable agent skills for coding, writing, and design. This repo is organized for Codex-first workflows and can also be installed as a standard skills repo.
 
 ## 🚀 Quick Start
 
@@ -30,18 +30,14 @@ npx skills add narumiruna/skills/skills/sim --global
 
 #### Project skills
 
-The other active skills are grouped by category for installation into individual
-projects. From your project directory, run
-`npx skills add narumiruna/skills/<category>`, replacing `<category>` with a
-top-level directory name such as `writing`. Omit `--global` to install into the
-current project.
+To install the writing and publishing skills for one project, run this command
+from the project directory:
 
 ```shell
 npx skills add narumiruna/skills/writing
-npx skills add narumiruna/skills/research
 ```
 
-If you used the former `optional/skills/` collection, install the categories you need from the list above.
+If you used the former `optional/skills/` collection, use this command to install the writing skills.
 
 ### Local checkout with a directory symlink
 
@@ -128,7 +124,7 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `configure-ghostty` | Configuring, validating, diagnosing, and operating Ghostty with version-aware file, keybinding, runtime, and launch guidance. |
 | `create-docs` | Creating a new system architecture overview (`ARCHITECTURE.md`), ADR, RFC, PRD, project README, glossary, contributor guide (`CONTRIBUTING.md`), Jira Task draft, issue draft, or pull request draft from a Markdown template when the target document does not already exist. |
 | `curate-ui-styles` | Create, compare, and fine-tune reusable UI style skills in one local browser tab. Choose the main style first, then refine only what you want to change. Compare 3–5 visual options per question. |
-| `eli5` | Short explanations with no assumed background, including “explain like I’m five” requests or requests for the gist. Leads with one compact visual, then gives the main answer in plain language and uses short steps when needed. Use `explain-step-by-step` for a detailed walkthrough. |
+| `eli5` | Short explanations with no assumed background, including “explain like I’m five” requests or requests for the gist. Leads with one compact visual, then gives the main answer in plain language and uses short steps when needed. |
 | `execute-plans` | Executing a plan identified in the current conversation on a focused branch and opening a PR by default after required local checks pass. Use `write-plans` to draft or track plans. |
 | `explore-and-rank` | Finding improvements, ranking your proposals, or choosing a plan goal. Ranks options out of 100 for each decision. If any group needs HTML, one preview shows all groups and lets you copy decisions back to chat. You can request new options for one group without losing the others. |
 | `give-language-feedback` | Proactive, one-sentence grammar or wording feedback in any language alongside the main task, without requiring a language-help request. |
@@ -161,18 +157,9 @@ Source: `writing/skills/`.
 
 | Skill | Use it for |
 | --- | --- |
-| `apply-asd-ste100` | Drafting, revising, and reviewing technical documentation with ASD-STE100 rule and vocabulary checks for the requested issue (Issue 9 by default), or clarity principles without a compliance claim. |
 | `apply-imrad` | Evidence-traceable IMRaD fit checks, reviews, transformations, and drafts. |
 | `calibrate-writing-style` | Explicit-invocation interviews that refine reusable English and Taiwan Traditional Chinese writing-style prompts. |
 | `prompt-gpt` | Creating, revising, and reviewing prompts with GPT-specific behavior, API constraints, and migration references for the user-specified or detected runtime model. |
-
-#### Research and Explanation
-
-Source: `research/skills/`.
-
-| Skill | Use it for |
-| --- | --- |
-| `explain-step-by-step` | Progressive, evidence-grounded mental models for complex material. |
 
 ### Saved UI Styles
 
@@ -204,6 +191,8 @@ does not discover them.
 
 | Skill | Notes |
 | --- | --- |
+| `apply-asd-ste100` | Legacy workflow for drafting, revising, and reviewing technical documentation using ASD-STE100 Simplified Technical English. Includes an Issue 9 guide. |
+| `explain-step-by-step` | Legacy workflow for explaining complex topics step by step with examples and supporting evidence. |
 | `apply-google-style` | Legacy workflow for writing, refactoring, and reviewing code and documentation using Google’s style guides. It combined `apply-google-rust-style` and `apply-google-typescript-style`. |
 | `harden-code-paths` | Legacy workflow for confirming and fixing edge cases, failure modes, and verified security findings. |
 | `improve-codebase-architecture` | Legacy workflow for assessing codebase architecture and refactoring module boundaries without changing behavior. |
