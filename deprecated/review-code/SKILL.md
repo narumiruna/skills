@@ -1,9 +1,13 @@
 ---
 name: review-code
-description: Review diffs, pull requests, commits, patches, or source files for correctness, baseline security, performance, maintainability, tests, and integration risk. Use for ordinary read-only review, edge-case audits, PR preflight, and reviewer simulation; use security-audit when security is the primary objective, and harden-code-paths to fix confirmed failure modes.
+description: Deprecated internal reference for reviewing code changes for correctness, security, performance, and integration risks.
+metadata:
+  internal: true
 ---
 
-# Reviewing Code
+# Reviewing Code (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Review the requested change, not the entire codebase. Treat the task as read-only unless fixes are requested. Keep this as an ordinary code review with a security baseline; when security is the primary objective or acceptance criterion, use `security-audit` instead of expanding this workflow into a full security audit.
 

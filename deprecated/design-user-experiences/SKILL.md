@@ -1,9 +1,13 @@
 ---
 name: design-user-experiences
-description: Design, review, or implement accessible user interfaces and end-to-end digital experiences, including screens, components, navigation, information architecture, workflows, system states, and interaction behavior. Use bounded surface mode for focused UI work; substantial cross-surface or product-level experience changes require an approved proposal before implementation.
+description: Deprecated internal reference for designing, reviewing, and implementing accessible interfaces and end-to-end digital experiences.
+metadata:
+  internal: true
 ---
 
-# Designing User Experiences
+# Designing User Experiences (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Minimize cognitive load without sacrificing capability, agency, context, or recovery. Ground decisions in the product's actual users, workflows, platform, design system, and constraints. Apply Apple-derived principles through target-platform conventions rather than copying platform-specific controls or metrics.
 

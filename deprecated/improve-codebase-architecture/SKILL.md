@@ -1,9 +1,13 @@
 ---
 name: improve-codebase-architecture
-description: Assess or improve an existing codebase's architecture when the user asks about module boundaries, coupling, scattered ownership, testability, change locality, deep modules, seams, or behavior-preserving structural refactoring. Use for cross-module design rather than ordinary diff review or a confirmed edge-case bug fix.
+description: Deprecated internal reference for assessing codebase architecture and refactoring module boundaries without changing behavior.
+metadata:
+  internal: true
 ---
 
-# Improving Codebase Architecture
+# Improving Codebase Architecture (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Find evidence-backed structural improvements that concentrate behavior and ownership behind smaller, clearer interfaces. Treat review, assessment, diagnosis, and planning requests as read-only. Improvement, refactoring, or implementation requests authorize in-scope local edits and non-destructive validation. Require confirmation before external writes, destructive actions, an incompatible public API or data migration, or material scope expansion.
 
