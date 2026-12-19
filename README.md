@@ -108,7 +108,7 @@ Run `/reload` in an open session after adding or renaming a skill.
 Use `/skill:<name>` to invoke a skill with arguments:
 
 ```text
-/skill:propose-ranked-options skills/address-pr-feedback/
+/skill:explore-and-rank skills/address-pr-feedback/
 ```
 
 ## 🧰 Skill Catalog
@@ -130,11 +130,11 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `curate-ui-styles` | Create, compare, and fine-tune reusable UI style skills in one local browser tab. Choose the main style first, then refine only what you want to change. Compare 3–5 visual options per question. |
 | `eli5` | Short explanations with no assumed background, including “explain like I’m five” requests or requests for the gist. Leads with one compact visual, then gives the main answer in plain language and uses short steps when needed. Use `explain-step-by-step` for a detailed walkthrough. |
 | `execute-plans` | Executing a plan identified in the current conversation on a focused branch and opening a PR by default after required local checks pass. Use `write-plans` to draft or track plans. |
+| `explore-and-rank` | Finding improvements, ranking your proposals, or choosing a plan goal. Ranks options out of 100 for each decision. If any group needs HTML, one preview shows all groups and lets you copy decisions back to chat. You can request new options for one group without losing the others. |
 | `give-language-feedback` | Proactive, one-sentence grammar or wording feedback in any language alongside the main task, without requiring a language-help request. |
 | `improve-agent-harnesses` | Testing and automatically applying measured improvements to skills under `~/.agents/skills/`, including itself, on request or after a reproducible skill failure. |
 | `lean-find-bugs` | Finding internal contradictions in a file or directory (default: the current working directory). Derive both sides from the code itself and report only conflicts proved with `lean-verify` in Lean 4 and reproduced in the original program. |
 | `lean-verify` | Mathematical proof requests, even without an explicit Lean request, and formal verification of claims such as program properties and algorithm correctness. For ordinary proof requests, check with Lean when an existing setup is sufficient. |
-| `propose-ranked-options` | Finding improvements, ranking your proposals, or choosing a plan goal. Ranks options out of 100 for each decision. If any group needs HTML, one preview shows all groups and lets you copy decisions back to chat. You can request new options for one group without losing the others. |
 | `prune-code-comments` | Auditing and pruning source comments, tracking workarounds as issues, moving decisions to ADRs, and preventing new comments with a lint baseline. |
 | `prune-docs` | Explicitly pruning documentation by removing or simplifying claims that code confirms are redundant, incorrect, or outdated. Deletes wholly outdated documents, leaves code unchanged, and reports a high-level Git-style diff. |
 | `refine-docs` | Polishing wording, reorganizing sections, or removing repeated ideas within or across specified documents (Markdown by default), without changing meaning or verifying claims against code. |
@@ -146,9 +146,10 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `write-agent-skills` | Creating and maintaining Agent Skills, including naming, reviewing, validating, and improving when they load and what they do. |
 | `write-agents-md` | Creating, reviewing, and automatically maintaining lean, evidence-backed `AGENTS.md` guidance at the narrowest applicable scope. |
 | `write-markdown-templates` | Creating or revising reusable Markdown document templates, including filenames, sections, placeholders, and writing prompts, rather than filling them in. |
-| `write-plans` | Drafting, revising, and tracking implementation plan files, including completion evidence, external handoff, and cleanup. Can use `propose-ranked-options` to clarify choices that affect scope or acceptance criteria. Use `execute-plans` for implementation-to-PR delivery. |
+| `write-plans` | Drafting, revising, and tracking implementation plan files, including completion evidence, external handoff, and cleanup. Can use `explore-and-rank` to clarify choices that affect scope or acceptance criteria. Use `execute-plans` for implementation-to-PR delivery. |
 
 The former `create-agent-skills` skill is now named `write-agent-skills`.
+The former `propose-ranked-options` skill is now named `explore-and-rank`.
 
 ### Category Skills
 

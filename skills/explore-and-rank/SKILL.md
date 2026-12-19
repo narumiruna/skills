@@ -1,9 +1,9 @@
 ---
-name: propose-ranked-options
+name: explore-and-rank
 description: Propose and rank improvements when the user asks what to improve first or wants alternatives for a specific goal. Also use when asked to score or rank existing proposals, rank options for several decisions, or regenerate one group of options. When drafting or revising a plan, consider ranking alternatives if the user's goal is unclear and the choice affects scope or acceptance criteria. Skip requests to just compare existing options or implement a chosen change.
 ---
 
-# Propose Ranked Options
+# Explore and Rank
 
 ## Inspect the target
 
