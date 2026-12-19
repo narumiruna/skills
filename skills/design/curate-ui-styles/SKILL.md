@@ -101,7 +101,7 @@ Stop only this interview's server when the user explicitly pauses, cancels, or f
    Adapt the [comparison preview](assets/compare-question.html) so each letter has one matching preview.
 3. Keep the content, available actions, preview frame, viewport conditions, and settled choices the same.
    For follow-ups, vary only the requested property and include the current treatment as one option when viable.
-4. Only if the user explicitly invokes `propose-ranked-options`, use it to rank these same options against the user's goals.
+4. If the user asks for scores or a ranking, use `propose-ranked-options` to evaluate these same options against the user's goals.
    Keep the preview names and letters fixed regardless of rank.
 5. Publish the question and wait for the user to choose one of the displayed letters in the browser or chat.
    - Accept skip, go back, replace the variants, custom choices, or early finish in chat, not as additional visual options.
