@@ -18,7 +18,7 @@ Follow global defaults; this file contains only repository-specific additions an
 - Follow KISS (Keep It Simple) and YAGNI (You Aren't Gonna Need It).
 - Use lowercase kebab-case for skill directories and name every required entry file exactly `SKILL.md`.
 - Preserve a skill's original intent when naming or renaming it; use `<verb-ing>-<object>` only if it preserves that intent.
-- Keep skills that serve as useful explicit mode shortcuts, even if their behavior can be inferred; keep `explain-step-by-step` active.
+- Keep skills that serve as useful explicit mode shortcuts, even if their behavior can be inferred
 - Keep examples repository-relative and executable when practical.
 - Use uv with PEP 723 inline metadata for new or modified standalone Python scripts, following the [official script guide](https://docs.astral.sh/uv/guides/scripts/).
   - Initialize new scripts with `uv init --script path/to/script.py` and declare dependencies in the `# /// script` block, using `dependencies = []` when none are required.

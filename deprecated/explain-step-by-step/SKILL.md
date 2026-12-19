@@ -1,9 +1,13 @@
 ---
 name: explain-step-by-step
-description: Use when the user asks for a detailed, beginner-friendly, or step-by-step explanation; wants to understand how or why something works; asks to unpack a concept, issue, PR, code change, system, error, document, or technical decision; or says to explain it like teaching a child.
+description: Deprecated internal reference for explaining complex topics step by step with examples and supporting evidence.
+metadata:
+  internal: true
 ---
 
-# Explaining Step by Step
+# Explaining Step by Step (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Build the user's mental model from the big picture to the exact mechanism. Keep detail proportional to the question; detailed does not mean exhaustive.
 
