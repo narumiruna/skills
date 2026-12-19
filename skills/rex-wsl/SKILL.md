@@ -24,14 +24,20 @@ Check `rex.exe COMMAND --help` if a flag differs.
 
 A bare split can start PowerShell.
 Use `--shell=none` to start `wsl.exe` directly and pass the Linux directory to `--cd`, not to Rex's `-c`.
-If `WSL_DISTRO_NAME` is empty, use `wsl.exe -l -q` to find the requested distribution and substitute its name below.
 
-For a requested Pi session on the right, check that the target shell finds Pi, then open the split:
+If the user names a distribution, set `distro` to that name in the same Bash call, even when `WSL_DISTRO_NAME` is set.
+Otherwise, leave `distro` unset to use `WSL_DISTRO_NAME`.
+If both values are empty, run `wsl.exe -l -q` and set `distro` to the intended distribution.
+Ask if the choice is unclear.
+For another distribution, confirm that the current Linux account and working directory exist there before opening the pane.
+
+For a requested Pi session on the right, use the same distribution, Linux user, and directory for the check and the split:
 
 ```bash
-wsl.exe -d "$WSL_DISTRO_NAME" --cd "$PWD" -- pi --version &&
+wsl_args=(-d "${distro:-$WSL_DISTRO_NAME}" -u "$(id -un)" --cd "$PWD")
+wsl.exe "${wsl_args[@]}" -- pi --version &&
   rex.exe split -b "$REX_BLOCK" --split=right --shell=none --json -- \
-    wsl.exe -d "$WSL_DISTRO_NAME" --cd "$PWD" -- pi
+    wsl.exe "${wsl_args[@]}" -- pi
 ```
 
 For a WSL shell alone, skip the Pi check and omit the final `-- pi`.
