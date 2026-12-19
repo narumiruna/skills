@@ -1,9 +1,13 @@
 ---
 name: create-slide-decks
-description: Create or revise complete Marp/Marpit slide decks, coordinating narrative, slide authoring, color systems, and Mermaid or SVG visuals with rendered validation.
+description: Deprecated internal reference for creating and revising complete Marp decks with coordinated narrative, colors, and visuals.
+metadata:
+  internal: true
 ---
 
-# Creating Slide Decks
+# Creating Slide Decks (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Produce a coherent Marp deck, not a collection of independently styled slides. Use focused skills for detailed authoring, color, and illustration rules.
 

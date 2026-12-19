@@ -1,9 +1,13 @@
 ---
 name: write-git-commits
-description: Inspect local Git changes, draft or validate Conventional Commit messages, choose types/scopes, explain breaking changes, or create a focused commit from the actual selected diff.
+description: Deprecated internal reference for drafting, validating, or creating focused Conventional Commits from Git diffs.
+metadata:
+  internal: true
 ---
 
-# Writing Git Commits
+# Writing Git Commits (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Inspect the selected diff before describing it. Draft, validate, or create a commit only to the extent requested.
 

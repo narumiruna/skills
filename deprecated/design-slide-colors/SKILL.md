@@ -1,9 +1,13 @@
 ---
 name: design-slide-colors
-description: Design, adapt, generate, or validate slide color systems and semantic palettes, including brand-color integration, usage roles, contrast evidence, and presentation-environment caveats.
+description: Deprecated internal reference for designing slide color palettes and checking contrast.
+metadata:
+  internal: true
 ---
 
-# Slide Color Design
+# Slide Color Design (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Use a seven-role semantic system so color choices remain consistent across slides and visuals.
 

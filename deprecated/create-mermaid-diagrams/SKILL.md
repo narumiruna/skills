@@ -1,9 +1,13 @@
 ---
 name: create-mermaid-diagrams
-description: Create, revise, convert, or validate Mermaid diagrams, including flowcharts, sequence, ER, class, state, Gantt, and optional SVG rendering for documents or slides.
+description: Deprecated internal reference for creating and validating editable Mermaid diagrams with optional SVG rendering.
+metadata:
+  internal: true
 ---
 
-# Mermaid Diagrams
+# Mermaid Diagrams (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Preserve editable Mermaid source. Temporary renders used only for validation are allowed; preserve or deliver a static asset only when the consumer requires one.
 
