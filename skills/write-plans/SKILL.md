@@ -39,12 +39,18 @@ Include `Rollback / Recovery` for production data, migrations, infrastructure, r
 
 ## Tasks
 
+When drafting or revising, preserve the phases, order, dependencies, and deliverables the user specified unless the user approves a change.
+Group technical tasks under the relevant phase or deliverable instead of replacing the requested structure.
+List shared prerequisites once and reference them where needed.
+For each deliverable, specify checks that verify its acceptance criteria and rule out explicitly excluded alternatives.
+
 Use dependency-ordered Markdown checkboxes that each name one action, its object, expected result, and acceptance evidence.
 Use checkboxes in `Plan` and `Completion Checklist` only for work the agent can perform with available tools, safely prepared dependencies, and granted authorization.
 Keep checks in scope when the agent can safely prepare their environment; do not classify work by test type alone.
 Turn material unknowns into early discovery tasks.
 State which later tasks depend on the answer and which can proceed independently.
-If an external prerequisite prevents the agent from proceeding safely, mark the dependent agent task as blocked and name the handoff item it depends on.
+If an external prerequisite prevents safe progress, keep the deliverable in its phase and mark dependent tasks as blocked.
+Link those tasks to the specific action needed in `External Handoff`.
 
 ## External Handoff
 
@@ -70,6 +76,8 @@ Name any external prerequisite that must be met for the expected change to take 
 
 While tracking authorized implementation:
 
+- Report progress by requested deliverable, separating partial work from results that meet all acceptance criteria.
+  Do not count a placeholder as a finished deliverable unless the user explicitly requested the placeholder itself.
 - Check a task only after its acceptance method passes, adding concise evidence when completion is not obvious from repository state.
 - Leave failed or unavailable agent checks open; use External Handoff only for work outside the agent's capabilities or authorization.
 - Mark genuinely inapplicable tasks as `- [x] Not applicable: <reason>` and reopen tasks whose evidence is invalidated; lack of access is not evidence that a check passed or is inapplicable.

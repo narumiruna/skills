@@ -57,6 +57,8 @@ For bug reproduction, keep setup and reproduction files in the sandbox's tempora
 4. Present an implementation plan covering scope, expected outcome, approach, risks, and verification.
    For a bug, lead with the reproduction result and evidence.
    If the evidence contradicts the proposed fix, explain which behavior it would leave broken or change unintentionally.
+   Keep the user's phase structure and map each acceptance criterion in the original issue, including explicit exclusions, to a deliverable and a check.
+   Flag gaps or conflicts with the user's requested scope before asking for approval.
    Do not implement until the user explicitly approves the plan, regardless of its verdict.
 
 ## After Approval: Plan and Execution Handoff
@@ -72,8 +74,11 @@ For bug reproduction, keep setup and reproduction files in the sandbox's tempora
    If repository rules prohibit tests, use permitted behavior checks and state the coverage limit.
    For this handoff, override automatic delivery and require explicit permission to commit, push, or open a PR.
    Plan approval alone does not grant those permissions or authorize issue metadata writes.
-3. If the root cause, scope, risk, or acceptance criteria materially change, use `write-plans` to revise the plan and obtain approval before continuing execution.
-4. Return here after execution completes or stops, with the final diff, verification evidence, delivery status, and any blockers.
+3. Before marking each planned phase complete, compare its deliverables with the original issue criteria and any user-approved changes.
+   Record evidence or a gap for each applicable criterion in the plan.
+   If a required deliverable is blocked, report the blocker, pause dependent work, and obtain approval before substituting a different outcome.
+4. If the root cause, scope, risk, or acceptance criteria materially change, use `write-plans` to revise the plan and obtain approval before continuing execution.
+5. Return here after execution completes or stops, with the final diff, verification evidence, delivery status, and any blockers.
    Do not treat plan completion or PR creation alone as proof that the issue is resolved.
 
 ## Verification and Final Report
@@ -83,6 +88,9 @@ For bug reproduction, keep setup and reproduction files in the sandbox's tempora
    If rerunning the original bug reproduction, follow Bug Reproduction Safety.
 2. Add a `bug` label only when a confirmed bug was reproduced, the repository uses that label, and the approved plan explicitly authorizes the metadata write.
 3. Use the [issue outcome template](assets/issue-outcome.md) for the final report after execution completes or stops.
+   For each original issue criterion, report **met**, **unmet**, or **unverified** with the supporting evidence or specific gap.
+   Count passing checks only as evidence for the behavior they verify.
+   Do not mark the full issue resolved when the user approved only a partial delivery.
    Report missing implementation, authorization, or required verification rather than claiming resolution.
 
 ## Report and Phase Outcomes
