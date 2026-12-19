@@ -23,7 +23,7 @@ Separate fields with underscores and use concise lowercase kebab-case within eac
 ## Clarify the Intended Outcome
 
 When drafting or revising a plan, check the request and repository evidence for the user's priorities.
-If several outcomes still fit and the choice would change the scope or acceptance criteria, you may use `propose-ranked-options` to explain the tradeoffs.
+If several outcomes still fit and the choice would change the scope or acceptance criteria, you may use `explore-and-rank` to explain the tradeoffs.
 If you rank alternatives, ask which outcome the user wants instead of treating the highest score as their decision.
 
 ## Plan Content

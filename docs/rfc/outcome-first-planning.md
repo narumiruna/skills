@@ -55,7 +55,7 @@ flowchart TD
     R["write-plans checks the request and current behavior"] --> K{"Does a confirmed outcome still apply?"}
     K -->|Yes| P["Record the example and success criteria, then break the work into tasks"]
     K -->|No| V["Show the outcome and key differences"]
-    O["User explicitly invokes propose-ranked-options"] --> V
+    O["User explicitly invokes explore-and-rank"] --> V
     V --> D{"User feedback"}
     D -->|Revise or combine| V
     D -->|Confirm outcome| P
@@ -66,7 +66,7 @@ flowchart TD
 
 **Preview.** Check the current behavior and constraints first. If the direction is clear, show one example. Use the same scenario and data to show any differences in user actions, output, or scope. Use Mermaid for workflows or dependencies. If users need to try the options to tell them apart, a local HTML preview can simulate the interaction. Clearly label what the preview simulates.
 
-**Comparison.** For the first version, we recommend that `write-plans` handle brief comparisons. When this RFC was drafted, users had to invoke [propose-ranked-options](https://github.com/narumiruna/skills/blob/main/skills/propose-ranked-options/SKILL.md) explicitly. We recommend keeping full scoring and ranking available on request. If the user has already chosen a fully specified option, carry that choice forward. A top ranking, silence, or a stated preference alone does not count as confirmation.
+**Comparison.** For the first version, we recommend that `write-plans` handle brief comparisons. When this RFC was drafted, users had to explicitly invoke the skill now called [explore-and-rank](https://github.com/narumiruna/skills/blob/main/skills/explore-and-rank/SKILL.md). We recommend keeping full scoring and ranking available on request. If the user has already chosen a fully specified option, carry that choice forward. A top ranking, silence, or a stated preference alone does not count as confirmation.
 
 **Handoff.** Add `Expected Outcome` after `Goal` in `PLAN.md` to record the example and scope the user confirmed. The text must describe the expected behavior well enough to reproduce it even if the temporary HTML preview is no longer available. Use the existing `Completion Checklist` to give each success criterion a corresponding check. If the user already approved the same outcome through `resolve-github-issues`, reuse that approval and retain its original delivery constraints.
 
@@ -75,7 +75,7 @@ flowchart TD
 ```mermaid
 flowchart LR
     U["User"] --> W["write-plans"]
-    U -->|Explicit request| O["propose-ranked-options"]
+    U -->|Explicit request| O["explore-and-rank"]
     W -.->|Automatic invocation under discussion| O
     O -->|User's chosen outcome| W
     W -->|Write after confirmation| P["PLAN.md"]
@@ -88,7 +88,7 @@ flowchart LR
 sequenceDiagram
     actor U as User
     participant W as write-plans
-    participant O as propose-ranked-options
+    participant O as explore-and-rank
     U->>W: Describe the request
     W->>W: Check current behavior and constraints
     opt User requests a full comparison
