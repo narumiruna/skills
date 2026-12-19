@@ -39,8 +39,6 @@ current project.
 ```shell
 npx skills add narumiruna/skills/writing
 npx skills add narumiruna/skills/research
-npx skills add narumiruna/skills/design
-npx skills add narumiruna/skills/code-quality
 ```
 
 If you used the former `optional/skills/` collection, install the categories you need from the list above.
@@ -98,7 +96,7 @@ location.
 ## 🧭 How To Use In Codex
 
 - Run `/skills` to inspect the installed collection.
-- Type `$review-code`, `$apply-imrad`, or another skill name to invoke one explicitly.
+- Type `$review-pull-requests`, `$apply-imrad`, or another skill name to invoke one explicitly.
 - Describe the task normally and let Codex choose a matching skill.
 
 If Codex does not pick up a local skill change, restart Codex and try again.
@@ -174,28 +172,6 @@ Source: `research/skills/`.
 | Skill | Use it for |
 | --- | --- |
 | `explain-step-by-step` | Progressive, evidence-grounded mental models for complex material. |
-| `ground-with-google-genai` | Grounded Google Search, Maps, and specific-URL research with Gemini. |
-
-#### Planning and Experience Design
-
-Source: `design/skills/`.
-
-| Skill | Use it for |
-| --- | --- |
-| `design-user-experiences` | Design, review, or implement bounded interfaces and approval-gated end-to-end digital experiences. |
-
-#### Code Quality and Architecture
-
-Source: `code-quality/skills/`.
-
-| Skill | Use it for |
-| --- | --- |
-| `apply-google-style` | Writing, refactoring, and reviewing code and documentation with all guides in Google's style guide index. |
-| `harden-code-paths` | Confirming and fixing code-path failure modes or verified security findings, with bounded same-pattern checks. |
-| `improve-codebase-architecture` | Evidence-led codebase architecture assessment and behavior-preserving refactoring. |
-| `review-code` | Evidence-led ordinary code review with baseline security checks and authorized hardening handoff. |
-
-The former `apply-google-rust-style` and `apply-google-typescript-style` skills are merged into `apply-google-style`.
 
 ### Saved UI Styles
 
@@ -227,6 +203,12 @@ does not discover them.
 
 | Skill | Notes |
 | --- | --- |
+| `apply-google-style` | Legacy workflow for writing, refactoring, and reviewing code and documentation using Google’s style guides. It combined `apply-google-rust-style` and `apply-google-typescript-style`. |
+| `harden-code-paths` | Legacy workflow for confirming and fixing edge cases, failure modes, and verified security findings. |
+| `improve-codebase-architecture` | Legacy workflow for assessing codebase architecture and refactoring module boundaries without changing behavior. |
+| `review-code` | Legacy workflow for reviewing code changes for correctness, security, performance, and integration risks. |
+| `design-user-experiences` | Legacy workflow for designing, reviewing, and implementing accessible interfaces and end-to-end digital experiences. |
+| `ground-with-google-genai` | Legacy workflow for Gemini research grounded in Google Search, Google Maps, or specific URLs. |
 | `author-marp-slides` | Legacy workflow for writing, revising, and validating Marp/Marpit slides. |
 | `create-mermaid-diagrams` | Legacy workflow for creating and validating editable Mermaid diagrams with optional SVG rendering. |
 | `create-slide-decks` | Legacy workflow for creating and revising complete Marp decks with coordinated narrative, colors, and visuals. |
@@ -244,7 +226,7 @@ does not discover them.
 | `writing-work-logs` | Legacy explicit-only Git-evidence work logs. |
 | `naming-agent-skills` | Merged into `write-agent-skills`; retained as a compatibility reference. |
 | `scoring-agent-skills` | Merged into `write-agent-skills`; retained as a compatibility reference. |
-| `designing-user-interfaces` | Merged into `design-user-experiences`; retained as a compatibility reference. |
+| `designing-user-interfaces` | Merged into the now-deprecated `design-user-experiences` workflow. |
 | `researching-gourmet-venues` | Rarely used city dining workflow retained as a compatibility reference. |
 | `syncing-main-branch` | Legacy explicit-only main-branch synchronization workflow. |
 | `iterating-ui-improvements` | Legacy explicit-only DevTools audit-fix-commit loop. |

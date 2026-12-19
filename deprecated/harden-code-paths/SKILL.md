@@ -1,9 +1,13 @@
 ---
 name: harden-code-paths
-description: Use when asked to proactively harden a specific code path by confirming and fixing plausible edge-case, boundary, failure-mode, or lifecycle bugs, or to fix a confirmed security finding. Use review-code for read-only regression checks and security-audit for broad threat analysis or unverified security alerts.
+description: Deprecated internal reference for confirming and fixing edge cases, failure modes, and verified security findings.
+metadata:
+  internal: true
 ---
 
-# Hardening Code Paths
+# Hardening Code Paths (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 For check-only, review, or diagnosis requests, report findings without edits instead of running the fix loop.
 For requested hardening or fixes, actively inspect the relevant code path, confirm plausible edge-case and failure-mode bugs, and fix or harden them.

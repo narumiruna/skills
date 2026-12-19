@@ -1,9 +1,13 @@
 ---
 name: ground-with-google-genai
-description: Run one-shot Google Gemini research through the official Google GenAI Interactions API with Google Search, Google Maps, or URL Context grounding and inspect citation evidence. Use when Codex needs current web grounding, place or local recommendations, answers about specific public HTTP(S) URLs, or an explicit Gemini/Google GenAI grounded response.
+description: Deprecated internal reference for Gemini research grounded in Google Search, Google Maps, or specific URLs.
+metadata:
+  internal: true
 ---
 
-# Grounding With Google GenAI
+# Grounding With Google GenAI (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Use the bundled `scripts/google_genai_grounding.py` by absolute path. Default to `gemini-3.5-flash`; pass `--model` only when the user requests another compatible model. The script sends stateless requests with `store=false` and emits JSON containing the answer, citations, bounded tool evidence, and usage.
 

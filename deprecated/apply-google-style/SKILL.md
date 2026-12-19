@@ -1,9 +1,13 @@
 ---
 name: apply-google-style
-description: Write, refactor, or review code and documentation using the guides in Google's style guide index for Angular, C++, C#, Common Lisp, Dart, Go, Haskell, HTML/CSS, Java, JavaScript, JSON, Kotlin, Markdown, Objective-C/Objective-C++, Python, R, Rust, Shell/Bash, Swift, Tcl/Tk, TypeScript, Verilog/SystemVerilog, Vim script, and XML.
+description: Deprecated internal reference for writing, refactoring, and reviewing code and documentation using Google’s style guides.
+metadata:
+  internal: true
 ---
 
-# Apply Google Style
+# Apply Google Style (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Use the guide for each language or format in the requested work.
 The catalog below covers all 24 guides in the [Google Style Guides index](https://google.github.io/styleguide/), including guides hosted by other projects.
