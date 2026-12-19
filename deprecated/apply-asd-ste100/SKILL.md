@@ -1,9 +1,13 @@
 ---
 name: apply-asd-ste100
-description: Draft, revise, or review technical documentation using ASD-STE100 Simplified Technical English for the requested issue (Issue 9 by default), with source-checked writing rules and vocabulary, or apply its clarity principles without claiming compliance.
+description: Deprecated internal reference for drafting, revising, and reviewing technical documentation using ASD-STE100 Simplified Technical English.
+metadata:
+  internal: true
 ---
 
-# Applying ASD-STE100
+# Applying ASD-STE100 (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Preserve technical meaning while making documentation clear and unambiguous.
 Use ASD-STE100 Issue 9 (2025-01-15) unless the user specifies another issue.

@@ -157,7 +157,6 @@ Source: `writing/skills/`.
 
 | Skill | Use it for |
 | --- | --- |
-| `apply-asd-ste100` | Drafting, revising, and reviewing technical documentation with ASD-STE100 rule and vocabulary checks for the requested issue (Issue 9 by default), or clarity principles without a compliance claim. |
 | `apply-imrad` | Evidence-traceable IMRaD fit checks, reviews, transformations, and drafts. |
 | `calibrate-writing-style` | Explicit-invocation interviews that refine reusable English and Taiwan Traditional Chinese writing-style prompts. |
 | `prompt-gpt` | Creating, revising, and reviewing prompts with GPT-specific behavior, API constraints, and migration references for the user-specified or detected runtime model. |
@@ -192,6 +191,7 @@ does not discover them.
 
 | Skill | Notes |
 | --- | --- |
+| `apply-asd-ste100` | Legacy workflow for drafting, revising, and reviewing technical documentation using ASD-STE100 Simplified Technical English. Includes an Issue 9 guide. |
 | `explain-step-by-step` | Legacy workflow for explaining complex topics step by step with examples and supporting evidence. |
 | `apply-google-style` | Legacy workflow for writing, refactoring, and reviewing code and documentation using Google’s style guides. It combined `apply-google-rust-style` and `apply-google-typescript-style`. |
 | `harden-code-paths` | Legacy workflow for confirming and fixing edge cases, failure modes, and verified security findings. |
