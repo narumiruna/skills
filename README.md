@@ -138,7 +138,7 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `improve-agent-harnesses` | Testing and automatically applying measured improvements to skills under `~/.agents/skills/`, including itself, on request or after a reproducible skill failure. |
 | `lean-find-bugs` | Finding internal contradictions in a file or directory (default: the current working directory). Derive both sides from the code itself and report only conflicts proved with `lean-verify` in Lean 4 and reproduced in the original program. |
 | `lean-verify` | Mathematical proof requests, even without an explicit Lean request, and formal verification of claims such as program properties and algorithm correctness. For ordinary proof requests, check with Lean when an existing setup is sufficient. |
-| `propose-ranked-options` | Getting alternative names, refactoring approaches, UI/UX ideas, or other improvements ranked out of 100. Also scores and ranks proposals you supply. Shows differences with examples or diagrams and creates interactive HTML previews when trying the options helps you choose. |
+| `propose-ranked-options` | Getting alternative names, refactoring approaches, UI/UX ideas, or other improvements ranked out of 100. Also ranks proposals you supply and helps you choose between possible goals for a plan. Shows differences with examples, diagrams, or interactive HTML previews when helpful. |
 | `prune-code-comments` | Auditing and pruning source comments, tracking workarounds as issues, moving decisions to ADRs, and preventing new comments with a lint baseline. |
 | `prune-docs` | Explicitly pruning documentation by removing or simplifying claims that code confirms are redundant, incorrect, or outdated. Deletes wholly outdated documents, leaves code unchanged, and reports a high-level Git-style diff. |
 | `refine-docs` | Polishing wording, reorganizing sections, or removing repeated ideas within or across specified documents (Markdown by default), without changing meaning or verifying claims against code. |
@@ -150,7 +150,7 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `write-agent-skills` | Creating and maintaining Agent Skills, including naming, reviewing, validating, and improving when they load and what they do. |
 | `write-agents-md` | Creating, reviewing, and automatically maintaining lean, evidence-backed `AGENTS.md` guidance at the narrowest applicable scope. |
 | `write-markdown-templates` | Creating or revising reusable Markdown document templates, including filenames, sections, placeholders, and writing prompts, rather than filling them in. |
-| `write-plans` | Drafting, revising, and tracking implementation plan files, completion evidence, external handoff, and completed-plan cleanup; use `execute-plans` for implementation-to-PR delivery. |
+| `write-plans` | Drafting, revising, and tracking implementation plan files, including completion evidence, external handoff, and cleanup. Can use `propose-ranked-options` to clarify choices that affect scope or acceptance criteria. Use `execute-plans` for implementation-to-PR delivery. |
 
 The former `create-agent-skills` skill is now named `write-agent-skills`.
 

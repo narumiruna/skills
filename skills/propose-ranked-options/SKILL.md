@@ -1,6 +1,6 @@
 ---
 name: propose-ranked-options
-description: Propose and rank improvements when the user asks for alternative names, refactoring approaches, UI/UX ideas, or other ways to improve a target. Also use when asked to score or rank proposed improvements. Skip requests to just compare existing options or implement a chosen change.
+description: Propose and rank improvements when the user asks for alternative names, refactoring approaches, UI/UX ideas, or other ways to improve a target. Also use when asked to score or rank proposed improvements. When drafting or revising a plan, consider ranking alternatives if the user's goal is unclear and the choice affects scope or acceptance criteria. Skip requests to just compare existing options or implement a chosen change.
 ---
 
 # Propose Ranked Options
