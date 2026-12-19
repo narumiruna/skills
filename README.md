@@ -108,7 +108,7 @@ Run `/reload` in an open session after adding or renaming a skill.
 Use `/skill:<name>` to invoke a skill with arguments:
 
 ```text
-/skill:propose-ranked-options skills/address-pr-feedback/ naming
+/skill:propose-ranked-options skills/address-pr-feedback/
 ```
 
 ## 🧰 Skill Catalog
@@ -134,7 +134,7 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `improve-agent-harnesses` | Testing and automatically applying measured improvements to skills under `~/.agents/skills/`, including itself, on request or after a reproducible skill failure. |
 | `lean-find-bugs` | Finding internal contradictions in a file or directory (default: the current working directory). Derive both sides from the code itself and report only conflicts proved with `lean-verify` in Lean 4 and reproduced in the original program. |
 | `lean-verify` | Mathematical proof requests, even without an explicit Lean request, and formal verification of claims such as program properties and algorithm correctness. For ordinary proof requests, check with Lean when an existing setup is sufficient. |
-| `propose-ranked-options` | Getting alternative names, refactoring approaches, UI/UX ideas, or other improvements ranked out of 100. Also ranks proposals you supply and helps you choose between possible goals for a plan. Shows differences with examples, diagrams, or interactive HTML previews when helpful. |
+| `propose-ranked-options` | Finding what to improve or exploring alternatives for a specific goal. Ranks new or supplied proposals out of 100 and highlights differences with examples, diagrams, or interactive HTML previews when helpful. Can also help you choose between possible goals for a plan. |
 | `prune-code-comments` | Auditing and pruning source comments, tracking workarounds as issues, moving decisions to ADRs, and preventing new comments with a lint baseline. |
 | `prune-docs` | Explicitly pruning documentation by removing or simplifying claims that code confirms are redundant, incorrect, or outdated. Deletes wholly outdated documents, leaves code unchanged, and reports a high-level Git-style diff. |
 | `refine-docs` | Polishing wording, reorganizing sections, or removing repeated ideas within or across specified documents (Markdown by default), without changing meaning or verifying claims against code. |
