@@ -36,8 +36,6 @@ wsl.exe -d "$WSL_DISTRO_NAME" --cd "$PWD" -- pi --version &&
 
 For a WSL shell alone, skip the Pi check and omit the final `-- pi`.
 Keep `-- pi` rather than `--exec pi` when Pi depends on the distribution's shell for its PATH.
-Use this direct launch for a visible Pi pane, not Pi Fleet's `session_spawn`, which can look for `REX_BIN_DIR/rex` instead of `rex.exe`.
-If the user needs a Fleet connection, a standalone Pi pane is not a substitute.
 
 Save the full `block_ids[0]` from the split response as `pane`, not `anchor_id`.
 Read the JSON directly if `jq` is missing or broken.
