@@ -56,7 +56,7 @@ Follow global defaults; this file contains only repository-specific additions an
 
 - Keep active skills in their source roots:
   - Global skills: `skills/<skill-name>/SKILL.md`, except for grouped skills at `skills/design/<skill-name>/SKILL.md` and `skills/sim/<skill-name>/SKILL.md`.
-  - Category skills: `{writing,research,visuals,design,code-quality,workflow}/skills/<skill-name>/SKILL.md`, with no deeper category directories.
+  - Category skills: `{writing,research,design,code-quality}/skills/<skill-name>/SKILL.md`, with no deeper category directories.
 - `.agents/skills` is a tracked symlink to `skills/` for local discovery, not a separate source root.
 - Keep deprecated skills in `deprecated/<skill-name>/SKILL.md`, outside active discovery.
 - Keep optional supporting material inside its skill directory under `references/`, `scripts/`, `assets/`, or `agents/`.

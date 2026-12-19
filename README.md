@@ -1,6 +1,6 @@
 # Skills
 
-Reusable agent skills for coding, writing, research, and slide work. This repo is organized for Codex-first workflows and can also be installed as a standard skills repo.
+Reusable agent skills for coding, writing, research, and design. This repo is organized for Codex-first workflows and can also be installed as a standard skills repo.
 
 ## 🚀 Quick Start
 
@@ -39,13 +39,11 @@ current project.
 ```shell
 npx skills add narumiruna/skills/writing
 npx skills add narumiruna/skills/research
-npx skills add narumiruna/skills/visuals
 npx skills add narumiruna/skills/design
 npx skills add narumiruna/skills/code-quality
-npx skills add narumiruna/skills/workflow
 ```
 
-The former `optional/skills/` collection is now split across the six category roots below; replace its old install command with the categories you need.
+If you used the former `optional/skills/` collection, install the categories you need from the list above.
 
 ### Local checkout with a directory symlink
 
@@ -178,18 +176,6 @@ Source: `research/skills/`.
 | `explain-step-by-step` | Progressive, evidence-grounded mental models for complex material. |
 | `ground-with-google-genai` | Grounded Google Search, Maps, and specific-URL research with Gemini. |
 
-#### Slides and Visuals
-
-Source: `visuals/skills/`.
-
-| Skill | Use it for |
-| --- | --- |
-| `author-marp-slides` | Focused Marp/Marpit authoring, templates, themes, and rendered checks. |
-| `create-mermaid-diagrams` | Editable Mermaid diagrams with optional consumer-ready SVG rendering. |
-| `create-slide-decks` | Complete Marp decks with coordinated narrative, colors, visuals, and rendering. |
-| `create-svg-illustrations` | Accessible, portable SVG diagrams and illustrations for target artifacts. |
-| `design-slide-colors` | Semantic slide palettes with usage rules and measured contrast evidence. |
-
 #### Planning and Experience Design
 
 Source: `design/skills/`.
@@ -210,14 +196,6 @@ Source: `code-quality/skills/`.
 | `review-code` | Evidence-led ordinary code review with baseline security checks and authorized hardening handoff. |
 
 The former `apply-google-rust-style` and `apply-google-typescript-style` skills are merged into `apply-google-style`.
-
-#### Project and Git Workflow
-
-Source: `workflow/skills/`.
-
-| Skill | Use it for |
-| --- | --- |
-| `write-git-commits` | Drafting, validating, or creating focused Conventional Commits from diffs. |
 
 ### Saved UI Styles
 
@@ -249,6 +227,12 @@ does not discover them.
 
 | Skill | Notes |
 | --- | --- |
+| `author-marp-slides` | Legacy workflow for writing, revising, and validating Marp/Marpit slides. |
+| `create-mermaid-diagrams` | Legacy workflow for creating and validating editable Mermaid diagrams with optional SVG rendering. |
+| `create-slide-decks` | Legacy workflow for creating and revising complete Marp decks with coordinated narrative, colors, and visuals. |
+| `create-svg-illustrations` | Legacy workflow for creating and embedding accessible, portable SVG diagrams and illustrations. |
+| `design-slide-colors` | Legacy workflow for designing slide color palettes and checking contrast. |
+| `write-git-commits` | Legacy workflow for drafting, validating, or creating focused Conventional Commits from Git diffs. |
 | `create-telegraph-pages` | Legacy workflow for preparing and publishing one explicitly authorized Telegra.ph article. |
 | `grill-designs` | Legacy interview for stress-testing a plan or design one decision at a time. |
 | `write-roadmap` | Legacy workflow for creating, reviewing, and tracking strategic roadmaps and deleting them when complete. |

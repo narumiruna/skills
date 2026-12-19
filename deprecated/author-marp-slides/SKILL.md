@@ -1,9 +1,13 @@
 ---
 name: author-marp-slides
-description: Write, revise, structure, or validate Marp/Marpit Markdown slides, including directives, layouts, themes, templates, and rendered-deck checks. Use for slide authoring when palette or illustration design is not the primary task.
+description: Deprecated internal reference for writing, revising, and validating Marp/Marpit slides.
+metadata:
+  internal: true
 ---
 
-# Marp Authoring
+# Marp Authoring (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Load only the authoring detail the deck needs.
 

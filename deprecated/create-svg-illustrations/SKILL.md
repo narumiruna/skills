@@ -1,9 +1,13 @@
 ---
 name: create-svg-illustrations
-description: Create, revise, embed, or troubleshoot accessible SVG diagrams and illustrations for slide decks, documents, and other static artifacts, with portable sizing, layout, style, and validation guidance.
+description: Deprecated internal reference for creating and embedding accessible, portable SVG diagrams and illustrations.
+metadata:
+  internal: true
 ---
 
-# SVG Illustrations
+# SVG Illustrations (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Start with `references/core-rules.md`; load only the extra detail the artifact needs.
 
