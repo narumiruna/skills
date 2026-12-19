@@ -143,6 +143,7 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `write-agents-md` | Creating, reviewing, and automatically maintaining lean, evidence-backed `AGENTS.md` guidance at the narrowest applicable scope. |
 | `write-markdown-templates` | Creating or revising reusable Markdown document templates, including filenames, sections, placeholders, and writing prompts, rather than filling them in. |
 | `write-plans` | Drafting, revising, and tracking implementation plan files, including completion evidence, external handoff, and cleanup. Can use `explore-and-rank` to clarify choices that affect scope or acceptance criteria. Use `execute-plans` for implementation-to-PR delivery. |
+| [`zmx`](skills/zmx/SKILL.md) | Keeping terminal jobs running after disconnects, checking results, sending interactive input, and reconnecting to sessions with the [zmx CLI](https://zmx.sh/). |
 
 The former `create-agent-skills` skill is now named `write-agent-skills`.
 The former `propose-ranked-options` skill is now named `explore-and-rank`.
