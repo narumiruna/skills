@@ -58,9 +58,27 @@ Report only conflicts that passed both Lean verification and replay.
 Group findings by cause, order them by impact, and include:
 
 - **Conflict:** both file and line references, source hashes, what each side establishes or requires, why they must agree, and the observed impact.
-- **Lean proof:** theorem, absolute proof path, versions, check commands and results, axiom dependencies, and differences between the model and source.
+- **Lean proof:** theorem, absolute proof path in the local report, versions, check commands and results, axiom dependencies, and differences between the model and source.
 - **Reproduction:** minimal trigger, observed behavior, runnable command, and any required harness.
 
 The evidence establishes a conflict, not which side should change or whether the model matches the program for every input.
 If nothing qualifies, say that no internal contradiction passed both checks, not that the program is consistent.
 Report coverage, exclusions, unfinished work, and verification blockers separately.
+
+## Hand off verified evidence for GitHub
+
+For confirmed findings, include the evidence location and these delivery instructions in the handoff to any later fix plan or PR.
+Keep fixes and regression tests in the repository.
+By default, do not commit one-off proofs, replay scripts, reports, or hash manifests.
+Exclude build outputs and caches.
+
+- Put the evidence in the fix PR description, or in the GitHub Issue for an unfixed bug.
+  If the evidence is already in one place, link to it from the other instead of duplicating it.
+- Use the searchable heading `Lean 4 Verification` and list the source revision, Lean version, and theorem names.
+  State that the counterexamples describe the pre-fix model, not the correctness of the fix.
+  In separate `<details>` sections, include the full Lean proof source, replay scripts, and verification report with commands, results, limitations, and source and dependency hashes.
+  Use fenced code blocks and repository-relative paths.
+  Remove secrets and private data before sharing.
+- This skill does not grant authorization to create or edit a PR or Issue.
+  Without authorization or a safe destination, keep the evidence local and report what remains to publish.
+  After publication, verify the saved content and report its URL.
