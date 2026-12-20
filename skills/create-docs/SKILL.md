@@ -1,6 +1,6 @@
 ---
 name: create-docs
-description: Create a new system architecture overview (ARCHITECTURE.md), architecture decision record (ADR), request for comments (RFC), product requirements document (PRD), technical feasibility assessment, project README, glossary, contributor guide (CONTRIBUTING.md), Jira Task draft, issue draft, or pull request draft from a Markdown template. Use only when the target document does not already exist. Do not use to revise or review an existing document.
+description: Create a new architecture overview (docs/architecture/<topic>.md), architecture decision record (ADR), request for comments (RFC), product requirements document (PRD), technical feasibility assessment, project README.md, glossary (docs/glossary.md), contributor guide (CONTRIBUTING.md), Jira Task draft, issue draft, or pull request draft from a Markdown template. Use only when the target document does not already exist. Do not use to revise or review an existing document.
 ---
 
 # Create Docs
@@ -11,13 +11,13 @@ Use the document type the user requests, or choose one by the outcome they need.
 
 | Outcome | Template | Default output if the project has no convention |
 | --- | --- | --- |
-| Explain how the current system is organized and how its components interact | [Architecture overview](assets/architecture.md) | `ARCHITECTURE.md` at the project or package root |
+| Explain how a system or subsystem is organized and how its components interact | [Architecture overview](assets/architecture.md) | `docs/architecture/<topic>.md` |
 | Preserve a specific architecture decision and why it was made | [ADR](assets/adr.md) | `docs/decisions/NNNN-title-with-dashes.md` |
 | Propose a change and ask reviewers for feedback | [RFC](assets/rfc.md) | `docs/rfc/<topic>.md` |
 | Define a user problem, product requirements, and how to verify them | [PRD](assets/prd.md) | `docs/prd/<topic>.md` |
 | Assess whether a proposed solution can meet technical requirements under the given constraints | [Technical feasibility assessment](assets/technical-feasibility.md) | `docs/feasibility/<topic>.md` |
 | Explain what a project or package does and help a reader get started | [README](assets/readme.md) | `README.md` at the project or package root |
-| Define shared project terms and distinguish similar concepts | [Glossary](assets/glossary.md) | `GLOSSARY.md` at the project or package root |
+| Define shared project terms and distinguish similar concepts | [Glossary](assets/glossary.md) | `docs/glossary.md` |
 | Explain how to report issues, verify changes, and contribute | [Contributor guide](assets/contributing.md) | `CONTRIBUTING.md` at the repository root |
 | Draft a Jira Task with a clear purpose and acceptance criteria | [Jira Task](assets/jira-task.md) | Draft in chat |
 | Report a problem, request a change, or track work in a general issue | [Issue](assets/issue.md) | Draft in chat |
@@ -28,9 +28,15 @@ Use `write-plans` for an implementation task list and `write-agents-md` for agen
 ## Check that the document is new
 
 Before reading a template, check the requested path and look for the target document where the project keeps documents of that type.
-For a contributor guide, also check for existing `CONTRIBUTING` files at the repository root and in `.github/` and `docs/`, regardless of case or file extension.
-Use the default output only when neither the user nor the project specifies one.
+Ignore filename case when checking for existing documents.
+For architecture overviews, check `docs/architecture/` and the project or package root for an overview of the same topic.
+An overview of a different topic does not block creation.
+For a glossary, check both `docs/` and the project or package root.
+For a contributor guide, check for `CONTRIBUTING` files at the repository root and in `.github/` and `docs/`, regardless of file extension.
 If the target document already exists, report its path and stop without overwriting it or creating a duplicate.
+
+Use the default output only when neither the user nor the project specifies one.
+For the default architecture path, use a lowercase `<topic>`.
 For the default ADR path, use the next four-digit number (start at `0001`) and a lowercase title with hyphens.
 
 ## Create the document
