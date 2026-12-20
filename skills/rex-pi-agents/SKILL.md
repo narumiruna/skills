@@ -13,8 +13,14 @@ Never send input to or close your own pane or an unconfirmed target.
 
 ## Start an agent
 
-Check `rex whoami --json` and confirm that `block_id` matches `$REX_BLOCK` before splitting beside your pane.
+By default, keep agents for the same task in one Rex window (tab), starting with your own.
+Check `rex whoami --json` for `window_id` and confirm that `block_id` matches `$REX_BLOCK` before splitting beside your pane.
 If they differ, identify the intended anchor and substitute its full block ID.
+
+Check the pane’s columns and rows with `rex block call -b "$REX_BLOCK" size`.
+If a side-by-side split would be too narrow, consider `--split=below` or a larger pane for the same task in that window.
+Consider another window only if no split would leave enough room to read prompts and output in both panes.
+
 On WSL, follow [Start Pi from WSL](references/rex-wsl.md) instead of the native command below.
 On native Rex, choose a short task label and run:
 
@@ -23,8 +29,8 @@ name=review
 rex split -b "$REX_BLOCK" -c "$PWD" --label "pi-$name" --json -- pi
 ```
 
-Save the full `block_ids[0]` from the split as `pane`, not `anchor_id`.
-If the split times out or returns no ID, list panes before retrying to avoid duplicates.
+Save the full `block_ids[0]` from the launch as `pane`, not `anchor_id`.
+If the launch times out or returns no ID, list panes before retrying to avoid duplicates.
 Inspect the new pane to confirm Pi is ready and stop there if no task was given.
 
 ## Work with an agent
