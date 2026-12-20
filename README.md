@@ -174,19 +174,6 @@ To use a style, name it explicitly or ask the agent to read its `SKILL.md`.
 | --- | --- |
 | [Minimalist](skills/design/ui-style-minimalist/SKILL.md) | Apply the Minimalist style to web app overviews and dashboards only when explicitly selected by name or path. |
 
-### External Skills
-
-External skills recorded in [`skills-lock.json`](skills-lock.json):
-
-| Skill | Source repository |
-| --- | --- |
-| `chrome-extensions` | [GoogleChrome/modern-web-guidance][googlechrome-skills] |
-| `modern-web-guidance` | [GoogleChrome/modern-web-guidance][googlechrome-skills] |
-| `security-audit` | [cloudflare/security-audit-skill][cloudflare-skills] |
-
-[googlechrome-skills]: https://github.com/GoogleChrome/modern-web-guidance
-[cloudflare-skills]: https://github.com/cloudflare/security-audit-skill
-
 ## 🗄️ Deprecated Skills
 
 Retired skills are kept in `./deprecated/` for reference. `npx skills add`
@@ -212,7 +199,7 @@ does not discover them.
 | `grill-designs` | Legacy interview for stress-testing a plan or design one decision at a time. |
 | `write-roadmap` | Legacy workflow for creating, reviewing, and tracking strategic roadmaps and deleting them when complete. |
 | `use-jira-cli` | Legacy workflow for inspecting Jira and making explicitly authorized changes with the Jira CLI. |
-| `audit-code-security` | Legacy read-only security audit workflow; use `security-audit` for maintained security guidance and audits. |
+| `audit-code-security` | Legacy read-only security audit workflow. Install Cloudflare’s [`security-audit`](https://github.com/cloudflare/security-audit-skill) separately for maintained guidance. |
 | `checking-cli-help` | Legacy decision rule for focused command-help inspection. |
 | `cleaning-atuin-history` | Legacy Atuin audit and exact-approval cleanup preparation. |
 | `building-codex-hooks` | Version-sensitive legacy Codex CLI hook reference. |
