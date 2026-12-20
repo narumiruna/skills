@@ -13,8 +13,7 @@ Omit unconfirmed candidates from progress updates and findings.
 
 ## Set the scope
 
-- Record the working directory at task start as `<initial-cwd>`.
-  Resolve relative target paths from that directory and use it as the default scope, not the Git root.
+- Resolve relative target paths from the working directory at task start and use that directory as the default scope, not the Git root.
   If the supplied path is missing or unreadable, report the error and stop.
 - Inventory source files recursively, including untracked files and code outside the diff.
   Exclude third-party dependencies, generated files, build outputs, and caches by default.
@@ -36,7 +35,7 @@ Reduce the trigger to the essential input, initial state, environment, and event
 
 ## Prove and reproduce the same conflict
 
-1. **Prove a reachable counterexample.** Load `lean-verify` and apply its workspace rules using the original `<initial-cwd>`.
+1. **Prove a reachable counterexample.** Load `lean-verify` and follow its workspace rules.
    Model both operations and the path connecting them, including relevant numeric limits, errors, and state changes.
    Prove that a concrete trigger reaches the check and violates the condition the code requires there.
    For the example, prove `n ≤ 10 ∧ ¬ (n < 10)` at `n = 10`, not that the two comparisons always disagree.
