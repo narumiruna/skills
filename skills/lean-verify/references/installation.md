@@ -39,8 +39,7 @@ For Windows or other platform-specific installation, follow the upstream elan in
 
 ## Initialize or Reuse the Project
 
-Set `workspace="$PWD/lean"` once in `<initial-cwd>`, before changing directories.
-Reuse that absolute path in later shells.
+Set `workspace="$HOME/.lean"` in each shell that uses `"$workspace"`.
 
 1. Inspect `"$workspace"` before writing there.
    - If it contains a `lean-toolchain` and either `lakefile.toml` or `lakefile.lean`, inspect and reuse that project.

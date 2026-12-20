@@ -13,8 +13,7 @@ Omit unconfirmed candidates from progress updates and findings.
 
 ## Set the scope
 
-- Record the working directory at task start as `<initial-cwd>`.
-  Resolve relative target paths from that directory and use it as the default scope, not the Git root.
+- Resolve relative target paths from the working directory at task start and use that directory as the default scope, not the Git root.
   If the supplied path is missing or unreadable, report the error and stop.
 - Inventory source files recursively, including untracked files and code outside the diff.
   Exclude third-party dependencies, generated files, build outputs, and caches by default.
@@ -36,12 +35,16 @@ Reduce the trigger to the essential input, initial state, environment, and event
 
 ## Prove and reproduce the same conflict
 
-1. **Prove a reachable counterexample.** Load `lean-verify` and apply its workspace rules using the original `<initial-cwd>`.
+1. **Prove a reachable counterexample.** Load `lean-verify` and identify its workspace.
+   Before setup or any writes, resolve symbolic links in the target and workspace paths.
+   If the paths match or one is inside the other, stop and ask the user how to proceed.
+   Otherwise, follow the workspace rules in `lean-verify`.
    Model both operations and the path connecting them, including relevant numeric limits, errors, and state changes.
    Prove that a concrete trigger reaches the check and violates the condition the code requires there.
    For the example, prove `n ≤ 10 ∧ ¬ (n < 10)` at `n = 10`, not that the two comparisons always disagree.
    Do not assume contradictory premises, hard-code the outcome, or treat an unreachable branch alone as a reproduced defect.
-2. **Check the proof.** Run `lake build`, check the proof file with `lake env lean`, and inspect `#print axioms` for the final theorem.
+2. **Check the proof.** Follow `lean-verify` to check the proof file and inspect `#print axioms` for the final theorem before adding the module to the shared build.
+   Confirm that `lake build` checks the module.
    Reject incomplete proofs, `sorry`, `admit`, and unapproved axioms, including those in dependencies.
    Neither `#eval` nor a successful build alone establishes the claim.
 3. **Replay the trigger.** Run the unchanged entry point in an isolated, non-destructive environment.
