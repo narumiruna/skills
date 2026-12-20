@@ -29,7 +29,10 @@ Put Rex options before `--` and the program and its arguments after it.
   Use `--split=below`, `--split=above`, or `--split=left` to change direction.
   `--ratio 30` gives the new pane 30 percent of the split.
 - Add `--focus=false` to keep the current pane focused while starting Pi.
-- For a separate tab, use `rex run` instead of `rex split -b "$anchor"` with the same launch arguments.
+- List panes in the confirmed window with `rex block ls -w "$window_id" --json`.
+  Compare candidates with `rex block call -b "$pane" size` using each full block ID.
+- If the window has no room for another split, replace `rex split -b "$anchor"` and any split options with `rex run`.
+  Keep the same launch arguments and use the new pane as the anchor for subsequent agents.
   Omit `--wait` for interactive Pi: it waits for the program to exit, not for a reply.
 - To show an existing agent, use `rex focus "$pane"`.
   `rex zoom "$pane" --on` maximizes the pane and `--off` restores the layout.
