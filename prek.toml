@@ -8,11 +8,6 @@ rev = "v6.0.0"
 hooks = [{ id = "check-yaml" }, { id = "check-json" }, { id = "end-of-file-fixer" }, { id = "mixed-line-ending", args = ["--fix=lf"] }, { id = "trailing-whitespace" }]
 
 [[repos]]
-repo = "https://github.com/simple-icons/svglint"
-rev = "v4.2.1"
-hooks = [{ id = "svglint" }]
-
-[[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
 rev = "v0.15.21"
 hooks = [{ id = "ruff", args = ["--fix"] }, { id = "ruff-format" }]
