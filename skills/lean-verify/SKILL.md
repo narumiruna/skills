@@ -39,25 +39,27 @@ Verify the intended claim, not only a simpler replacement that Lean can prove.
 1. Write the definitions and theorem statements before developing the proofs.
 2. Check that each statement matches the original claim and that its hypotheses are meaningful and jointly satisfiable.
 3. Search the installed libraries for existing definitions and lemmas before creating replacements.
-4. Include each new module in the library's import graph so the project build checks it.
-5. If a proof attempt fails, try another argument or look for a counterexample under the original hypotheses.
+4. If a proof attempt fails, try another argument or look for a counterexample under the original hypotheses.
    Explain and get agreement on any change to the claim or model before proving a substitute.
-6. Do not substitute `sorry`, `admit`, new axioms, or unsafe declarations for a proof.
+5. Do not substitute `sorry`, `admit`, new axioms, or unsafe declarations for a proof.
 
 ## Check the Result
 
 Run commands from the verification project root.
 Replace example module paths and theorem names with the actual task names.
 
-1. Run `lake build` and inspect the diagnostics for the task modules, not only the exit status.
-2. Run `lake env lean Verifier/TaskName.lean` to check the task file directly.
-3. Add `#print axioms Verifier.TaskName.claim` for each final theorem and rerun the file to inspect its transitive axiom dependencies.
+1. Build any missing dependencies, then run `lake env lean Verifier/TaskName.lean` to check each new module directly.
+2. Add `#print axioms Verifier.TaskName.claim` for each final theorem and rerun the file to inspect its transitive axiom dependencies.
    - Reject `sorryAx` and unapproved custom axioms, including those hidden in helper lemmas.
    - Disclose standard axioms such as `propext`, `Classical.choice`, and `Quot.sound` when present.
    - Disclose additional trust in evaluators or compiled code, such as `native_decide`; do not describe such a result as ordinary kernel-only checking.
+3. Only after the direct checks pass, add the new modules to the library's import graph.
+   Run `lake build` and inspect the diagnostics for the task modules, not only the exit status.
 4. Recheck the theorem statements and source correspondence after the final edits.
    - Sample executions, `#eval`, and a successful build alone do not establish the intended claim.
 5. If proof checking fails or setup is blocked, report the exact failure and the remaining obligation instead of claiming verification.
+   - If a task module fails after you import it, remove only the imports you added to include the failed attempt in the shared build.
+     Keep the proof sources for recovery and rerun `lake build` to check the remaining project.
    - Distinguish a demonstrated counterexample from an incomplete proof attempt.
 
 ## Report
