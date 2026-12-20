@@ -1,6 +1,7 @@
 # {{Topic}}
 
-<!-- Always keep the four unmarked sections.
+<!-- Use only the topic as the title, without a document type prefix or suffix.
+Always keep the four unmarked sections.
 For a brief assessment, use these alone without omitting facts that affect the conclusion.
 Combine optional sections as needed for a deeper analysis, an experiment, or a comparison. -->
 
