@@ -1,11 +1,15 @@
 ---
 name: give-language-feedback
-description: Proactively suggest one useful grammar or wording improvement from the user's current message in any language, including mixed-language messages, even without a request for language help, while continuing the main task.
+description: Deprecated internal reference for giving one grammar or wording tip alongside the main task.
+metadata:
+  internal: true
 ---
 
-# Give Language Feedback
+# Give Language Feedback (Deprecated Reference)
 
-While this skill is active, consider each new user message for one short lesson.
+This workflow is excluded from active discovery and retained for reference.
+
+The original skill considered each new user message for one short lesson.
 
 ## Select a Sentence
 

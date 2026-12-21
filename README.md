@@ -127,7 +127,6 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `eli5` | Short explanations with no assumed background, including “explain like I’m five” requests or requests for the gist. Leads with one compact visual, then gives the main answer in plain language and uses short steps when needed. |
 | `execute-plans` | Executing a plan identified in the current conversation on a focused branch and opening a PR by default after required local checks pass. Use `write-plans` to draft or track plans. |
 | `explore-and-rank` | Finding improvements, ranking your proposals, or choosing a plan goal. Ranks options out of 100 for each decision. If any group needs HTML, one preview shows all groups and lets you copy decisions back to chat. You can request new options for one group without losing the others. |
-| `give-language-feedback` | Proactive, one-sentence grammar or wording feedback in any language alongside the main task, without requiring a language-help request. |
 | `improve-agent-harnesses` | Testing and automatically applying measured improvements to skills under `~/.agents/skills/`, including itself, on request or after a reproducible skill failure. |
 | `lean-find-bugs` | Finding internal contradictions in a file or directory (default: the current working directory). Derive both sides from the code itself and report only conflicts proved with `lean-verify` in Lean 4 and reproduced in the original program. |
 | `lean-verify` | Mathematical proof requests, even without an explicit Lean request, and formal verification of claims such as program properties and algorithm correctness. For ordinary proof requests, check with Lean when an existing setup is sufficient. |
@@ -181,6 +180,7 @@ does not discover them.
 
 | Skill | Notes |
 | --- | --- |
+| `give-language-feedback` | Legacy workflow for offering one grammar or wording tip alongside the main task without an explicit request. |
 | `apply-asd-ste100` | Legacy workflow for drafting, revising, and reviewing technical documentation using ASD-STE100 Simplified Technical English. Includes an Issue 9 guide. |
 | `explain-step-by-step` | Legacy workflow for explaining complex topics step by step with examples and supporting evidence. |
 | `apply-google-style` | Legacy workflow for writing, refactoring, and reviewing code and documentation using Google’s style guides. It combined `apply-google-rust-style` and `apply-google-typescript-style`. |
