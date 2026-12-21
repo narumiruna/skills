@@ -26,10 +26,16 @@ Verify the intended claim, not only a simpler replacement that Lean can prove.
 
 ## Prepare the Workspace
 
-1. Use `~/.lean/` as the shared verification workspace, regardless of the working directory, repository, or target path.
+1. Treat `~/.lean/` as a container, not a Lean project.
+   Choose the workspace by verification target, not by the current directory or session.
+   - For a Git repository, use `~/.lean/<repo>/` with the repository name from `origin` or, if unavailable, the repository root directory name.
+     If the name is `standalone` or another project already uses it, use `~/.lean/<owner>/<repo>/` without moving the existing project.
+   - For a project outside Git, use `~/.lean/<project-name>/`.
+   - Reserve `~/.lean/standalone/` for formal proofs with no target project.
+   - If the workspace is ambiguous or belongs to another project, ask before writing.
 2. Read [installation and project setup](references/installation.md) before installing tools, initializing a project, or changing dependencies.
 3. Keep the Lean 4 project and verification artifacts in that workspace.
-4. Reuse existing proofs and dependencies without overwriting unrelated work.
+4. Reuse the selected project's proofs and dependencies across sessions without overwriting unrelated work.
 5. Choose a unique Lean module and namespace for each task, such as `Verifier/TaskName.lean` and `Verifier.TaskName` in a newly initialized project.
    - For an existing project, follow its library layout instead.
 6. Use Lean core and Std when sufficient; add mathlib, CSLib, or Batteries only for definitions or tactics the task needs.

@@ -39,9 +39,10 @@ For Windows or other platform-specific installation, follow the upstream elan in
 
 ## Initialize or Reuse the Project
 
-Set `workspace="$HOME/.lean"` in each shell that uses `"$workspace"`.
+In each shell, set `workspace` to the absolute path from [Prepare the Workspace](../SKILL.md#prepare-the-workspace).
+For example, `workspace="$HOME/.lean/pi-sync"` selects the `pi-sync` project.
 
-1. Inspect `"$workspace"` before writing there.
+1. Before writing, inspect only the selected `"$workspace"` for an existing project.
    - If it contains a `lean-toolchain` and either `lakefile.toml` or `lakefile.lean`, inspect and reuse that project.
    - If it contains unrelated files or an incomplete project, stop and resolve the layout with the user rather than overwriting or reinitializing it.
    - Initialize only when the directory is absent or confirmed empty.
