@@ -137,7 +137,6 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | [`refine-uiux`](skills/design/refine-uiux/SKILL.md) | Finding what gets in the way in an existing app, web flow, or terminal UI (TUI), then making small, verified fixes or showing comparable samples when the user needs to choose between approaches. |
 | `resolve-github-issues` | Investigating GitHub issues, obtaining explicit plan approval, handing off to `write-plans` and `execute-plans`, then verifying and reporting the issue outcome. |
 | `review-pull-requests` | Complete read-only PR assessments and merge verdicts, with pinned commits, base/head bug reproduction, impact, risks, and verification. |
-| [`rex-pi-agents`](skills/rex-pi-agents/SKILL.md) | Starting, listing, inspecting, messaging, and closing Pi agents in Rex panes, including from WSL. An option when another agent could help, even if the request does not mention Rex or Pi. |
 | [`rex-wsl`](skills/rex-wsl/SKILL.md) | Controlling Windows-hosted Rex from WSL with `rex.exe`, including opening Pi in a split, sending prompts, and verifying terminal output. |
 | `show-diff` | Comparing subjects or repository changes, even without a diff request. Chooses a Git-style summary, table, or Mermaid diagram, with versioned format preferences by comparison type. Shows the actual patch on request when available. |
 | [`terminal-browser`](skills/terminal-browser/SKILL.md) | Showing websites or local HTML in a terminal split and interacting with open tabs. Requires the [Terminal Browser CLI](https://github.com/zenbu-labs/terminal-browser); this skill comes from [v0.16.3](https://github.com/zenbu-labs/terminal-browser/releases/tag/v0.16.3). |
@@ -146,6 +145,7 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `write-markdown-templates` | Creating or revising reusable Markdown document templates, including filenames, sections, placeholders, and writing prompts, rather than filling them in. |
 | `write-plans` | Drafting, revising, and tracking implementation plan files, including completion evidence and external handoff. Keeps plans by default; cleanup requires an explicit request for that specific completed plan. Can use `explore-and-rank` to clarify choices that affect scope or acceptance criteria. Use `execute-plans` for implementation-to-PR delivery. |
 | [`zmx`](skills/zmx/SKILL.md) | Keeping terminal jobs running after disconnects, checking results, sending interactive input, and reconnecting to sessions with the [zmx CLI](https://zmx.sh/). |
+| [`zmx-pi-agents`](skills/zmx-pi-agents/SKILL.md) | Starting, listing, inspecting, messaging, and closing Pi agents in persistent zmx sessions, including for independent work that can run in parallel. |
 
 The former `create-agent-skills` skill is now named `write-agent-skills`.
 The former `propose-ranked-options` skill is now named `explore-and-rank`.
@@ -181,6 +181,7 @@ does not discover them.
 
 | Skill | Notes |
 | --- | --- |
+| `rex-pi-agents` | Legacy workflow for managing Pi agents in Rex panes, including from WSL. |
 | `give-language-feedback` | Legacy workflow for offering one grammar or wording tip alongside the main task without an explicit request. |
 | `apply-asd-ste100` | Legacy workflow for drafting, revising, and reviewing technical documentation using ASD-STE100 Simplified Technical English. Includes an Issue 9 guide. |
 | `explain-step-by-step` | Legacy workflow for explaining complex topics step by step with examples and supporting evidence. |

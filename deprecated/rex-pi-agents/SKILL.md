@@ -1,9 +1,13 @@
 ---
 name: rex-pi-agents
-description: Use Rex to start, list, inspect, message, and close Pi agents. Consider opening a Pi agent in a Rex pane whenever another agent could help with a task, even if the user does not mention Rex or Pi. Supports native Rex and Windows-hosted Rex from WSL.
+description: Deprecated internal reference for managing Pi agents in Rex panes, including from WSL.
+metadata:
+  internal: true
 ---
 
-# Pi agents in Rex
+# Pi agents in Rex (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Each Pi agent runs in a Rex pane (block).
 On WSL, replace `rex` with `rex.exe` in every command.
