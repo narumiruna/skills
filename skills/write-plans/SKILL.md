@@ -1,6 +1,6 @@
 ---
 name: write-plans
-description: Draft, revise, or track implementation plan files for non-trivial work with sequencing, tradeoffs, unknowns, or risks, including completion evidence, external handoff, and completed-plan cleanup; use execute-plans for implementation-to-PR delivery.
+description: Draft, revise, or track implementation plan files for non-trivial work with sequencing, tradeoffs, unknowns, or risks, including completion evidence, external handoff, and user-requested cleanup of completed plans; use execute-plans for implementation-to-PR delivery.
 ---
 
 # Writing Plans
@@ -82,7 +82,7 @@ Name any external prerequisite that must be met for the expected change to take 
 
 While tracking authorized implementation:
 
-- Report progress by requested deliverable, separating partial work from results that meet all acceptance criteria.
+- Report progress by requested deliverable, separating completion of the authorized scope from completion of the whole plan.
   Do not count a placeholder as a finished deliverable unless the user explicitly requested the placeholder itself.
 - Check a task only after its acceptance method passes, adding concise evidence when completion is not obvious from repository state.
 - Leave failed or unavailable agent checks open; use External Handoff only for work outside the agent's capabilities or authorization.
@@ -93,7 +93,18 @@ While tracking authorized implementation:
 
 Declare agent-plan completion only when every task and completion check has valid evidence, required gates pass or have an authorized exception, material unknowns and risks have a clear disposition, and external handoff preparation is complete.
 Agent-plan completion does not establish product acceptance or release readiness.
-Before deleting a completed saved plan, preserve unresolved external items in an appropriate retained repository document, using an existing acceptance or operations document when suitable, or in an explicitly requested chat-only handoff.
-Do not require a new file or external issue for every plan.
 Report verified work, unverified external checks, release restrictions, and the retained handoff location when applicable.
-Only then delete the completed saved plan and report its path; never delete a chat-only plan or one with missing completion evidence.
+
+## Saved Plan Retention
+
+Keep saved plans by default, even after a successful PR.
+Only consider deletion if the user explicitly requests deletion of that specific plan.
+Before cleanup, reread the entire current file, including phases and deliverables described in prose, tables, or appendices.
+If any phase is deferred, blocked, out of scope, incomplete, or unclear, keep the plan intact and report its path and the remaining work.
+Checked boxes and a handoff summary do not replace unfinished work.
+
+Never delete a chat-only plan or a saved plan with missing completion evidence.
+For an authorized deletion, verify that the whole plan meets the completion criteria above.
+Preserve unresolved external items in a retained repository document or an explicitly requested chat-only handoff before deletion.
+Prefer an existing acceptance or operations document; do not require a new file or issue for every plan.
+Delete only the approved file and report its path.
