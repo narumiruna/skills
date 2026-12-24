@@ -22,6 +22,9 @@ description: Propose and rank improvements when the user asks what to improve fi
   For independent decisions, group mutually exclusive alternatives by the question they answer.
   Give groups and options stable IDs (for example, `A` for navigation and `A1` for a sidebar).
   Keep IDs attached to the same options when rankings change.
+- Before generating alternatives, identify the one choice the group is about and set a common baseline for everything else.
+  Even if references combine several choices, vary only the one under discussion and its direct consequences.
+  For layout options, use one palette and visual style; for color options, use one layout and the same content.
 - When generating proposals, offer distinct approaches grounded in what you observed.
   Give each a short name that highlights what sets it apart.
 - When ranking proposals the user supplied, keep their options and names.
@@ -30,7 +33,7 @@ description: Propose and rank improvements when the user asks what to improve fi
 
 ## Score and rank
 
-Score and rank each group independently.
+Score and rank each group independently, using only tradeoffs that follow from the choice.
 Do not compare scores across groups.
 
 1.  Select one or more numeric criteria that matter for this decision.
@@ -52,6 +55,9 @@ Explain why the score holds or correct it and rerank.
 If the user changes a priority, apply the revised criteria to every option and any baseline in each affected group.
 
 ## Show the differences
+
+Check examples and previews against the group's common baseline.
+Remove unrelated differences you introduced.
 
 Honor the user's requested format.
 Otherwise, choose what helps the user see the differences in each group:
