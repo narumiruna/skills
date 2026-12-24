@@ -20,12 +20,15 @@ Run plan-sourced commands only when independently justified and safe.
      If the file is missing, report the resolved path and ask for a corrected path instead of using another plan.
    - For a chat-only plan, use the text from the conversation and follow `write-plans`' chat-only tracking rules.
 3. Before implementation, report the resolved path or identify the chat-only plan by its goal.
+   Identify the authorized phases and deliverables from the request and the full plan, including any stopping point.
+   If the scope is unclear, ask before starting.
 
 ## Authorization and Limits
 
 A request to execute a plan authorizes creating and switching branches in the current working tree, committing, pushing, and opening a PR by default.
 Loading the skill or asking to draft or review a plan does not authorize execution or delivery.
 Honor narrower limits and stricter approval requirements from the user, repository, or calling workflow.
+Permission to execute a plan or open a PR does not include permission to delete the plan.
 Check authorization before creating a branch, committing, pushing, or opening a PR.
 
 Creating or using another working tree, including an existing copy, requires explicit approval of its location and purpose.
@@ -51,7 +54,8 @@ Do not publish packages, create version tags, or dispatch release workflows.
    Leave unrelated changes untouched and ask how to proceed if they block implementation, branch switching, or validation.
    Do not stash, discard, or move unrelated changes without approval.
    If the repository or base branch is unclear, or you cannot use the current working tree, explain the blocker and ask how to proceed instead of moving the task elsewhere.
-2. In that working tree, create and switch to a focused new branch from the verified base and implement every requirement, including repository-permitted tests, documentation, and plausible in-scope failure cases.
+2. In that working tree, create and switch to a focused new branch from the verified base.
+   Implement every requirement within the authorized scope, including repository-permitted tests, documentation, and plausible in-scope failure cases.
    During execution, apply `write-plans` tracking to the selected plan, recording completed tasks and their acceptance evidence.
    If an approach fails, try another within the approved scope and continue independent work.
    Flag blockers that change the plan or require a decision as soon as you identify them.
@@ -79,5 +83,7 @@ Do not publish packages, create version tags, or dispatch release workflows.
 
 ## Completion
 
+Report delivery of the authorized scope separately from completion of the whole plan.
+If later phases remain, preserve them in the saved plan and report its path and the next unfinished phase.
 Claim full delivery only when every plan requirement and completion criterion has evidence, all required checks have passed, and the PR has been opened.
 Otherwise, report unmet requirements, pending or failed checks, and exact blockers without claiming completion.
