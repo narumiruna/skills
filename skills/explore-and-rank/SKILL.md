@@ -24,7 +24,8 @@ description: Propose and rank improvements when the user asks what to improve fi
   Keep IDs attached to the same options when rankings change.
 - Before generating alternatives, identify the one choice the group is about and set a common baseline for everything else.
   Even if references combine several choices, vary only the one under discussion and its direct consequences.
-  For layout options, use one palette and visual style; for color options, use one layout and the same content.
+  When comparing layouts alone, keep the palette and visual style fixed; when comparing colors alone, keep the layout and content fixed.
+  If the user explicitly asks to compare combinations, keep each requested combination together as one option.
 - When generating proposals, offer distinct approaches grounded in what you observed.
   Give each a short name that highlights what sets it apart.
 - When ranking proposals the user supplied, keep their options and names.
