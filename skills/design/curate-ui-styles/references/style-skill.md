@@ -43,7 +43,7 @@ Omit interview history, option letters, draft references, and temporary preview 
 - **List or show:** Read saved skills from the chosen catalog and show their names, scope, and paths without editing them.
 - **Compare:** Load the selected style skills and render them on the same screen under the same content and viewport constraints.
   Label differences and note any missing rules instead of attributing preview defaults to the skills.
-- **Copy:** Confirm the source and destination, require an unused ID, and change the human title and the frontmatter name and description in the copy.
+- **Copy:** Confirm the source and destination, follow the destination rules in `SKILL.md`, and adjust the title, frontmatter name and description for the copy.
 - **Refine:** Preserve all rules unrelated to the confirmed change and check that the base file has not changed since the draft was started before writing.
   If it changed, review the overlap before overwriting any rule.
 - **Reuse:** Give the agent the saved `SKILL.md` path and name the style to apply.

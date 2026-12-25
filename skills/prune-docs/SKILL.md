@@ -23,19 +23,21 @@ Do not create commits unless explicitly requested.
    Require concrete evidence of a semantic match or contradiction rather than relying on similar wording, names, comments, or isolated declarations.
    Check implementation history when needed to verify that behavior was removed or superseded.
    If the first search fails, trace the relevant entry point or configuration before classifying the claim as `NO_CODE_MATCH`.
-   Keep unresolved claims and continue verifying the rest.
+   Keep unresolved claims during evidence-based pruning and continue verifying the rest.
 5. **Classify** each claim using the table below.
 6. **Modify** documentation according to the classification.
    Capture each file's working-tree contents before editing so you can verify and summarize only this run's edits.
    Preserve existing user edits and report any finding you cannot apply without disturbing them.
-   Prefer deletion to restatement, but preserve the meaning of any unique intent, rationale, trade-offs, and external constraints.
-   Delete a section or file if no meaningful content would remain after pruning.
+   Prefer deletion to restatement, but preserve unique intent, rationale, trade-offs and external constraints during pruning.
+   Delete a section or file if no meaningful content would remain.
    Keep remaining headings, links, and surrounding prose usable without unrelated reformatting.
-7. **Report** after checking that the diff contains only intended documentation edits and that each edit has supporting code evidence.
+   If the user explicitly requests removing specific unique or unresolved content, treat that as a separate editorial decision.
+   Flag any loss of essential guidance and distinguish the user's decision from what the code proves.
+7. **Report** after checking that the diff contains only intended documentation edits and each pruning decision has supporting evidence.
 
 ## Classifications
 
-| Classification | Criteria | Action |
+| Classification | Criteria | Default action |
 | --- | --- | --- |
 | `DUPLICATE` | Fully and reliably derivable from code with no unique information | Remove the claim. |
 | `REDUCIBLE` | Contains both reliably derivable details and unique information | Remove only the redundant details. |
@@ -49,7 +51,7 @@ Do not keep reliably derivable details solely to save exploration time, tokens, 
 
 ## Output
 
-- **Summary:** List changed files and counts for every classification in the table, using the labels exactly as written.
+- **Summary:** List changed files and classification counts using the table's labels; identify user-directed removals separately.
 - **Changes:** Show a high-level Git-style diff of this run's edits only.
   Label it as a summary, not a patch, and use one fenced `diff` block with `diff --git` headers for repository-relative paths.
   Group related edits under `@@ <scope> @@ <key difference>` and use `-` and `+` lines to summarize what was removed or simplified and what remains, if anything.

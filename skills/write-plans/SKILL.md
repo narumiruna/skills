@@ -1,12 +1,12 @@
 ---
 name: write-plans
-description: Draft, revise, or track implementation plan files for non-trivial work with sequencing, tradeoffs, unknowns, or risks, including completion evidence, external handoff, and user-requested cleanup of completed plans; use execute-plans for implementation-to-PR delivery.
+description: Draft, revise, or track implementation plan files for non-trivial work with sequencing, tradeoffs, unknowns, or risks, including completion evidence, external handoff, and explicitly requested cleanup or cancellation. Use execute-plans for implementation-to-PR delivery.
 ---
 
 # Writing Plans
 
 This skill owns plan authoring, progress tracking, handoff, and cleanup, not implementation.
-For a request to execute a plan, use `execute-plans`, which opens a PR by default after required local checks pass.
+For execution and delivery, use `execute-plans` and pass along the user's scope, limits and explicit exceptions.
 Do not infer implementation or publication permission from a request to draft, revise, or track a plan.
 
 Save a drafted plan to a file unless the user requests chat-only output.
@@ -115,16 +115,17 @@ Report verified work, unverified external checks, release restrictions, and the 
 
 ## Saved Plan Retention
 
-Keep saved plans and their attachments by default, even after a successful PR.
-Only consider deletion if the user explicitly requests deletion of that specific plan.
-Before cleanup, reread the entire current file, including phases and deliverables described in prose, tables, or appendices.
-If any phase is deferred, blocked, out of scope, incomplete, or unclear, keep the plan intact and report its path and the remaining work.
-Checked boxes and a handoff summary do not replace unfinished work.
+Keep plans and attachments by default, even after a successful PR.
+Delete a saved plan only when the user explicitly requests deletion of that specific plan.
+Read the whole plan first, including deferred phases and external handoffs.
 
-Never delete a chat-only plan or a saved plan with missing completion evidence.
-For an authorized deletion, verify that the whole plan meets the completion criteria above.
-Preserve unresolved external items in a retained repository document or an explicitly requested chat-only handoff before deletion.
-Prefer an existing acceptance or operations document; do not require a new file or issue for every plan.
-Approval to delete the plan does not include its attachments.
-Delete only explicitly approved plan files or attachment copies and report their paths.
-Never delete original inputs.
+- For completed work, verify the completion evidence and retain any unresolved external handoff in a repository document or a user-requested chat summary.
+- For unfinished or unverified work, summarize what remains.
+  If the user explicitly requests deletion despite that status (for example, “cancel and delete this plan”), honor it without marking the work complete.
+  Otherwise keep the plan and ask whether to discard it.
+- Cancellation alone stops work without deleting files.
+  For a chat-only plan, report cancellation without claiming to erase chat history.
+
+Deletion of a plan does not include attachments or original inputs.
+Treat deletion of any such file as a separate destructive action requiring explicit authorization for that file.
+Verify and report the paths removed and any retained handoff.

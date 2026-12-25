@@ -1,6 +1,6 @@
 ---
 name: address-pr-feedback
-description: Address pull request feedback when asked to handle PR comments or complete review follow-up. Fix and publish in-scope changes, respond to review threads, and repeat for new feedback while bot reviews are active. Do not wait for human reviewers. Supports follow-up pull requests after merge.
+description: Address pull request feedback when asked to handle PR comments or complete review follow-up. Fix and publish in-scope changes, respond to review threads, and repeat while bot reviews are active. Wait for human reviewers only on explicit request. Supports follow-up pull requests after merge.
 ---
 
 # Address PR Feedback
@@ -47,8 +47,10 @@ Do not request additional confirmation for actions already authorized.
 
 - In scope: defects this pull request introduces, exposes, or worsens, plus fixes required to achieve its original goal.
   Show the relationship to the pull request; a pre-existing issue alone is not in scope.
-- Enhancements must fit both the pull request goal and the user-authorized scope.
-- Defer out-of-scope P1-or-lower items and recommend a separate issue or pull request without creating one.
+- Include enhancements only within the PR goal and user-authorized scope.
+- Treat specific extra fixes or enhancements the user explicitly requests as an expansion of that scope.
+  File a separate issue only if requested.
+- Defer remaining out-of-scope P1-or-lower items and recommend a separate issue or pull request.
 - For an out-of-scope P0, make only the minimum necessary fix and only with evidence that it meets the repository's P0 definition.
   If none exists, require an immediate critical incident such as widespread outage, major data loss, or an actively exploited critical vulnerability.
 - If scope or severity is uncertain, record what is missing rather than expanding scope.
@@ -64,25 +66,29 @@ Report the exact tool, authentication, permission, or validation blocker if deli
    | PR state | Branch for fixes | Publication target |
    | --- | --- | --- |
    | Open | The PR's head branch | Existing PR |
-   | Merged with actionable in-scope items | Reuse the verified pending follow-up branch; if none exists, fetch the latest remote base and create a new branch from it; never reuse the merged head | Reuse the matching open follow-up PR, or open one to the original base, linking the merged PR and addressed items |
+   | Merged with actionable in-scope items | Use the former head only if the user explicitly selects it; otherwise reuse a verified follow-up branch or fetch the latest remote base and branch from it | Reuse the matching open follow-up PR, or open one to the original base, linking the merged PR and addressed items |
    | Merged with no actionable items | None | No new PR |
 
-2. Implement every actionable in-scope item on the selected branch.
-   For implemented changes, run relevant validation, then commit and push.
-3. Open or update the publication target selected above when fixes were implemented.
+   Before reusing a merged head, verify its current tip, ownership and diff against the latest base.
+   If reuse would republish unrelated changes or overwrite work, explain the conflict and ask for a safe destination.
+
+2. Implement each authorized fix on the selected branch.
+   Run applicable validation, then commit and push as authorized.
+   Apply the `review-changes` delivery rules before each push and PR, carrying forward explicit check or review exceptions.
+3. Open or update the authorized publication target when fixes were implemented.
 4. Reply to each thread with the outcome and evidence for that reviewer.
    If a proposed fix would cause a regression, explain the failing case and address any valid underlying concern.
    Keep the full review ledger out of individual replies.
    When a thread meets the resolution conditions below, use the platform's Resolve action or API to mark it resolved and verify the result.
    A reply that says it is resolved is not sufficient.
    If the action fails or is unavailable, report the exact blocker:
-   - Implemented fixes: resolve after validation passes and the fixes are published in the target or follow-up pull request.
+   - Implemented fixes: normally resolve after validation passes and the fixes are published in the target or follow-up pull request.
    - Already addressed, outdated or superseded, confirmed incorrect or conflicting proposals, and settled out-of-scope deferrals: publish the verified rationale and any recommended follow-up, then resolve.
      No new code change or commit is required; do not leave a thread open merely because the proposal was not adopted.
    - Questions or discussion items: answer, then resolve when no evidence or decision remains missing.
-   - Keep a thread open while an actionable fix is unpublished or unverified, evidence or a decision is missing, or a required action is genuinely blocked.
-     State exactly what is needed to close it.
-     Do not resolve an uncertain item merely by labeling it not adopted.
+   - By default, keep a thread open while a fix is unpublished or unverified, evidence or a decision is missing, or a required action is blocked.
+     State what is missing rather than labeling an uncertain item not adopted.
+     If the user explicitly requests resolution of that thread despite the gap, disclose the gap in the reply and record the resolution as user-directed, not as proof of a fix.
 
 ## Follow new feedback
 
@@ -95,15 +101,15 @@ Use this loop only for the full workflow, not for triage or review alone.
 2. Run another round for new or materially changed feedback or reopened threads.
    Match feedback by its GitHub ID and compare content and thread state with the review ledger.
    Do not count your own replies or status-only edits as new feedback.
-3. If there is no new feedback, use the [bot review signals](references/bot-review-signals.md) to check for active bot reviews on the current head of the open PR.
-   If any are queued or running, poll every 20 seconds, for at most five minutes of total waiting across all rounds.
+3. If there is no new feedback, use the [bot review signals](references/bot-review-signals.md) to identify active reviews on the current head.
+   By default, wait only for confirmed queued or running bots, for up to five minutes total across all rounds.
+   Honor a user-specified time limit or an explicit request to wait for a human reviewer or a bot whose status is unknown.
+   In that case track the requested review separately without assuming it is active.
+   Poll every 20 seconds within the time budget, refreshing the head, feedback and review status.
    Report new actionable feedback or a change in delivery status without narrating unchanged polls.
-   Refresh the PR head, feedback, and bot status at each poll.
-   If there is no confirmed active bot, do not wait, even for a requested human review or a bot with unknown status.
-4. When no confirmed bot is active or the time limit is reached, read the feedback one last time before stopping.
-   Process any new feedback that is already visible even if the wait limit is reached.
-   If a bot is still active at the time limit, report it as pending.
-   Report failed checks, API errors, or missing status for a known bot without claiming that its review succeeded.
+4. When no active bot or explicitly requested review remains pending, or the time limit is reached, read the feedback one last time.
+   Process visible new feedback even at the limit.
+   Report pending reviews, failed checks, API errors and unknown status without claiming success.
    No new feedback does not mean the PR is approved.
 
 Report the PR URL, head SHA, feedback outcomes, checks, outstanding bot reviews, and blockers.

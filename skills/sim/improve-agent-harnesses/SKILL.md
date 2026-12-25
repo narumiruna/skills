@@ -1,6 +1,6 @@
 ---
 name: improve-agent-harnesses
-description: Improve installed skills under ~/.agents/skills/, including improve-agent-harnesses itself, using measured trials and Self-Improvement Memory (SIM). Run when asked to improve a skill or proactively after an installed skill causes a reproducible failure during a task that permits changes.
+description: Improve an installed skill under ~/.agents/skills/ through measured trials and Self-Improvement Memory (SIM), including this skill itself. Use on request or after a reproducible skill failure during a task that permits changes. For specific edits without optimization, use write-agent-skills.
 ---
 
 # Improve Agent Harnesses
@@ -10,7 +10,10 @@ Use Self-Improvement Memory (SIM) to reuse evidence behind earlier edits, includ
 
 ## Set the target
 
-- Use the requested installed skill, or default to the skill that caused the observed failure.
+- For a direct user-specified revision rather than an optimization experiment, use `write-agent-skills` on the named source instead.
+  This includes a user-requested policy change or an edit without trials.
+  Keep direct edits separate from measured results and SIM.
+- For optimization, use the requested installed skill, or default to the skill that caused the observed failure.
 - For proactive runs, finish the main task first and start only if the failure is reproducible, can be attributed to the installed skill, and has a safe local evaluation.
   Do not start during read-only work or another optimization run, and respect any narrower user or repository scope.
 - Resolve `~/.agents/skills/` once, allowing it to point to the user's skills checkout.
@@ -86,7 +89,9 @@ Existing evaluator formats do not need conversion.
   If any path or content changed, keep the candidate and stop.
 - Verify that the installed files match the verified candidate after writing, and keep the original snapshot for rollback.
   If the write or verification fails, restore only files that still match bytes written by this run, and report any conflict.
-- Do not commit, push, or publish as part of the run.
+- Leave changes local by default.
+  After the run, perform only explicitly requested commit, push or publication actions on the verified skill changes.
+  Exclude private run data and SIM; apply `review-changes` for branch delivery.
 - For a self-update, continue under the original rules until the run ends and load the updated skill only in a later session or after reload.
 
 ## Write and reuse memory

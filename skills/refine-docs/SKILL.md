@@ -9,7 +9,7 @@ Work only on the specified files and folders, including subfolders.
 Process Markdown (`.md`) unless the user selects another format.
 Honor narrower requests: if asked only to remove repetition, do not rewrite or reorganize other content.
 Apply edits directly unless the user asks only for findings.
-Do not stage or commit changes.
+Leave edits unstaged by default; stage or commit only the requested edits when the user explicitly asks.
 
 ## Workflow
 

@@ -53,8 +53,9 @@ Use `zmx print` for display-only text, not as input to the program.
 ## Hand off or stop
 
 Give the user `zmx attach api-check` to reconnect in an interactive terminal.
+If explicitly asked to attach for them, use a confirmed user-facing interactive terminal, not a noninteractive tool.
+If no such terminal is available, hand off the command without claiming attachment.
 The default `Ctrl+\` shortcut detaches only their client and keeps the session running.
-Do not run `zmx attach` in a noninteractive tool.
 
 Only use `zmx detach` inside a session when the user wants all clients disconnected.
 Only use `zmx kill api-check` when termination of that session is authorized.

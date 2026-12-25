@@ -52,7 +52,9 @@ After a failed launch, timeout, or missing ID, check `rex.exe block ls --json` b
 
 1. Capture the target pane as above and confirm the requested program is ready.
    If the user only requested a launch, stop here.
-2. Only send a Pi prompt when Pi is waiting for input in the target pane, never to your own pane or a shell.
+2. Send a Pi prompt only to a confirmed, idle Pi editor, never to your own pane or a shell.
+   For a task addressed to this agent, respond here rather than injecting keystrokes.
+   If the intended pane contains a shell, start Pi there when explicitly requested and verify readiness before sending.
    Pipe the text to `send` instead of embedding it in the launch command.
    For example:
 

@@ -22,7 +22,7 @@ description: Compare two or more subjects when the user asks to compare them, as
    If one side cannot be checked, identify the gap and continue with comparisons the evidence supports.
    Say when no material differences remain.
 3. Keep comparisons read-only except for the preference updates defined below.
-   Do not stage, commit, or push those updates.
+   Stage, commit or push preference updates only if the user explicitly requests that action for the preference file in its own repository.
 
 ## Choose the format and level of detail
 

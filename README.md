@@ -107,6 +107,15 @@ Use `/skill:<name>` to invoke a skill with arguments:
 /skill:explore-and-rank skills/address-pr-feedback/
 ```
 
+## Explicit instructions and defaults
+
+Name the action and target when changing a workflow default.
+For example, “push this branch and open a PR without review” skips independent review for both actions, not checks.
+“Open this PR without review” does not skip review for a push.
+Skills pass these instructions through handoffs without treating them as permission for unrelated work.
+Mandatory repository and platform rules still apply.
+Skipped checks, unverified results and user-accepted risks are reported separately from successful verification.
+
 ## 🧰 Skill Catalog
 
 ### Global Skills
@@ -117,35 +126,35 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 
 | Skill | Use it for |
 | --- | --- |
-| `address-pr-feedback` | Handling PR comments, publishing in-scope fixes, and processing new feedback in a bounded bot review loop without waiting for human reviewers. Supports follow-up PRs after merge. |
+| `address-pr-feedback` | Handling PR comments, publishing in-scope fixes, and processing new feedback in a bounded bot review loop. You can specify a wait limit or ask to wait for a human reviewer. Supports follow-up PRs after merge. |
 | `align-expectations` | Agreeing on goals, expected outcomes, and verification before work begins, or confirming a document’s sections and key points before drafting. |
 | `audit-agent-context` | Auditing `AGENTS.md`, skills, and agent-facing architecture or spec docs, removing redundant prose, enforcing rules with verified checks, and testing whether the remaining guidance improves agent output. |
 | [`blood-cookbook`](skills/blood-cookbook/SKILL.md) | Writing, reviewing, debugging, building, and testing Blood programs with runnable examples and troubleshooting recipes. Covers `.blood` scripts, packages, workspaces, and native, VM, and WASI workflows. |
 | [`choose-code-organization`](skills/choose-code-organization/SKILL.md) | Deciding where code belongs, when to split modules or extract shared logic, and how to organize a project for humans and AI agents. Applies during implementation or layout reviews, not routine edits with an obvious home. |
 | `collect-evolve-cases` | Explicitly previewing and importing reviewed evolve cases from local Pi sessions for one project. |
 | `configure-ghostty` | Configuring, validating, diagnosing, and operating Ghostty with version-aware file, keybinding, runtime, and launch guidance. |
-| `create-docs` | Creating a new architecture overview (`docs/architecture/<topic>.md`), ADR, RFC, PRD, technical feasibility assessment, project `README.md`, glossary (`docs/glossary.md`), contributor guide (`CONTRIBUTING.md`), Jira Task draft, issue draft, or pull request draft from a Markdown template when the target document does not already exist. |
+| `create-docs` | Creating a new architecture overview (`docs/architecture/<topic>.md`), ADR, RFC, PRD, technical feasibility assessment, project `README.md`, glossary (`docs/glossary.md`), contributor guide (`CONTRIBUTING.md`), Jira Task draft, issue draft, or pull request draft from a Markdown template. Replacement, a separate copy, or publication requires an explicit request. |
 | `curate-ui-styles` | Create, compare, and fine-tune reusable UI style skills in one local browser tab. Choose the main style first, then refine only what you want to change. Compare 3–5 visual options per question. |
 | `eli5` | Short explanations with no assumed background, including “explain like I’m five” requests or requests for the gist. Leads with one compact visual, then gives the main answer in plain language and uses short steps when needed. |
-| `execute-plans` | Executing the authorized phases of a plan on a focused branch. Runs local checks and obtains independent review before pushing, then opens a PR by default. Later phases stay in the plan. Use `write-plans` to draft or track plans. |
+| `execute-plans` | Executing the authorized phases of a plan on a focused branch. By default, runs local checks, obtains independent review, pushes and opens a PR. Honors explicit limits and exceptions for each action. Later phases stay in the plan. Use `write-plans` to draft or track plans. |
 | `explore-and-rank` | Finding improvements, ranking your proposals, or choosing a plan goal. Ranks options out of 100 for each decision. If any group needs HTML, one preview shows all groups and lets you copy decisions back to chat. You can request new options for one group without losing the others. |
-| `improve-agent-harnesses` | Testing and automatically applying measured improvements to skills under `~/.agents/skills/`, including itself, on request or after a reproducible skill failure. |
-| `lean-find-bugs` | Finding internal contradictions in a file or directory (default: the current working directory). Derive both sides from the code itself and report only conflicts proved with `lean-verify` in Lean 4 and reproduced in the original program. |
+| `improve-agent-harnesses` | Testing and automatically applying measured improvements to skills under `~/.agents/skills/`, including itself, on request or after a reproducible skill failure. Use `write-agent-skills` for direct edits without optimization trials. |
+| `lean-find-bugs` | Finding internal contradictions in a file or directory (default: the current working directory). Confirmed findings require both a Lean 4 proof and a replay in the original program. Request unverified leads separately. |
 | `lean-verify` | Mathematical proof requests, even without an explicit Lean request, and formal verification of claims such as program properties and algorithm correctness. For ordinary proof requests, check with Lean when an existing setup is sufficient. |
 | `prune-code-comments` | Auditing and pruning source comments, tracking workarounds as issues, moving decisions to ADRs, and preventing new comments with a lint baseline. |
 | `prune-docs` | Explicitly pruning documentation by removing or simplifying claims that code confirms are redundant, incorrect, or outdated. Deletes wholly outdated documents, leaves code unchanged, and reports a high-level Git-style diff. |
 | `refine-docs` | Polishing wording, reorganizing sections, or removing repeated ideas within or across specified documents (Markdown by default), without changing meaning or verifying claims against code. |
-| [`refine-uiux`](skills/design/refine-uiux/SKILL.md) | Finding what gets in the way in an existing app, web flow, or terminal UI (TUI), then making small, verified fixes or showing comparable samples when the user needs to choose between approaches. |
-| `resolve-github-issues` | Investigating GitHub issues, obtaining explicit plan approval, handing off to `write-plans` and `execute-plans`, then verifying and reporting the issue outcome. |
-| [`review-changes`](skills/review-changes/SKILL.md) | Reviewing changes on request or before pushing a branch change, opening a PR (including a draft), or marking a draft ready. Users can explicitly skip independent review for PR creation only. Required checks still apply. Review-only requests stay read-only. |
-| `review-pull-requests` | Complete read-only PR assessments and merge verdicts, with pinned commits, base/head bug reproduction, impact, risks, and verification. |
+| [`refine-uiux`](skills/design/refine-uiux/SKILL.md) | Finding what gets in the way in an existing app, web flow, or terminal UI (TUI), then making small fixes or showing comparable samples. You can request source-based edits without a walkthrough; runtime behavior stays unverified. |
+| `resolve-github-issues` | Investigating GitHub issues, planning and handing off implementation, then verifying the outcome. Ask to implement directly to skip the plan approval pause. Commit, push and PR creation each need explicit authorization. |
+| [`review-changes`](skills/review-changes/SKILL.md) | Reviewing changes on request or before pushing a branch change, opening a PR (including a draft), or marking a draft ready. Checks and independent review apply by default. You can request an exception for a specific action. Review-only requests stay read-only. |
+| `review-pull-requests` | Read-only PR assessments and merge verdicts with pinned commits, base/head bug reproduction, impact, risks, and verification. Explicitly requested follow-up runs after the verdict. |
 | [`rex-wsl`](skills/rex-wsl/SKILL.md) | Controlling Windows-hosted Rex from WSL with `rex.exe`, including opening Pi in a split, sending prompts, and verifying terminal output. |
 | `show-diff` | Comparing subjects or repository changes, even without a diff request. Chooses a Git-style summary, table, or Mermaid diagram, with versioned format preferences by comparison type. Shows the actual patch on request when available. |
 | [`terminal-browser`](skills/terminal-browser/SKILL.md) | Showing websites or local HTML in a terminal split and interacting with open tabs. Requires the [Terminal Browser CLI](https://github.com/zenbu-labs/terminal-browser); this skill comes from [v0.16.3](https://github.com/zenbu-labs/terminal-browser/releases/tag/v0.16.3). |
 | `write-agent-skills` | Creating and maintaining Agent Skills, including naming, reviewing, validating, and improving when they load and what they do. |
 | `write-agents-md` | Creating, reviewing, and automatically maintaining lean, evidence-backed `AGENTS.md` guidance at the narrowest applicable scope. |
 | `write-markdown-templates` | Creating or revising reusable Markdown document templates, including filenames, sections, placeholders, and writing prompts, rather than filling them in. |
-| `write-plans` | Drafting, revising, and tracking implementation plan files, including completion evidence and external handoff. Keeps plans by default; cleanup requires an explicit request for that specific completed plan. Can use `explore-and-rank` to clarify choices that affect scope or acceptance criteria. Use `execute-plans` for implementation-to-PR delivery. |
+| `write-plans` | Drafting, revising, and tracking implementation plan files, including completion evidence and external handoff. Keeps plans by default. Explicitly request deletion of a specific plan, including when abandoning unfinished work. Can use `explore-and-rank` to clarify choices that affect scope or acceptance criteria. Use `execute-plans` for implementation-to-PR delivery. |
 | [`zmx`](skills/zmx/SKILL.md) | Keeping terminal jobs running after disconnects, checking results, sending interactive input, and reconnecting to sessions with the [zmx CLI](https://zmx.sh/). |
 | [`zmx-pi-agents`](skills/zmx-pi-agents/SKILL.md) | Starting, listing, inspecting, messaging, and closing Pi agents in persistent zmx sessions, including for independent work that can run in parallel. |
 

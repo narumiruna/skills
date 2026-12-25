@@ -1,6 +1,6 @@
 ---
 name: create-docs
-description: Create a new architecture overview (docs/architecture/<topic>.md), architecture decision record (ADR), request for comments (RFC), product requirements document (PRD), technical feasibility assessment, project README.md, glossary (docs/glossary.md), contributor guide (CONTRIBUTING.md), Jira Task draft, issue draft, or pull request draft from a Markdown template. Use only when the target document does not already exist. Do not use to revise or review an existing document.
+description: Create a new architecture overview (docs/architecture/<topic>.md), architecture decision record (ADR), request for comments (RFC), product requirements document (PRD), technical feasibility assessment, project README.md, glossary (docs/glossary.md), contributor guide (CONTRIBUTING.md), Jira Task draft, issue draft, or pull request draft from a Markdown template. Also use for an explicitly requested replacement or separate copy, not for ordinary revisions or reviews.
 ---
 
 # Create Docs
@@ -25,7 +25,7 @@ Use the document type the user requests, or choose one by the outcome they need.
 
 Use `write-plans` for an implementation task list and `write-agents-md` for agent instructions instead.
 
-## Check that the document is new
+## Check the destination
 
 Before reading a template, check the requested path and look for the target document where the project keeps documents of that type.
 Ignore filename case when checking for existing documents.
@@ -33,7 +33,9 @@ For architecture overviews, check `docs/architecture/` and the project or packag
 An overview of a different topic does not block creation.
 For a glossary, check both `docs/` and the project or package root.
 For a contributor guide, check for `CONTRIBUTING` files at the repository root and in `.github/` and `docs/`, regardless of file extension.
-If the target document already exists, report its path and stop without overwriting it or creating a duplicate.
+If the document exists, report its path and stop unless the user explicitly requested a replacement or a separate copy.
+For replacement, inspect the current document and confirm any loss of unrelated edits before overwriting it.
+For a copy, use a distinct destination.
 
 Use the default output only when neither the user nor the project specifies one.
 For the default architecture path, use a lowercase `<topic>`.
@@ -57,5 +59,5 @@ For the default ADR path, use the next four-digit number (start at `0001`) and a
    Check local links, verify technical claims against sources, and run only safe, non-destructive examples when practical.
    Report verification gaps to the user separately unless they affect a reader's decision.
 5. Return the draft in chat or create the new local document, as determined above.
-   Do not implement or publish a change as part of drafting.
-   Do not post an issue or open a pull request.
+   A draft alone does not authorize implementation or publication.
+   If the user also requests posting an issue or opening a PR, verify the destination and content, apply `review-changes` for PR delivery, and return the verified URL.

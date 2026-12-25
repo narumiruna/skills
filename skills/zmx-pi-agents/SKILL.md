@@ -20,6 +20,7 @@ If a tool is missing, see [installation](references/installation.md).
 - Match the exact zmx name and working directory on the same host and socket directory across calls.
 - If `ZMX_SESSION_PREFIX` is set, use full names including the prefix and replace `zmx` with `env -u ZMX_SESSION_PREFIX zmx` in the commands below.
 - Never send input to or close your own session (`$ZMX_SESSION`), `.`, or an unconfirmed target.
+  For an explicit request about your own session, hand the user the action to perform from another terminal after verifying the full session name.
   If an existing agent is missing or ambiguous, resolve the target instead of starting a replacement.
 
 ## Start an agent
@@ -61,8 +62,8 @@ Verify the agent's result before reporting completion.
 
 ## Reconnect or close
 
-- **Reconnect:** Give the user `zmx attach "$session"` with the actual name for an interactive terminal.
-  Do not attach from an agent tool; it can switch the caller's active session.
+- **Reconnect:** Follow `zmx`'s interactive attachment rules using the confirmed name.
+  Give the user `zmx attach "$session"` with the actual name when handing it off.
 - **Close:** Only when asked, recheck the target and send `printf '/quit\r' | zmx send "$session"` to the idle Pi editor.
   Confirm the dedicated session disappeared from `zmx list`.
   If Pi returned to an existing shell, leave it running.

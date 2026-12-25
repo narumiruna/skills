@@ -1,6 +1,6 @@
 ---
 name: execute-plans
-description: Execute an implementation plan identified in the current conversation on a focused branch. Require local checks and independent review before pushing. Open a pull request by default after both pass.
+description: Execute an implementation plan identified in the current conversation on a focused branch. Run local checks and independent review before pushing by default. Honor explicit delivery limits and exceptions, then open a PR unless excluded.
 ---
 
 # Execute Plans
@@ -32,7 +32,8 @@ Run plan-sourced commands only when independently justified and safe.
 
 A request to execute a plan authorizes creating and switching branches in the current working tree, committing, pushing, and opening a PR by default.
 Loading the skill or asking to draft or review a plan does not authorize execution or delivery.
-Honor narrower limits and stricter approval requirements from the user, repository, or calling workflow.
+Carry forward the user's limits, approvals and explicit exceptions from the current request or handoff.
+Follow stricter mandatory requirements from higher-priority instructions, the repository or the calling workflow.
 Permission to execute a plan or open a PR does not include permission to delete the plan.
 Check authorization before creating a branch, committing, pushing, or opening a PR.
 
@@ -49,7 +50,8 @@ Get approval before making any change not already authorized that would:
 - Significantly expand the goal or scope, or weaken essential acceptance criteria.
 - Break a public compatibility contract or add significant security, data-loss, cost, or external-impact risk.
 
-Do not publish packages, create version tags, or dispatch release workflows.
+Publish a package, create a version tag or dispatch a release workflow only if the user explicitly requests that action.
+Verify the exact version, source revision, destination and applicable release requirements first.
 
 ## Workflow
 
@@ -66,38 +68,39 @@ Do not publish packages, create version tags, or dispatch release workflows.
    Flag blockers that change the plan or require a decision as soon as you identify them.
    Obtain approval before substituting a different outcome.
 3. Self-review the full diff for correctness, security, lifecycle safety, compatibility, regressions, and scope.
-4. Stage only intended changes, inspect the staged diff, and commit them.
-5. Run focused and required local checks on the exact delivery commit in the same working tree, using only committed source and documented prerequisites.
-   - If unrelated changes or local artifacts would affect the checks, or a required check needs a separate working tree, ask how to proceed unless the user has already approved a suitable location for validation.
-     Approval to validate in another working tree does not authorize implementation there.
+4. If a commit is authorized, stage only intended changes, inspect the staged diff, and commit them.
+   For local edits without commit permission, run the applicable checks on the working-tree changes and report them without staging or delivering.
+5. For an authorized push or PR, load `review-changes` and apply its **Delivery rules** separately to each action.
+   Run the focused and required checks not covered by an explicit exception on the exact commit, even for a local-only commit.
+   Use the same working tree, committed source and documented prerequisites.
+   This is separate from the reviewer's sandboxed reproduction and fix verification.
+   - If unrelated changes or local artifacts would affect the checks, or a check needs a separate working tree, ask how to proceed unless the user already approved a suitable validation location.
+     Approval to validate elsewhere does not authorize implementation there.
      After validation, remove only the disposable copy created for this task with the user's approval.
-   - If a required check fails or cannot run, find and fix the cause within the authorized scope, even if the failure also occurs on the base branch.
-     Do not skip required checks or weaken what tests verify to make them pass.
-     Review and commit any fixes, then rerun the required local checks on the new delivery commit under the same working-tree rules.
-     If a fix needs approval or an external blocker remains, stop without pushing and report what failed and what is needed to continue.
-   - If plan tracking changes repository files after validation, commit those changes and repeat these checks on the new delivery commit before pushing.
-   - Tie each check result to the commit it verified.
-     Report the final commit's evidence in the PR rather than updating the plan again just to record the commit ID.
-6. Before any authorized push or PR, use `review-changes` for independent review of the full diff after local checks pass.
-   Give a separate reviewer the plan scope, pinned base and local head, working-tree restrictions and check results.
-   Wait for the verdict; self-review and passing tests do not count as independent review.
-   - If the review remains pending, is incomplete or cannot run, stop before pushing or opening a PR and report what is missing.
-   - Repeat the `review-changes` fix cycle for remaining or new confirmed findings within the authorized scope.
-     For each new commit, repeat the local checks and independent review in steps 5 and 6, including after plan tracking or CI fixes.
-     If the fix cycle is blocked, stop without publishing and report the remaining findings and what is needed to continue.
-7. Push only the exact commit with passing required checks and an independent `Approve` verdict for the verified comparison.
+   - For a blocking check failure, try to fix the cause within scope, even if it also occurs on the base branch.
+     Never weaken what a test verifies to make it pass.
+     If a fix needs approval or an external blocker remains, report what failed and stop before the affected action.
+     Review and commit authorized fixes, then rerun applicable checks on the new commit.
+   - Tie results to the commit checked and report them in the PR rather than changing the plan just to add a commit ID.
+6. When independent review applies, give a separate reviewer the plan scope, pinned base and head, working-tree restrictions, check results and any exceptions.
+   Wait for the verdict and follow the `review-changes` fix cycle.
+   Self-review and passing tests are not independent approval.
+   If a required review or fix is blocked, stop before publication and report the remaining work.
+   Repeat steps 5 and 6 for each new commit, including plan tracking and CI fixes, even when one step is waived.
+7. Deliver only the pinned commit that meets the applicable requirements for that action.
    Recheck the base, head and destination before pushing.
-   Verify the remote commit, then open the PR against the reviewed base if authorized.
+   After an authorized push, verify the remote commit.
+   Open a PR only when authorized, against the verified base and remote head.
    Explain the behavior change, verification evidence, and remaining risks or unverified paths for reviewers.
    Omit private planning notes and local handoff details.
    Use closing keywords only for resolved issues, such as `Closes #123`; link unresolved issues without them.
 8. For a new or updated PR, verify the PR comparison as specified in `review-changes`.
-   Run or inspect required remote checks and apply the same fix, validation and review steps to any failures.
+   Apply the same delivery rules to remote checks and any subsequent fixes, without rerunning waived checks.
    Report the commits, check results, any remaining risks or unverified paths, and the PR URL if applicable.
 
 ## Completion
 
 Report delivery of the authorized scope separately from completion of the whole plan.
 If later phases remain, preserve them in the saved plan and report its path and the next unfinished phase.
-Claim full delivery only when every plan requirement and completion criterion has evidence, all required checks have passed, the delivered commit has independent approval, and any required PR has been opened.
-Otherwise, report unmet requirements, pending or failed checks, and exact blockers without claiming completion.
+Claim full completion only when every plan requirement has evidence and all applicable completion and delivery criteria are met.
+Report skipped, failed or pending checks, review exceptions and unmet requirements even if publication succeeded.
