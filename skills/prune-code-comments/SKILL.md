@@ -7,7 +7,8 @@ description: Audit or prune source-code comments across a codebase or a specifie
 
 Review every source comment in the requested scope using a tokenizer or parser for each language.
 If a parser fails, try another syntax-aware tool or report the uncovered files and continue with the rest.
-Keep required notices, tool directives, and public API documentation; defer comments whose meaning is unclear.
+By default, preserve notices, tool directives and public API documentation, and defer unclear comments.
+For an explicit removal request, verify whether a legal, tooling or API requirement still applies and satisfy it before removal.
 If asked only to audit, plan, or estimate, do not make changes.
 
 ## Classify and Act
@@ -20,11 +21,13 @@ If asked only to audit, plan, or estimate, do not make changes.
 | Decision Record | Explains an important, non-obvious choice. | Move the rationale to an architecture decision record (ADR) before deleting the comment. |
 
 Reuse an existing issue or draft one if filing is not authorized.
-Keep the comment if deleting it would lose a live warning with no durable handoff.
+Preserve live warnings in a durable handoff before deletion; if the user explicitly retires the warning, record that decision instead.
 
 ## Enforce the Ban
 
-Use a syntax-aware linter for the same scope, implemented in a language that fits the project’s tooling.
+Include enforcement by default for a full prune unless the user excludes it.
+For narrower tasks, enforce the ban only on request.
+Use a syntax-aware linter for the same scope in a language that fits the project’s tooling.
 Add it to the project's pre-commit hook setup.
 Baseline only the remaining non-exempt comments and shrink the baseline as they are removed.
 Reject new or edited comments, even if the total stays the same, and do not allow the baseline to grow after setup.

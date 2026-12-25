@@ -11,20 +11,20 @@ Improve the user's main task without redesigning the interface.
 
 1. Identify the primary task for the requested interface or flow.
    If the user did not specify a task, state your assumption and proceed.
-2. In a safe test environment, use test data and start each walkthrough from the same state.
+2. Unless the user explicitly requests a static pass, walk through the task in a safe test environment using test data and the same starting state.
    - For graphical interfaces, test desktop and mobile layouts where supported.
    - For a TUI, test representative wide and narrow terminal sizes.
      Use a non-interactive test harness to exercise relevant key sequences when one is available.
    - If the walkthrough fails, try another available way to observe the same task under the same constraints.
-     If you still cannot observe it, report the blocker and stop without editing.
-   - Before editing, record the test data and screen sizes (columns × rows for a TUI).
-     Capture the affected steps in screenshots or terminal output.
+   - If the walkthrough is blocked or skipped, explain the gap.
+     By default, recommend changes only; if the user explicitly requests edits without a walkthrough, limit them to problems supported by source code, screenshots or terminal captures.
+   - Before editing, record available evidence such as test data, screen sizes, screenshots or terminal output.
 3. List up to three problems in order of impact on the task.
-   For each, name the step, explain what the user has to do or guess, and cite what you saw or what happened during the interaction.
+   For each, name the step, explain what the user has to do or guess, and cite the evidence.
 
 ## Decide Whether to Edit
 
-- If a layout or terminal size is unavailable, edit only if you can reproduce the problem and verify the fix without it.
+- If a layout is unavailable, use another supported layout when it can reproduce and verify the problem; otherwise apply the blocked walkthrough rule.
 - Recommend changes instead of implementing them if the cause is unclear or the fix requires a redesign or changes to navigation between screens, permissions, or data handling.
 - Present options when the user asks for them, viable approaches involve meaningful tradeoffs, or you can recommend a change but cannot make it.
 - Otherwise, apply the smallest local fix directly when the cause and correction are clear.
@@ -53,13 +53,14 @@ Improve the user's main task without redesigning the interface.
 
 ## Verify and Report
 
-1. Repeat the task with the same test data, starting state, and available layouts or terminal sizes.
+1. For static-only work, review the diff against the reported problem and mark runtime behavior as unverified.
+   Otherwise, repeat the task with the same test data, starting state and available layouts or terminal sizes:
    - Recheck each fix at the step where the problem occurred.
    - Test keyboard operation and any affected error or empty states.
      Check focus order and visibility where applicable.
    - For a TUI, check affected key bindings and look for clipped text or controls at the tested sizes.
    - If the problem persists or the fix introduces a regression, correct and recheck it within scope, or undo only that fix and explain why.
-2. Report what the user now does or guesses less and which findings remain recommendations.
-   Provide before-and-after screenshots or terminal captures at matching steps and sizes.
+2. Distinguish observed improvements from expected effects and recommendations.
+   Provide available before-and-after screenshots or terminal captures at matching steps and sizes.
    List any unverified scenarios and explain why any capture or check was unavailable.
    Stop without expanding the scope.

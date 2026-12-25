@@ -1,6 +1,6 @@
 ---
 name: lean-find-bugs
-description: Find and prove internal contradictions in a file, directory, or codebase. Use when asked where code contradicts itself, within a branch or across functions, without needing an external specification. Report only conflicts proved in Lean 4 and reproduced in the original program. Skip ordinary code review and use lean-verify directly for a supplied claim.
+description: Find and prove internal contradictions in a file, directory, or codebase without an external specification. Confirm findings with Lean 4 and a replay in the original program. Include unverified leads separately only on explicit request. Skip ordinary code review and use lean-verify directly for a supplied claim.
 compatibility: Confirming a contradiction requires the lean-verify skill, Lean 4 with Lake, and a way to run the target code in isolation.
 ---
 
@@ -9,7 +9,7 @@ compatibility: Confirming a contradiction requires the lean-verify skill, Lean 4
 Ask **what does the program itself require to be true, and where does its own logic make that false?**
 Derive both sides from executable code, not from documentation, names, or guesses about intended behavior.
 Keep the code under investigation unchanged and limit project writes to the Lean verification workspace.
-Omit unconfirmed candidates from progress updates and findings.
+By default, omit unconfirmed candidates from progress updates and reports.
 
 ## Set the scope
 
@@ -35,6 +35,8 @@ Reduce the trigger to the essential input, initial state, environment, and event
 
 ## Prove and reproduce the same conflict
 
+If the user explicitly asks to skip either check, perform the remaining analysis and label the gap.
+
 1. **Prove a reachable counterexample.** Load `lean-verify` and identify its workspace.
    Before setup or any writes, resolve symbolic links in the target and workspace paths.
    If the paths match or one is inside the other, stop and ask the user how to proceed.
@@ -53,11 +55,12 @@ Reduce the trigger to the essential input, initial state, environment, and event
    If the source hashes changed, repeat both checks on one revision or omit the finding.
 
 If a proof or replay is blocked for one path, continue checking independent paths.
-Report the coverage gap without describing the unconfirmed candidate.
+Report coverage gaps without describing unconfirmed candidates unless the user explicitly requests leads.
+Put requested leads in a separate **Unverified leads** section with the missing proof or replay, never among confirmed findings.
 
 ## Report confirmed contradictions
 
-Report only conflicts that passed both Lean verification and replay.
+Classify a conflict as confirmed only if it passed both Lean verification and replay.
 Group findings by cause, order them by impact, and include:
 
 - **Conflict:** both file and line references, source hashes, what each side establishes or requires, why they must agree, and the observed impact.

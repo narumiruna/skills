@@ -19,10 +19,11 @@ Keep Ghostty's defaults unless a setting serves the user's stated goal.
 Do not confuse CLI helper actions such as `+show-config` with keybind actions such as `reload_config`.
 Keybind actions cannot generally be invoked as `ghostty +<action>` commands.
 
-## Keep Commands Non-Interactive
+## Choose the execution context
 
-- Do not invoke `ghostty +edit-config` because it opens an editor.
-- Do not launch an interactive child command with `ghostty -e` from an agent shell.
+- Use non-interactive commands by default.
+- If the user explicitly requests `ghostty +edit-config` or an interactive child with `ghostty -e`, use a supported user-visible terminal.
+  If none is available, give the user the command rather than blocking the agent shell.
 - Do not invoke crash, quit, close, reset, clear, or other disruptive behavior unless the user explicitly requests that exact effect.
 - Treat unsupported-action errors as platform or build evidence instead of retrying with guessed syntax.
 
@@ -95,7 +96,7 @@ Do not expose unrelated `env`, command, or path values from the user's configura
 
 ## Launch Ghostty
 
-Launch Ghostty only when the user requests opening the application or a window.
+Launch Ghostty only when the user requests the application, a window or an interactive command that needs it.
 On macOS, use `open -na Ghostty.app` and pass configuration arguments only with `open -na Ghostty.app --args ...` because direct CLI launching is unsupported.
 On supported non-macOS builds, use the launch syntax shown by the installed `ghostty --help`.
 Do not claim that a window opened successfully without observable process, window, or command evidence.

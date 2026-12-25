@@ -8,7 +8,7 @@ Issue: <{{ GitHub issue URL }}>
 
 ## Verification
 
-<!-- Report how the final source revision was checked against the approved acceptance criteria. Give the commands and observed results. For bugs, connect the initial reproduction result to the final check. Name any checks or paths not verified and why. -->
+<!-- Report how the final source revision was checked against the authorized acceptance criteria. Give the commands and observed results. For bugs, connect the initial reproduction result to the final check. Name any checks or paths not verified and why. -->
 
 ## Delivery
 
@@ -32,4 +32,4 @@ Issue: <{{ GitHub issue URL }}>
 
 **{{ Verdict label }}**
 
-<!-- Use one after-approval verdict from SKILL.md. Explain it in one or two sentences and state the next step if work remains. -->
+<!-- Use one Outcome verdict from SKILL.md. Explain it in one or two sentences and state the next step if work remains. -->

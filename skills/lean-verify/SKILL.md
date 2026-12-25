@@ -48,6 +48,8 @@ Verify the intended claim, not only a simpler replacement that Lean can prove.
 4. If a proof attempt fails, try another argument or look for a counterexample under the original hypotheses.
    Explain and get agreement on any change to the claim or model before proving a substitute.
 5. Do not substitute `sorry`, `admit`, new axioms, or unsafe declarations for a proof.
+   If the user asks for an incomplete sketch or a statement with placeholders, supply it separately as unverified and list the missing obligations.
+   Keep it out of the verified build.
 
 ## Check the Result
 

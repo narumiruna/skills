@@ -30,11 +30,13 @@ Do not modify sessions, installed skills, SIM, or held-out sets.
    If it has multiple branches, ask for the leaf from the scan; pass `--leaf ID` without `--request` to preview that branch's IDs.
 3. Give the user the private draft path for local review.
    Never read the draft or original sessions into the model, and never send them through an external service or put their text in tool output.
+   If the user wants help editing a case, work from a separate sanitized example they supply, not the private files.
    Have the user replace private details, minimize the input, and fill each chosen case's `expected` with an observable outcome or pass condition.
    Prefer explicit corrections or directly verified successes; do not use a historical response as the answer key.
 4. Import only when the user approves specific case IDs from the reviewed file.
    Use `import --draft PATH --sha256 HASH --case ID --benchmark-id BENCHMARK --skill SKILL`, repeating `--case` as needed.
    Have the user provide the reviewed digest (for example, from `shasum -a 256 PATH`); do not approve on their behalf.
+   If validation fails, report the failed requirement and have the user correct and review the draft again before retrying with its new digest.
    Report the output path, added IDs, and backup path, not conversation content.
 
 The collector writes `~/.agents/sim/<project-id>/evals/<benchmark-id>/evolve/evolve.json` and a local source index beside the `evolve/` directory.

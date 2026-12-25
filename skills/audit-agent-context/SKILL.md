@@ -28,6 +28,8 @@ For a read-only request, report proposed changes without applying them.
 
 ## Test the remaining text
 
+If the user explicitly skips evaluation, go to **Apply the rule and report** without running trials.
+
 1. Choose one or two representative repository tasks that exercise the candidate guidance.
    Before running them, record the objective scoring rubric, automated probes (including edge cases), and the rule for pruning.
    For example, keep a larger text set only if its median score is at least two points higher than the smaller set's.
@@ -50,10 +52,11 @@ For a read-only request, report proposed changes without applying them.
 
 ## Apply the rule and report
 
-- Apply the recorded prune rule only when the evaluation is valid, then remove the in-scope text it excludes.
+- Apply the recorded prune rule only when the evaluation is valid and edits are authorized.
 - Turn recurring failures into tests or lints if the repository permits it and the failures are mechanically detectable.
 - Create a new temporary directory with `mktemp -d /tmp/skill-audit-agent-context.XXXXXXXX` for each audit.
 - Save a Markdown report in that directory, even if the evaluation is skipped or blocked.
   - If the evaluation ran, include scores for each task and condition, which guidance was never opened, where extra text helped or hurt, and what changed.
-  - If the evaluation is blocked, explain what is missing and leave the untested candidate guidance intact.
+  - If evaluation is blocked or skipped, explain why and keep untested candidates by default.
+    Apply any specific edits the user directly requested and label them as untested, not as evaluation results.
 - Summarize the results in your response and give the absolute path to the report.

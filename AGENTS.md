@@ -32,15 +32,15 @@ Follow global defaults; this file contains only repository-specific additions an
 
 - For answers, explanations, reviews, diagnoses, and plans, inspect the relevant materials and report without editing.
 - For changes, builds, and fixes, make the requested local changes and run relevant safe checks without asking first.
-- Ask before writing to external systems, taking destructive or costly actions, or materially expanding the scope.
+- Ask before writing to external systems, taking destructive or costly actions, or materially expanding the scope unless the user has already authorized the specific action and target.
   - Ask before running `scripts/download_human_interface_guidelines.py`; by default, it downloads a large external corpus.
     - When maintaining the archiver, use DocC data instead of crawling HTML.
-- Do not hand-edit or commit files under `build/`.
-- Do not introduce root-level marketplace or plugin metadata unless corresponding repository files and workflows exist.
+- Hand-edit or commit files under `build/` only when the user explicitly requests that action for those files.
+- Add root-level marketplace or plugin metadata only if the corresponding repository files and workflows exist or the user explicitly requests it.
 
 ## Testing
 
-- Do not add or maintain repository tests or use test-driven development.
+- Add or maintain repository tests or use test-driven development only when the user explicitly requests it.
 - Exercise each changed bundled script through a non-destructive path that covers the changed behavior.
   - Report the command and result, and name any paths you could not verify because of credentials, network access, or missing dependencies.
 - If one-off `uv run --with ...` validation fails because `~/.cache/uv` is read-only, set `UV_CACHE_DIR=/tmp/uv-cache`.
