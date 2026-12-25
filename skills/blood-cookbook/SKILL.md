@@ -1,9 +1,9 @@
 ---
-name: blood
-description: Write, review, debug, build, and test programs in the Blood programming language. Use for .blood scripts, packages (package.blood), workspaces (workspace.blood), Blood compiler diagnostics, and native, VM, or WASI workflows with the blood CLI.
+name: blood-cookbook
+description: Write, review, debug, build, and test Blood programs with runnable examples and troubleshooting recipes. Use for .blood scripts, packages (package.blood), workspaces (workspace.blood), Blood compiler diagnostics, and native, VM, or WASI workflows with the blood CLI.
 ---
 
-# Develop in Blood
+# Blood cookbook
 
 ## Check the target
 
