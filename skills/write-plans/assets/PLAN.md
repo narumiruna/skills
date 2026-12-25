@@ -11,6 +11,11 @@ Updated: {{YYYY-MM-DD}}
 
 <!-- Link relevant files, issues, or decisions. Describe current behavior if it affects the plan. -->
 
+## References (optional)
+
+<!-- Include only inputs needed for implementation or verification.
+Link attachments relative to this plan and explain which details to follow or ignore. -->
+
 ## Non-Goals (optional)
 
 <!-- State what this plan does not cover if the scope could be unclear. -->

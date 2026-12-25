@@ -16,7 +16,7 @@ The system can clear `/tmp`; use a persistent path if the user requests one.
 Update saved plans in place during authorized execution.
 Use `<type>_<scope>_<topic>.md`, where `type` describes the work, such as `feat`, `fix`, `refactor`, or `docs`.
 The scope is optional; use a module, package, or skill name when useful, or omit it and use `<type>_<topic>.md`.
-If a different plan already uses the filename, choose a more specific scope or topic.
+For a new plan, choose a more specific scope or topic if the filename or its attachment directory is already in use.
 Do not use placeholder scopes such as `general` or `misc`.
 Separate fields with underscores and use concise lowercase kebab-case within each field; do not include dates in the filename.
 
@@ -42,6 +42,24 @@ Always include `Goal`, `Plan`, and `Completion Checklist`.
 Use the template's optional sections only when useful.
 Use `Architecture` for system boundaries, ownership, data flow, APIs, state, permissions, storage, or deployment.
 Include `Rollback / Recovery` for production data, migrations, infrastructure, releases, or public APIs.
+
+## References and Attachments
+
+When drafting or revising, identify the inputs another agent would need to implement or verify the plan without this conversation.
+In `References`, state what to follow or ignore in each input, such as using a prototype's layout but not its colors.
+Cite stable repository files by repository-relative path instead of copying them.
+For chat-only plans, cite or describe the inputs in chat without creating files.
+
+For saved plans, copy only required inputs that might otherwise change or disappear, such as a selected prototype, uploaded image, or sample dataset.
+Create `<plan-stem>.assets/` beside the plan only when a copy is needed.
+Do not use symlinks for attachment files or directories.
+Link attachments relative to the plan, for example `[Prototype](./feat_dashboard.assets/index.html)` in `feat_dashboard.md`.
+Preserve the original format and the relative paths of required local dependencies.
+For example, keep an interactive HTML draft with its stylesheets, scripts, and images, not just a screenshot or localhost URL.
+
+On revision, update affected copies and links without modifying originals or overwriting unrelated files.
+Verify that each attachment link resolves from the plan's directory and the copy works without the original temporary files or preview server.
+If a required input cannot be preserved or verified, record how to recover it and block only the tasks that depend on it.
 
 ## Tasks
 
@@ -97,7 +115,7 @@ Report verified work, unverified external checks, release restrictions, and the 
 
 ## Saved Plan Retention
 
-Keep saved plans by default, even after a successful PR.
+Keep saved plans and their attachments by default, even after a successful PR.
 Only consider deletion if the user explicitly requests deletion of that specific plan.
 Before cleanup, reread the entire current file, including phases and deliverables described in prose, tables, or appendices.
 If any phase is deferred, blocked, out of scope, incomplete, or unclear, keep the plan intact and report its path and the remaining work.
@@ -107,4 +125,6 @@ Never delete a chat-only plan or a saved plan with missing completion evidence.
 For an authorized deletion, verify that the whole plan meets the completion criteria above.
 Preserve unresolved external items in a retained repository document or an explicitly requested chat-only handoff before deletion.
 Prefer an existing acceptance or operations document; do not require a new file or issue for every plan.
-Delete only the approved file and report its path.
+Approval to delete the plan does not include its attachments.
+Delete only explicitly approved plan files or attachment copies and report their paths.
+Never delete original inputs.

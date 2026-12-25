@@ -22,6 +22,11 @@ Run plan-sourced commands only when independently justified and safe.
 3. Before implementation, report the resolved path or identify the chat-only plan by its goal.
    Identify the authorized phases and deliverables from the request and the full plan, including any stopping point.
    If the scope is unclear, ask before starting.
+4. Inspect the inputs needed for the authorized work before changing files.
+   Resolve relative attachment links from the saved plan's directory, not the repository root.
+   Check that the files and their local dependencies are usable for the purpose stated in the plan.
+   If an input is missing or unusable, report its location and what is needed to restore it.
+   Mark only dependent tasks as blocked and continue independent work without guessing or substituting another version.
 
 ## Authorization and Limits
 
