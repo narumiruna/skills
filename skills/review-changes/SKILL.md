@@ -1,6 +1,6 @@
 ---
 name: review-changes
-description: Review branch or PR changes on request or automatically when the agent pushes a change to a remote branch (even without a PR), opens a PR, or marks a draft ready for review. An up-to-date push does not trigger a review. Skip automatic review if this conversation already has a full review of the same repository and branch. After review, fix confirmed findings once within the original task's authorization. Keep review-only requests read-only.
+description: Review branch or PR changes on request. Require independent review before pushing a branch change (even without a PR), opening a PR including a draft, or marking a draft ready. Block publication until the exact change passes review and required checks. Repeat authorized fixes and independent review as needed. Keep review-only requests read-only.
 ---
 
 # Review Changes
@@ -9,17 +9,20 @@ description: Review branch or PR changes on request or automatically when the ag
 
 Always honor an explicit review request, even after an earlier review.
 If another skill is handling that request, do not run a second review.
+Keep review-only requests read-only.
 
-For automatic reviews:
+Require independent review **before** a push that changes a remote branch, opening a PR (including a draft), or marking a draft ready.
+Do not trigger on plans, local commits alone, dry runs, failed operations, up-to-date pushes, tags, or branch deletions.
+For a push followed by PR creation, finish the review before the push.
 
-1. Confirm that the agent updated a remote branch, opened a PR (including a draft), or marked a draft ready for review.
-   Do not trigger on plans, local commits, dry runs, failed operations, up-to-date pushes, tags, or branch deletions.
-   If a push and PR creation are part of one delivery, wait for the PR result and review once.
-2. Identify the head repository and branch from the push destination or the PR head, including the fork owner.
-   Use the actual remote branch, not necessarily the local branch name.
-3. Skip if this conversation already contains a full branch or PR review of that repository and branch, including one from `review-pull-requests`.
-   This applies even after new commits or a later PR opening, but the earlier verdict covers only the reviewed commits.
-   A quick diff check, CI run, or incomplete review does not count.
+1. The implementing agent runs the required local checks on the proposed commit, then delegates the full review to an independent reviewer who did not implement the change.
+   Provide the task, pinned comparison, relevant constraints and check results.
+   Wait for the reviewer's verdict; self-review, tests and CI do not replace it.
+2. Reuse an independent approval in this conversation only if the repositories, branches, base tip, merge base, actual comparison base and head commit all match.
+   If another workflow supplies that review, use its evidence instead of starting a duplicate.
+3. Publish only with an `Approve` verdict, no unresolved findings and passing required checks for the exact commit.
+   If the reviewer is unavailable, the review is incomplete or the verdict is `Needs more context`, stop before publication and report what is missing.
+   For confirmed findings, follow **Fix confirmed findings** before proceeding.
 
 ## Read-only review
 
@@ -27,7 +30,9 @@ Keep the review read-only through the verdict.
 Do not edit tracked files, push, or write to the hosting platform during review.
 A delegated reviewer returns the findings and verdict to the implementing agent without making fixes.
 
-For reproduction, use `git clone --no-checkout` to create a fresh copy of the verified repository in a unique directory under `/tmp/repos/` for each revision, if repository rules permit it.
+For reproduction, use `git clone --no-checkout` to create a fresh copy of the verified repository in a unique directory under `/tmp/repos/` for each revision only if the repository and calling workflow permit it.
+Obtain any required approval first.
+For static inspection, read the pinned Git objects without checking them out.
 Check out each pinned commit inside its own fresh disposable sandbox.
 Run any command that imports or executes code from the reviewed repository only inside that revision's sandbox.
 This includes setup, dependency installation, builds, tests, and reproduction on both the base and head commits.
@@ -48,13 +53,17 @@ Read the repository instructions.
 Use the supplied PR URL, PR number, or branch for an explicit request.
 Resolve a bare number in the current repository and default to the current branch when no target is supplied.
 
-For a push, verify the remote head matches the pushed commit rather than assuming local `HEAD`.
-Use the PR from the request or triggering action when available.
-Otherwise, look for an open PR matching both the head repository and branch.
+For a pending delivery, verify the destination repository and branch, including the fork owner.
+Before a push, use the exact local commit to be pushed as the head, not the old remote tip.
+Record the current destination tip or its absence; a first push does not require a published branch or PR.
+For PR creation or a ready transition without a push, verify the existing remote head.
+Use the specified PR or look for an open PR matching the head repository and branch.
 
-- **PR review:** For one identified PR, use its base and head and the hosting platform's comparison semantics.
-- **Branch review:** Without a PR, use the requested or documented target branch, otherwise the verified default branch of the target repository.
-  Review the full diff from the merge base to the branch head, not just the last push.
+- **PR review:** Use the identified PR's base and head and the hosting platform's comparison semantics.
+  For a proposed update, compare the proposed head against the PR base.
+- **Branch review:** Use the specified base, the documented target, or the verified default branch.
+  For a direct update to the base branch, compare against its pre-push tip.
+  Review the full diff from the merge base to the proposed head, not just the last commit.
 
 If PR lookup is unavailable but the branch and base are verified, review the branch and disclose the lookup limitation.
 Do not guess between multiple matching PRs or compare a branch with itself.
@@ -74,10 +83,13 @@ If the target or base is unclear, ask for clarification on an explicit request o
    Use `Needs more context` and identify which conclusion depends on the missing evidence.
 3. Review every changed file between the comparison base and the pinned head.
    Exclude unrelated local and base-branch changes.
+   For a non-fast-forward push, also review the full diff from the pinned destination tip to the proposed head, including any work the push would remove.
+   Reuse approval for that push only if it covers this exact replacement.
 4. Establish the goal, acceptance criteria, change type, approach, and observable before-and-after behavior.
    Trace changed behavior through relevant callers, data flows, tests, documentation, generated artifacts, and consumers.
    Assess applicable API, configuration, persistence, dependency, build, release, deployment, migration, rollback, and operational effects.
 5. For a bug fix, treat the report and proposed diagnosis as claims.
+   For a local commit, clone from the verified local repository without hardlinks; never push just to make a revision available for review.
    Run the smallest safe reproduction in each revision's sandbox, first on the comparison base and then on the pinned head, starting with the reporter's exact steps.
    Use the same initial inputs and fixtures for both runs; do not carry writable state between their sandboxes.
    Routine setup, dependency installation, builds, and focused tests are not reasons to skip.
@@ -120,9 +132,10 @@ Use exactly one verdict:
 - **Needs more context** if missing access, evidence, or verification prevents a responsible decision.
 - **Approve** if no confirmed findings remain and evidence is sufficient.
 
-## Fix confirmed findings once
+## Fix confirmed findings
 
-After review, the implementing agent automatically makes one pass over the confirmed findings.
+After each review, the implementing agent fixes confirmed findings within the original authorization.
+Respect any explicit limit on fix rounds.
 Skip this step for review-only requests, when no findings are confirmed, or when the original task does not authorize edits.
 A request to push or open a PR alone does not authorize fixes.
 
@@ -136,10 +149,24 @@ A request to push or open a PR alone does not authorize fixes.
    Use the same isolation for checks that execute project code, with the fixes applied to the sandbox copy.
    If verification fails or is blocked, report the result and stop before committing or pushing.
 4. Commit only the verified fixes if authorized to commit.
-   Push only if authorized to publish the fixes and the remote branch still points to the reviewed head.
-   Confirm the remote commit after pushing.
+   Before delivery, rerun all required checks on the new commit and obtain independent review of the full comparison again.
+5. Repeat steps 1–4 for remaining or new confirmed findings within scope.
+   Do not ask for renewed approval just because another fix round is needed.
+   If a finding recurs, use new evidence or a different approach instead of repeating the same fix.
+   If no authorized fix can make progress, stop without publishing and report the unresolved findings and what is needed to continue.
 
-Do not start another full review or automatic fix pass after these changes.
+## Verify delivery
+
+Review does not authorize publication.
+Immediately before each authorized action, recheck the reviewed comparison and expected destination state.
+If either changed unexpectedly, stop and reassess the comparison.
+Use expected revision checks on the write when the host supports them.
+Otherwise, a concurrent update can still occur after the final check.
+Push only the approved commit.
+After every push, verify that the remote head matches that commit before proceeding.
+If the delivery creates or updates a PR, including marking a draft ready, also verify the PR target, comparison base and head against the review.
+If the result differs or cannot be verified, stop and report the expected and observed state.
+A later fix, including a CI fix, requires checks and independent review before the next push.
 
 ## Report
 
@@ -148,5 +175,5 @@ Identify the head repository and branch in both modes and include the PR URL onl
 Keep the section order, fill the required placeholders, and omit inapplicable optional sections and fields.
 If required evidence is unavailable, state what is missing.
 Remove HTML comments and `(optional)` markers before returning the report.
-Report fix outcomes separately from the original verdict.
+Report each round's fix outcomes separately from the verdict for the reviewed commit.
 Do not apply that verdict to a later commit or to uncommitted fixes.
