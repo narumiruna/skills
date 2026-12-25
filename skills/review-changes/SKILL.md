@@ -1,6 +1,6 @@
 ---
 name: review-changes
-description: Review branch or PR changes on request or automatically after a successful remote branch push (even without a PR), PR creation, or marking a draft ready for review. Skip automatic review if this conversation already has a full review of the same repository and branch. After review, fix confirmed findings once within the original task's authorization. Keep review-only requests read-only.
+description: Review branch or PR changes on request or automatically when the agent pushes a change to a remote branch (even without a PR), opens a PR, or marks a draft ready for review. An up-to-date push does not trigger a review. Skip automatic review if this conversation already has a full review of the same repository and branch. After review, fix confirmed findings once within the original task's authorization. Keep review-only requests read-only.
 ---
 
 # Review Changes
