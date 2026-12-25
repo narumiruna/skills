@@ -1,0 +1,23 @@
+namespace numbers
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let .Some(text) = args.get_view(0) else {
+        std.sys.Stdio.eprintln("expected a count")
+        return 2
+    }
+    let count = try {
+        std.num.parse_u64(text)?
+    } catch {
+        std.Malformed { .. } => {
+            std.sys.Stdio.eprintln("invalid count")
+            return 1
+        }
+        std.Overflow { .. } => {
+            std.sys.Stdio.eprintln("count too large")
+            return 1
+        }
+    }
+    std.sys.Stdio.write_out("count=$count\n")?
+    0
+}

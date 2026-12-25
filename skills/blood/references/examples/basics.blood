@@ -1,0 +1,13 @@
+priv fn add_label(mut labels: Vec<str>, raw: str) {
+    let label = raw.trim()
+    if !label.is_empty() { labels.push(move label) }
+}
+
+pub fn main() needs { std.sys.Env, std.sys.Stdio } fails { std.sys.IoError } {
+    let labels: Vec<str> = []
+    for arg in std.os.args() {
+        add_label(mut labels, arg)
+    }
+    let line = std.text.join(labels, ", ")
+    std.sys.Stdio.write_out("$line\n")?
+}
