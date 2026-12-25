@@ -2,6 +2,7 @@
 
 Commands below were checked with Blood 0.0.22 on Linux x86-64.
 Run project commands at the owning package or workspace root.
+If the manifest has no `toolchain` pin, compare `blood --version` with the version installed by CI.
 Use `blood guide packages` for manifest, capability, and workspace rules.
 
 ## Select the right command
@@ -46,6 +47,19 @@ Use `--list` to confirm selection, not as evidence of execution.
 For debugging, choose native output capture for host I/O or a VM trace for one compatible test.
 See `blood guide testing` for seeded tests, replay, and test layers.
 
+### Confirm a fresh test run
+
+A cached pass can report `picked=1 executed=0 passed=1` with `cached=1`.
+When CI or a regression check requires fresh results, rebuild any executables the tests launch, then bypass cached verdicts:
+
+```sh
+BLOOD_NO_VERDICT_CACHE=1 blood test
+BLOOD_NO_VERDICT_CACHE=1 blood test -k greets --engine vm
+```
+
+For the sample, each command reported `picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0`.
+For other suites, check `executed` against the intended selection and account for any `skipped` or `refused` tests.
+
 ## Compare native and WASI output
 
 WASI Preview 1 is a build target, not a test engine.
@@ -68,4 +82,11 @@ process.exitCode = wasi.start(instance);
 Only for the unmodified generated application, expect `hello from sample` on stdout and exit 0 from both runs.
 Node may emit an experimental WASI warning on stderr.
 For a real application, use its runner and compare the same inputs, outputs, and exit codes.
-Check `blood guide ffi` before porting host calls: this version supports `std.sys.Stdio` on WASI, and `PoolTasks` runs inline on wasm32.
+Check `blood guide ffi` before porting host calls: this version supports only `std.sys.Stdio` on WASI, and `PoolTasks` runs inline on wasm32.
+In a one-argument probe, `std.os.args()` returned one argument on native but an empty vector on WASI even when Node supplied the argument.
+Passing the same input through stdin worked on both targets.
+
+If the application supports portable checkpoints, record an uninterrupted run as a baseline.
+Repeat the run, pause at a checkpoint, and restore in a fresh process or WASI instance.
+Test both native-to-WASI and WASI-to-native restores with the same remaining inputs.
+Compare the final result and the sequence of external calls with the baseline to catch missing or repeated calls.

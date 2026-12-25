@@ -1,6 +1,6 @@
 ---
 name: review-changes
-description: Review branch or PR changes on request. Require independent review before pushing a branch change (even without a PR), opening a PR including a draft, or marking a draft ready. Block publication until the exact change passes review and required checks. Repeat authorized fixes and independent review as needed. Keep review-only requests read-only.
+description: Review branch or PR changes on request. Require independent review before pushing a branch change, opening a PR (including a draft), or marking a draft ready. Skip review only when the user explicitly asks to open that PR without review. Required checks still apply. Keep review-only requests read-only.
 ---
 
 # Review Changes
@@ -14,6 +14,16 @@ Keep review-only requests read-only.
 Require independent review **before** a push that changes a remote branch, opening a PR (including a draft), or marking a draft ready.
 Do not trigger on plans, local commits alone, dry runs, failed operations, up-to-date pushes, tags, or branch deletions.
 For a push followed by PR creation, finish the review before the push.
+
+**PR creation exception:** If the user explicitly asks to open this PR without review, skip independent review and the approval verdict for that PR creation only.
+A request to open a PR alone does not waive review.
+The exception does not cover a push or marking a draft ready, or override repository or calling workflow requirements.
+
+- Follow **Select the comparison** and pin the base tip, comparison base and remote head.
+- Require passing checks for that exact head, then follow **Verify delivery**.
+- Report the PR URL, check results and that review was skipped at the user's request instead of issuing a verdict.
+
+## Required independent review
 
 1. The implementing agent runs the required local checks on the proposed commit, then delegates the full review to an independent reviewer who did not implement the change.
    Provide the task, pinned comparison, relevant constraints and check results.
@@ -158,19 +168,19 @@ A request to push or open a PR alone does not authorize fixes.
 ## Verify delivery
 
 Review does not authorize publication.
-Immediately before each authorized action, recheck the reviewed comparison and expected destination state.
+Immediately before each authorized action, recheck the pinned comparison and expected destination state.
 If either changed unexpectedly, stop and reassess the comparison.
 Use expected revision checks on the write when the host supports them.
 Otherwise, a concurrent update can still occur after the final check.
 Push only the approved commit.
 After every push, verify that the remote head matches that commit before proceeding.
-If the delivery creates or updates a PR, including marking a draft ready, also verify the PR target, comparison base and head against the review.
+If the delivery creates or updates a PR, including marking a draft ready, also verify the PR target, comparison base and head against the pinned comparison.
 If the result differs or cannot be verified, stop and report the expected and observed state.
 A later fix, including a CI fix, requires checks and independent review before the next push.
 
 ## Report
 
-Use the [change review template](assets/change-review.md) for the final report.
+For completed reviews, use the [change review template](assets/change-review.md) for the final report.
 Identify the head repository and branch in both modes and include the PR URL only for a PR review.
 Keep the section order, fill the required placeholders, and omit inapplicable optional sections and fields.
 If required evidence is unavailable, state what is missing.
