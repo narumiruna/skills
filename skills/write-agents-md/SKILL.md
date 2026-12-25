@@ -39,18 +39,8 @@ Do not create `AGENTS.md` merely because it is absent.
 When qualifying guidance emerges during authorized repository changes, update or create the file at the narrowest applicable directory scope.
 During answer, review, diagnosis, or planning work, report the candidate rule instead of writing it.
 Place the rule in the matching existing section, or add a relevant default section only when the evidence justifies it.
-Prefix each automatically added or materially rewritten rule with `[UNREVIEWED]`:
-
-```markdown
-- [UNREVIEWED] Run `pnpm test:web` after changing this package.
-```
-
-Treat marked rules as active instructions; the marker records user-review status, not uncertainty or reduced authority.
-Remove the marker only at the user's explicit direction.
-Keep it when rewording or merging marked guidance, and do not add it to an equivalent rule the user has already reviewed.
-Merge or revise overlapping marked rules instead of appending duplicates.
-During incidental maintenance, do not silently rewrite or remove an unmarked rule; report contradictory evidence unless the user requested `AGENTS.md` maintenance.
-After editing, reread the applicable instruction chain and verify scope, placement, deduplication, marker preservation, and absence of sensitive or task-log content.
+During incidental maintenance, report contradictory evidence instead of silently rewriting or removing existing rules.
+After editing, reread the applicable instruction chain and verify scope, placement, deduplication, and absence of sensitive or task-log content.
 Report only the automatically maintained rules that changed.
 
 ## Templates
