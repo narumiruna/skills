@@ -65,9 +65,9 @@ For bug reproduction, keep setup and reproduction files in the sandbox's tempora
 
 ## Plan and execution handoff
 
-1. Load `write-plans` and save the authorized plan using its location, format, and lifecycle rules.
+1. Use `write-plans` to save the authorized plan by default or keep it in chat if the user requests a chat-only plan.
    Preserve the authorized scope and acceptance criteria; include the issue URL, target repository, investigation evidence, verification requirements and granted permissions.
-2. Load `execute-plans` and pass the exact saved plan path, user permissions, limits and delivery exceptions.
+2. Pass the exact saved path or the chat-only plan text to `execute-plans` along with the user’s permissions, limits and delivery exceptions.
    Follow its rules for where to implement and validate.
    Pass the sandbox rules on only for delegated bug reproduction or replay, not for normal repository checks.
    A bug reproduction clone does not authorize using another checkout for implementation or delivery validation.

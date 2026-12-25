@@ -25,7 +25,9 @@ Preserve live warnings in a durable handoff before deletion; if the user explici
 
 ## Enforce the Ban
 
-When the user requests enforcement, use a syntax-aware linter for the same scope in a language that fits the project’s tooling.
+Include enforcement by default for a full prune unless the user excludes it.
+For narrower tasks, enforce the ban only on request.
+Use a syntax-aware linter for the same scope in a language that fits the project’s tooling.
 Add it to the project's pre-commit hook setup.
 Baseline only the remaining non-exempt comments and shrink the baseline as they are removed.
 Reject new or edited comments, even if the total stays the same, and do not allow the baseline to grow after setup.

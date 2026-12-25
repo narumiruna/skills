@@ -101,6 +101,7 @@ Verify the exact version, source revision, destination and applicable release re
 ## Completion
 
 Report delivery of the authorized scope separately from completion of the whole plan.
-If later phases remain, preserve them in the saved plan and report its path and the next unfinished phase.
+Preserve any remaining phases in the saved plan or in chat for a chat-only plan.
+Report the next unfinished phase and the file path if one exists.
 Claim full completion only when every plan requirement has evidence and all applicable completion and delivery criteria are met.
 Report skipped, failed or pending checks, review exceptions and unmet requirements even if publication succeeded.
