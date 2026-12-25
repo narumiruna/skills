@@ -86,13 +86,13 @@ Do not publish packages, create version tags, or dispatch release workflows.
    Explain the behavior change, verification evidence, and remaining risks or unverified paths for reviewers.
    Omit private planning notes and local handoff details.
    Use closing keywords only for resolved issues, such as `Closes #123`; link unresolved issues without them.
-8. Verify that the remote commit and PR target match the reviewed commit and base.
+8. For a new or updated PR, verify the PR comparison as specified in `review-changes`.
    Run or inspect required remote checks and apply the same fix, validation and review steps to any failures.
-   Report the PR URL, commits, check results, and any remaining risks or unverified paths.
+   Report the commits, check results, any remaining risks or unverified paths, and the PR URL if applicable.
 
 ## Completion
 
 Report delivery of the authorized scope separately from completion of the whole plan.
 If later phases remain, preserve them in the saved plan and report its path and the next unfinished phase.
-Claim full delivery only when every plan requirement and completion criterion has evidence, all required checks have passed, the delivered commit has independent approval, and the PR has been opened.
+Claim full delivery only when every plan requirement and completion criterion has evidence, all required checks have passed, the delivered commit has independent approval, and any required PR has been opened.
 Otherwise, report unmet requirements, pending or failed checks, and exact blockers without claiming completion.

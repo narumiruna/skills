@@ -162,8 +162,9 @@ Immediately before each authorized action, recheck the reviewed comparison and e
 If either changed unexpectedly, stop and reassess the comparison.
 Use expected revision checks on the write when the host supports them.
 Otherwise, a concurrent update can still occur after the final check.
-Push only the approved commit and verify the remote head before opening or updating a PR.
-After publication, verify the PR target, comparison base and head against the review.
+Push only the approved commit.
+After every push, verify that the remote head matches that commit before proceeding.
+If the delivery creates or updates a PR, including marking a draft ready, also verify the PR target, comparison base and head against the review.
 If the result differs or cannot be verified, stop and report the expected and observed state.
 A later fix, including a CI fix, requires checks and independent review before the next push.
 
