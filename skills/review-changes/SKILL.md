@@ -18,7 +18,7 @@ For a push followed by PR creation, finish the review before the push.
 1. The implementing agent runs the required local checks on the proposed commit, then delegates the full review to an independent reviewer who did not implement the change.
    Provide the task, pinned comparison, relevant constraints and check results.
    Wait for the reviewer's verdict; self-review, tests and CI do not replace it.
-2. Reuse an independent approval in this conversation only for the same repositories, branches, base, merge base and head commit.
+2. Reuse an independent approval in this conversation only if the repositories, branches, base tip, merge base, actual comparison base and head commit all match.
    If another workflow supplies that review, use its evidence instead of starting a duplicate.
 3. Publish only with an `Approve` verdict, no unresolved findings and passing required checks for the exact commit.
    If the reviewer is unavailable, the review is incomplete or the verdict is `Needs more context`, stop before publication and report what is missing.
@@ -83,6 +83,8 @@ If the target or base is unclear, ask for clarification on an explicit request o
    Use `Needs more context` and identify which conclusion depends on the missing evidence.
 3. Review every changed file between the comparison base and the pinned head.
    Exclude unrelated local and base-branch changes.
+   For a non-fast-forward push, also review the full diff from the pinned destination tip to the proposed head, including any work the push would remove.
+   Reuse approval for that push only if it covers this exact replacement.
 4. Establish the goal, acceptance criteria, change type, approach, and observable before-and-after behavior.
    Trace changed behavior through relevant callers, data flows, tests, documentation, generated artifacts, and consumers.
    Assess applicable API, configuration, persistence, dependency, build, release, deployment, migration, rollback, and operational effects.
@@ -156,10 +158,13 @@ A request to push or open a PR alone does not authorize fixes.
 ## Verify delivery
 
 Review does not authorize publication.
-Immediately before each authorized action, recheck the pinned base, proposed head and expected destination state.
-If any changed unexpectedly, stop and reassess the comparison; never transfer approval to a different commit.
+Immediately before each authorized action, recheck the reviewed comparison and expected destination state.
+If either changed unexpectedly, stop and reassess the comparison.
+Use expected revision checks on the write when the host supports them.
+Otherwise, a concurrent update can still occur after the final check.
 Push only the approved commit and verify the remote head before opening or updating a PR.
-Verify the PR target and head after publication.
+After publication, verify the PR target, comparison base and head against the review.
+If the result differs or cannot be verified, stop and report the expected and observed state.
 A later fix, including a CI fix, requires checks and independent review before the next push.
 
 ## Report
