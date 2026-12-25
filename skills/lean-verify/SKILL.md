@@ -54,8 +54,9 @@ Verify the intended claim, not only a simpler replacement that Lean can prove.
 Run commands from the verification project root.
 Replace example module paths and theorem names with the actual task names.
 
-1. Build any missing dependencies, then run `lake env lean Verifier/TaskName.lean` to check each new module directly.
-2. Add `#print axioms Verifier.TaskName.claim` for each final theorem and rerun the file to inspect its transitive axiom dependencies.
+1. At the end of each new module, add `#print axioms Verifier.TaskName.claim` for each final theorem.
+2. Build any missing dependencies, then run `lake env lean Verifier/TaskName.lean` for each new module.
+   Check the proof diagnostics and each theorem's transitive axiom dependencies in the same run.
    - Reject `sorryAx` and unapproved custom axioms, including those hidden in helper lemmas.
    - Disclose standard axioms such as `propext`, `Classical.choice`, and `Quot.sound` when present.
    - Disclose additional trust in evaluators or compiled code, such as `native_decide`; do not describe such a result as ordinary kernel-only checking.

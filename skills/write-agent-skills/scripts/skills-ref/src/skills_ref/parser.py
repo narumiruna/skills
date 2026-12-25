@@ -1,4 +1,4 @@
-# Local modifications: add lint metadata and fix frontmatter parsing and reads.
+# Local modifications: add lint metadata, fix frontmatter reads, and reuse the skill path.
 # /// script
 # requires-python = ">=3.11"
 # dependencies = ["strictyaml>=1.7.3"]
@@ -106,7 +106,12 @@ def read_properties(skill_dir: Path) -> SkillProperties:
         ParseError: If SKILL.md is missing or has invalid YAML
         ValidationError: If required fields (name, description) are missing
     """
-    skill_dir = Path(skill_dir)
+    props, _ = _read_properties_with_path(Path(skill_dir))
+    return props
+
+
+def _read_properties_with_path(skill_dir: Path) -> tuple[SkillProperties, Path]:
+    """Return the properties and the exact file used to read them."""
     skill_md = find_skill_md(skill_dir)
 
     if skill_md is None:
@@ -127,7 +132,7 @@ def read_properties(skill_dir: Path) -> SkillProperties:
     if not isinstance(description, str) or not description.strip():
         raise ValidationError("Field 'description' must be a non-empty string")
 
-    return SkillProperties(
+    props = SkillProperties(
         name=name.strip(),
         description=description.strip(),
         license=metadata.get("license"),
@@ -135,3 +140,4 @@ def read_properties(skill_dir: Path) -> SkillProperties:
         allowed_tools=metadata.get("allowed-tools"),
         metadata=metadata.get("metadata", {}),
     )
+    return props, skill_md
