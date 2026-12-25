@@ -1,4 +1,4 @@
-# Local modifications: add lint metadata and escape XML location text.
+# Local modifications: add lint metadata, reuse the skill path, and escape XML locations.
 # /// script
 # requires-python = ">=3.11"
 # dependencies = []
@@ -8,7 +8,7 @@
 import html
 from pathlib import Path
 
-from .parser import find_skill_md, read_properties
+from .parser import _read_properties_with_path
 
 
 def to_prompt(skill_dirs: list[Path]) -> str:
@@ -40,8 +40,7 @@ def to_prompt(skill_dirs: list[Path]) -> str:
     lines = ["<available_skills>"]
 
     for skill_dir in skill_dirs:
-        skill_dir = Path(skill_dir).resolve()
-        props = read_properties(skill_dir)
+        props, skill_md_path = _read_properties_with_path(Path(skill_dir).resolve())
 
         lines.append("<skill>")
         lines.append("<name>")
@@ -51,7 +50,6 @@ def to_prompt(skill_dirs: list[Path]) -> str:
         lines.append(html.escape(props.description))
         lines.append("</description>")
 
-        skill_md_path = find_skill_md(skill_dir)
         lines.append("<location>")
         lines.append(html.escape(str(skill_md_path)))
         lines.append("</location>")

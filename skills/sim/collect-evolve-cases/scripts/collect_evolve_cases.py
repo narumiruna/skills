@@ -206,12 +206,14 @@ def read_line(file):
     return entry
 
 
-def read_header(path, project):
+def read_header(path, project, *, session_id=None):
     with regular_reader(path) as file:
         header = read_line(file)
     if not header or header.get("type") != "session" or header.get("version") != 3:
         raise ValueError("unsupported session header")
-    entry_id(header)
+    header_id = entry_id(header)
+    if session_id is not None and header_id != session_id:
+        return None
     return header if project.contains(header.get("cwd")) else None
 
 
@@ -363,7 +365,7 @@ def find_session(args, project):
     matches = []
     for path, _ in session_files(args.sessions):
         try:
-            header = read_header(path, project)
+            header = read_header(path, project, session_id=args.session)
         except (
             OSError,
             ValueError,
@@ -372,7 +374,7 @@ def find_session(args, project):
             subprocess.TimeoutExpired,
         ):
             continue
-        if header and header["id"] == args.session:
+        if header is not None:
             matches.append((path, header))
     if len(matches) != 1:
         raise ValueError("session ID missing, out of scope, or ambiguous")

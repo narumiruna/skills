@@ -192,7 +192,11 @@ def serve(directory: pathlib.Path) -> None:
                 current = _current(directory)
                 state = None
                 if current:
-                    answer = _read_state(_answer_path(directory, current.name))
+                    answer = (
+                        _read_state(_answer_path(directory, current.name))
+                        if current.choices
+                        else None
+                    )
                     state = {
                         "mode": current.mode,
                         "preview": current.name,
