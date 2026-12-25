@@ -120,7 +120,7 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `address-pr-feedback` | Handling PR comments, publishing in-scope fixes, and processing new feedback in a bounded bot review loop without waiting for human reviewers. Supports follow-up PRs after merge. |
 | `align-expectations` | Agreeing on goals, expected outcomes, and verification before work begins, or confirming a document’s sections and key points before drafting. |
 | `audit-agent-context` | Auditing `AGENTS.md`, skills, and agent-facing architecture or spec docs, removing redundant prose, enforcing rules with verified checks, and testing whether the remaining guidance improves agent output. |
-| [`blood`](skills/blood/SKILL.md) | Writing, reviewing, debugging, building, and testing Blood programs. Covers `.blood` scripts, packages, workspaces, compiler diagnostics, and native, VM, and WASI workflows. |
+| [`blood-cookbook`](skills/blood-cookbook/SKILL.md) | Writing, reviewing, debugging, building, and testing Blood programs with runnable examples and troubleshooting recipes. Covers `.blood` scripts, packages, workspaces, and native, VM, and WASI workflows. |
 | [`choose-code-organization`](skills/choose-code-organization/SKILL.md) | Deciding where code belongs, when to split modules or extract shared logic, and how to organize a project for humans and AI agents. Applies during implementation or layout reviews, not routine edits with an obvious home. |
 | `collect-evolve-cases` | Explicitly previewing and importing reviewed evolve cases from local Pi sessions for one project. |
 | `configure-ghostty` | Configuring, validating, diagnosing, and operating Ghostty with version-aware file, keybinding, runtime, and launch guidance. |
@@ -148,6 +148,9 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `write-plans` | Drafting, revising, and tracking implementation plan files, including completion evidence and external handoff. Keeps plans by default; cleanup requires an explicit request for that specific completed plan. Can use `explore-and-rank` to clarify choices that affect scope or acceptance criteria. Use `execute-plans` for implementation-to-PR delivery. |
 | [`zmx`](skills/zmx/SKILL.md) | Keeping terminal jobs running after disconnects, checking results, sending interactive input, and reconnecting to sessions with the [zmx CLI](https://zmx.sh/). |
 | [`zmx-pi-agents`](skills/zmx-pi-agents/SKILL.md) | Starting, listing, inspecting, messaging, and closing Pi agents in persistent zmx sessions, including for independent work that can run in parallel. |
+
+This collection’s `blood` skill is now `blood-cookbook` to distinguish it from the `blood` skill bundled with the Blood toolchain.
+Use `/skill:blood-cookbook` in Pi or `$blood-cookbook` in Codex.
 
 The former `create-agent-skills` skill is now named `write-agent-skills`.
 The former `propose-ranked-options` skill is now named `explore-and-rank`.
