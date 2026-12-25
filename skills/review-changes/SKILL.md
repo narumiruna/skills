@@ -1,6 +1,6 @@
 ---
 name: review-changes
-description: Review branch or PR changes on request. Require independent review before pushing a branch change (even without a PR), opening a PR including a draft, or marking a draft ready. Block publication until the exact change passes review and required checks. Fix confirmed findings once only when authorized. Keep review-only requests read-only.
+description: Review branch or PR changes on request. Require independent review before pushing a branch change (even without a PR), opening a PR including a draft, or marking a draft ready. Block publication until the exact change passes review and required checks. Repeat authorized fixes and independent review as needed. Keep review-only requests read-only.
 ---
 
 # Review Changes
@@ -22,7 +22,7 @@ For a push followed by PR creation, finish the review before the push.
    If another workflow supplies that review, use its evidence instead of starting a duplicate.
 3. Publish only with an `Approve` verdict, no unresolved findings and passing required checks for the exact commit.
    If the reviewer is unavailable, the review is incomplete or the verdict is `Needs more context`, stop before publication and report what is missing.
-   For confirmed findings, follow **Fix confirmed findings once** before proceeding.
+   For confirmed findings, follow **Fix confirmed findings** before proceeding.
 
 ## Read-only review
 
@@ -130,9 +130,10 @@ Use exactly one verdict:
 - **Needs more context** if missing access, evidence, or verification prevents a responsible decision.
 - **Approve** if no confirmed findings remain and evidence is sufficient.
 
-## Fix confirmed findings once
+## Fix confirmed findings
 
-After review, the implementing agent automatically makes one pass over the confirmed findings.
+After each review, the implementing agent fixes confirmed findings within the original authorization.
+Respect any explicit limit on fix rounds.
 Skip this step for review-only requests, when no findings are confirmed, or when the original task does not authorize edits.
 A request to push or open a PR alone does not authorize fixes.
 
@@ -147,7 +148,10 @@ A request to push or open a PR alone does not authorize fixes.
    If verification fails or is blocked, report the result and stop before committing or pushing.
 4. Commit only the verified fixes if authorized to commit.
    Before delivery, rerun all required checks on the new commit and obtain independent review of the full comparison again.
-   If any findings remain or new ones appear, stop and report them instead of starting another automatic fix pass.
+5. Repeat steps 1–4 for remaining or new confirmed findings within scope.
+   Do not ask for renewed approval just because another fix round is needed.
+   If a finding recurs, use new evidence or a different approach instead of repeating the same fix.
+   If no authorized fix can make progress, stop without publishing and report the unresolved findings and what is needed to continue.
 
 ## Verify delivery
 
@@ -165,5 +169,5 @@ Identify the head repository and branch in both modes and include the PR URL onl
 Keep the section order, fill the required placeholders, and omit inapplicable optional sections and fields.
 If required evidence is unavailable, state what is missing.
 Remove HTML comments and `(optional)` markers before returning the report.
-Report fix outcomes separately from the original verdict.
+Report each round's fix outcomes separately from the verdict for the reviewed commit.
 Do not apply that verdict to a later commit or to uncommitted fixes.

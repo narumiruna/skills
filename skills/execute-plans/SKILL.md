@@ -77,9 +77,9 @@ Do not publish packages, create version tags, or dispatch release workflows.
    Give a separate reviewer the plan scope, pinned base and local head, working-tree restrictions and check results.
    Wait for the verdict; self-review and passing tests do not count as independent review.
    - If the review remains pending, is incomplete or cannot run, stop before pushing or opening a PR and report what is missing.
-   - For confirmed findings, follow the single authorized fix pass in `review-changes`.
-     Repeat local checks and independent review on the new commit after fixes or any other changes, including plan tracking and CI fixes.
-     If findings remain, stop without publishing and report them.
+   - Repeat the `review-changes` fix cycle for remaining or new confirmed findings within the authorized scope.
+     For each new commit, repeat the local checks and independent review in steps 5 and 6, including after plan tracking or CI fixes.
+     If the fix cycle is blocked, stop without publishing and report the remaining findings and what is needed to continue.
 7. Push only the exact commit with passing required checks and an independent `Approve` verdict for the verified comparison.
    Recheck the base, head and destination before pushing.
    Verify the remote commit, then open the PR against the reviewed base if authorized.
