@@ -1,0 +1,189 @@
+.minimalist {
+  --minimalist-ink: #1b222d;
+  --minimalist-muted: #596576;
+  --minimalist-action: #283442;
+  --minimalist-line: #dfe4eb;
+  --minimalist-soft: #f6f8fb;
+  --minimalist-focus: #2855d9;
+  color-scheme: light;
+  accent-color: var(--minimalist-action);
+  color: var(--minimalist-ink);
+  background: #fff;
+  font: 16px/1.55 Inter, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+}
+
+body.minimalist {
+  width: min(100% - 2rem, 76rem);
+  margin: 0 auto;
+  padding-block: 1rem 3rem;
+}
+
+.minimalist,
+.minimalist * {
+  box-sizing: border-box;
+}
+
+.minimalist [hidden] {
+  display: none !important;
+}
+
+.minimalist :focus-visible {
+  outline: 3px solid var(--minimalist-focus);
+  outline-offset: 3px;
+}
+
+.minimalist :is(h1, h2, h3) {
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.minimalist h1 {
+  font-size: clamp(1.875rem, 2.7vw, 2.375rem);
+  letter-spacing: -0.04em;
+}
+
+.minimalist h2 { font-size: 1.375rem; }
+.minimalist h3 { font-size: 1.0625rem; }
+.minimalist .minimalist-muted { color: var(--minimalist-muted); }
+.minimalist a { color: inherit; text-underline-offset: 0.2em; }
+
+.minimalist .minimalist-panel {
+  min-width: 0;
+  padding: clamp(14px, 1.45vw, 20px);
+  border: 1px solid #dfe3e7;
+  border-radius: 16px;
+  background: #fff;
+  color: #222a32;
+  box-shadow: 0 2px 5px #1f375205;
+}
+
+.minimalist button {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.minimalist button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.minimalist button:where(:enabled:hover) {
+  color: var(--minimalist-ink);
+  background: var(--minimalist-soft);
+}
+
+.minimalist .minimalist-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.minimalist .minimalist-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--minimalist-soft);
+}
+
+.minimalist .minimalist-tabs button,
+.minimalist button.minimalist-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  color: var(--minimalist-ink);
+  line-height: 1.35;
+}
+
+.minimalist .minimalist-tabs button {
+  padding-inline: 14px;
+  font-weight: 400;
+}
+
+.minimalist .minimalist-tabs button:where(:enabled:hover) {
+  background: #e6eaf0;
+}
+
+.minimalist button.minimalist-choice {
+  border-color: var(--minimalist-line);
+  background: #fff;
+}
+
+.minimalist button.minimalist-choice:where(:enabled:hover, :focus-visible) {
+  background: var(--minimalist-soft);
+}
+
+.minimalist .minimalist-tabs button[aria-pressed="true"] {
+  font-weight: 600;
+}
+
+.minimalist .minimalist-tabs button[aria-pressed="true"],
+.minimalist button.minimalist-choice[aria-pressed="true"] {
+  color: #fff;
+  background: var(--minimalist-action);
+  border-color: transparent;
+}
+
+.minimalist button.minimalist-choice[aria-pressed="true"]:enabled:hover {
+  background: var(--minimalist-ink);
+}
+
+.minimalist button.minimalist-primary {
+  padding-inline: 1.125rem;
+  color: #fff;
+  background: var(--minimalist-action);
+  border-color: transparent;
+  font-size: 0.9375rem;
+}
+
+.minimalist button.minimalist-primary:enabled:hover {
+  color: #fff;
+  background: var(--minimalist-ink);
+}
+
+.minimalist :is(select, textarea, input:not([type]), input[type="text"]) {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #9da9b6;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--minimalist-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+}
+
+.minimalist table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.minimalist :is(th, td) {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--minimalist-line);
+  text-align: start;
+}
+
+.minimalist thead th {
+  background: var(--minimalist-soft);
+  color: var(--minimalist-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
