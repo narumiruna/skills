@@ -20,6 +20,9 @@
 .minimalist[data-scheme="light"] { color-scheme: light; }
 .minimalist[data-scheme="dark"] { color-scheme: dark; }
 
+/* A fixed shell must not change an embedded design's preferred scheme. */
+:where(.minimalist iframe) { color-scheme: light dark; }
+
 body.minimalist {
   width: min(100% - 2rem, 76rem);
   margin: 0 auto;
