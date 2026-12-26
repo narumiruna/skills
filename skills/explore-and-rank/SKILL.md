@@ -26,7 +26,9 @@ description: Propose and rank improvements when the user asks what to improve fi
   Even if references combine several choices, vary only the one under discussion and its direct consequences.
   When comparing layouts alone, keep the palette and visual style fixed; when comparing colors alone, keep the layout and content fixed.
   If the user explicitly asks to compare combinations, keep each requested combination together as one option.
-- When generating proposals, offer distinct approaches grounded in what you observed.
+- Recommend the strongest fit for each decision.
+- When generating proposals, explore distinct approaches grounded in what you observed.
+  Make every proposed option usable as presented, even if the user never touches a control.
   Give each a short name that highlights what sets it apart.
 - When ranking proposals the user supplied, keep their options and names.
 - Make the differences easy to scan by describing each option in the same terms: what changes, the expected benefit, and the main tradeoff.
@@ -63,7 +65,7 @@ Remove unrelated differences you introduced.
 Honor the user's requested format.
 Otherwise, choose what helps the user see the differences in each group:
 
-- When trying the options would help the user choose, create an interactive HTML preview without waiting for a request.
+- When trying or fine-tuning the options would help the user choose, create an interactive HTML preview without waiting for a request.
   Let the user try a core workflow or change inputs to see how a system responds.
 - Use an HTML mockup to compare layouts or visual hierarchy.
 - Use Mermaid to show dependencies, data flow, or the order of events.
@@ -74,10 +76,29 @@ If no group needs HTML, show the ranking tables in Markdown with any supporting 
 If any group needs HTML, put all groups, their ranking tables, and their supporting material on one standalone HTML page.
 Render Mermaid diagrams on that page rather than linking out or showing their source.
 
+### Interactive refinement
+
+When a decision depends on adjustable values, offer **Customize** alongside the ranked options.
+Use controls to extend your exploration, not to replace it with a blank editor or a catalog of presets.
+Keep the original options directly selectable.
+
+- Expose only the few settings that matter to this decision.
+  Keep the user's fixed values and the rest of the baseline locked, including when applying presets.
+  - For color decisions, include curated alternative palettes as labeled swatches in **Customize**, in addition to the ranked options.
+    Let users apply a palette to the draft and fine-tune individual colors with pickers.
+    If the background is fixed, expose only foreground colors.
+  - For button sizing, offer a bounded slider and numeric input with units for each relevant dimension.
+- Update the preview in place as values change, without a new chat turn or regenerating the page.
+  Update relevant measurements such as text contrast when feasible.
+  Let users compare the draft with the original under the same conditions.
+  Keep scores and rankings attached to the originals, not the drafts.
+- Keep a separate draft for each option when switching views or groups.
+  **Reset** restores only that draft to its original values.
+
 ## Collect decisions
 
 Start each group as **Undecided** unless the user has already chosen.
-Neither previewing an option nor recommending it counts as a selection.
+Recommending, previewing, customizing or resetting an option never changes the decision.
 Let the user select one option, leave the group undecided, or request **Regenerate** with optional feedback.
 Flag incompatible combinations without changing the user's choices.
 
@@ -91,15 +112,18 @@ Unless the user requests another outer style, load the `minimalist` skill for th
 - Follow its standalone HTML instructions and use its view controls for previewing, choice button for selecting, and primary button for **Copy decisions**.
 - If `minimalist` is unavailable, use a plain, self-contained shell and mention the fallback.
 
-Keep preview and decision state separate:
+Keep the current view, each draft and the committed decision separate.
+On explicit selection, save a snapshot of the option ID and its overrides, not a reference to the draft.
+Label a modified version **Customized** and match selections by both ID and values.
 
 - With no selection, show **Select [name]** with `aria-pressed="false"`.
-- When previewing the selected option, show **✓ Selected [name]** with `aria-pressed="true"`.
+- For an exact match, show **✓ Selected [name]** with `aria-pressed="true"`.
   Pressing it again returns the group to **Undecided**.
-- When previewing another option, keep the previous choice visible beside **Switch to [name]** with `aria-pressed="false"`.
+- Otherwise, keep the saved choice visible beside **Switch to [name]** with `aria-pressed="false"`.
+  If the same option has different edits, show the changed values so the two versions are distinguishable.
 
 Render each UI design and any combined preview in its own titled `<iframe srcdoc>` with its own styles.
-Keep the comparison controls, ranking tables, and decision summary outside the frames.
+Keep comparison and customization controls, ranking tables, and the decision summary outside the frames.
 
 1. Serve the preview from a separate directory on `127.0.0.1` without exposing the target.
    Use the same scenario and sample data within each group.
@@ -108,11 +132,18 @@ Keep the comparison controls, ranking tables, and decision summary outside the f
    Show an optional feedback field when they choose **Regenerate**.
 3. Show a live summary and a **Copy decisions** button.
    Copy one plain-text line per group with its ID, name, and current decision: `Selected` with the option ID and name, `Regenerate` with any feedback, or `Undecided`.
+   For a customized selection, append only the values changed from the original, with stable parameter names, exact values and units where applicable.
+   Expand presets into their changed values so the line reproduces the selection without the preview.
+   For example: `E · Code palette: Selected E5 朱紅鈷藍; overrides: keyword=#B42318, function=#185ADB`.
    Keep the summary available for manual copying if clipboard access fails.
    Tell users to paste it into chat to request changes.
 4. Open the served URL and try each option.
    Check that switching previews leaves the decision intact and that shell styles do not change the UI designs.
-   Verify that the preview and copied summary reflect the current decisions, including feedback and undecided groups.
+   Where customization is available, apply a preset if offered, then edit a value and compare with the original.
+   Switch away and back to check that the draft persists.
+   Select the draft, edit it again, then reset it.
+   Verify live updates, locked values and that the copied decision still reproduces the saved version.
+   Check that the summary also handles unmodified choices, regeneration feedback and undecided groups.
    Fix and recheck issues before sharing the verified URL.
    If you cannot run the preview, state what remains unverified.
 
@@ -120,7 +151,7 @@ Keep the comparison controls, ranking tables, and decision summary outside the f
 
 - Apply the user's explicit decisions from chat or a pasted summary and leave omitted groups unchanged.
   Replace only groups marked **Regenerate** or those whose options the user rejected as a set.
-  Preserve every other group's options, IDs, scores, and decisions, including undecided groups.
+  Preserve every other group's options, IDs, scores and decisions, including saved overrides and undecided groups.
 - Use any feedback and check earlier rounds to avoid repeating rejected approaches, even under different names.
   Explore distinct alternatives even without feedback.
 - Keep the group ID, assign fresh option IDs, and score and rank the replacements.
