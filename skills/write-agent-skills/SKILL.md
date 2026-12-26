@@ -7,7 +7,7 @@ description: Create and maintain Agent Skills. Use when turning a repeatable wor
 
 ## Create or maintain a skill
 
-1. Read the target repository's rules, nearby skills, discovery configuration, and any model guide that explicitly covers the target model.
+1. Read the target repository's rules, nearby skills, and discovery configuration.
    Use the repository's scaffold if it has one.
 2. Define the task, the result, and what is outside the skill's scope.
    Start from a successful run, user corrections, or reliable project artifacts such as runbooks, schemas, and failure reports.

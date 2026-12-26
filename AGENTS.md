@@ -7,7 +7,6 @@ Follow global defaults; this file contains only repository-specific additions an
 - Lead with the main point and explain it simply before adding necessary detail.
 - Use a clear structure, familiar words, and short, accurate sentences; omit repetition and unnecessary detail.
 - Make documented rules specific and verifiable.
-- Follow the model-selection policy in `./writing/skills/prompt-gpt/SKILL.md` when creating, revising, or reviewing skills and other agent-facing prompts.
 - Use `README.md` for how the project is presented to users and how they install and discover skills; document maintainer workflow here.
   - Update the README catalog when a skill is added, deprecated, renamed, or recategorized, or when its trigger changes materially.
   - Keep a skill's frontmatter description and catalog entry aligned when its trigger or purpose changes.
@@ -33,8 +32,6 @@ Follow global defaults; this file contains only repository-specific additions an
 - For answers, explanations, reviews, diagnoses, and plans, inspect the relevant materials and report without editing.
 - For changes, builds, and fixes, make the requested local changes and run relevant safe checks without asking first.
 - Ask before writing to external systems, taking destructive or costly actions, or materially expanding the scope unless the user has already authorized the specific action and target.
-  - Ask before running `scripts/download_human_interface_guidelines.py`; by default, it downloads a large external corpus.
-    - When maintaining the archiver, use DocC data instead of crawling HTML.
 - Hand-edit or commit files under `build/` only when the user explicitly requests that action for those files.
 - Add root-level marketplace or plugin metadata only if the corresponding repository files and workflows exist or the user explicitly requests it.
 
