@@ -22,24 +22,36 @@ Read the [Minimalist stylesheet](assets/minimalist.css) for the exact colors, ty
 
 ## Compose the interface
 
-Use white space, dark text, and light separators for hierarchy.
-Use `.minimalist-muted` for secondary text and `.minimalist-panel` for content that needs a frame.
-Reserve blue for visible keyboard focus.
+Use dark text on white. Reserve blue for visible keyboard focus.
+
+- Separate groups with space first. Add a light separator or `.minimalist-panel` only when the boundary is still unclear. Avoid nested panels.
+- Use `.minimalist-muted` for secondary text. For a subtitle, place a muted `p` or `small` directly after the heading.
+- Use `button.minimalist-primary` for at most one action per group, such as saving or copying. Use plain buttons for secondary actions. Never use the primary style for a toggle.
+
+## Distinguish views from choices
 
 - Group related view buttons in `.minimalist-tabs` on one pale gray background without an outer border or shadow.
   Set `aria-pressed="true"` only on the active view, which uses white text on charcoal.
-- For an explicit selection, use `button.minimalist-choice` with `aria-pressed="false"` until selected.
-  Keep the unselected button white with dark text and a thin border.
-  On hover or keyboard focus, change the background to pale gray and keep the text dark.
-  Show a check mark and white text on charcoal only when `aria-pressed="true"`.
-- When both controls are present, place the view group on the left of `.minimalist-toolbar` and the choice button on the right.
-  Use the same 40px minimum height for each view button and the choice button.
-  Switching views does not commit a choice.
-- Use `button.minimalist-primary` for a primary action such as saving or copying, not for a selection toggle.
+- Use `button.minimalist-choice` for an explicit choice. Set `aria-pressed` from the item's selection state, not from the active view.
+  - Unselected (`aria-pressed="false"`): use a white button with dark text and a thin border. On hover or keyboard focus, use a pale gray background and keep the text dark.
+  - Selected (`aria-pressed="true"`): use white text on charcoal. Show a check mark only in this state so that color is not the only cue.
+- Switching views must not select or deselect an item. When the user returns to a view, show the item's current selection state.
+
+## Fit the toolbar
+
+Place `.minimalist-tabs` on the left of `.minimalist-toolbar` and `button.minimalist-choice` on the right when both are present.
+Keep each button at least 40px high. Give icon-only buttons an accessible name.
+Choose layout breakpoints based on the available space and actual labels.
+
+1. Hide decorative icons first. Keep text labels and any check mark that indicates selection.
+2. If the controls still do not fit, move the choice to the right of the next row.
+3. Wrap the view buttons only if the group cannot fit on a row by itself.
 
 ## Verify
 
-Check the result at narrow and wide widths.
-Try pointer and keyboard interaction, including hover, focus, selection, and deselection where available.
-Verify that labels and icons stay legible, the current view and committed choice remain distinguishable, and embedded designs retain their own appearance.
-Report any states you could not check.
+- Check at 320px, 390px, and at least 1280px wide. Look for horizontal page overflow, overlapping controls, clipped labels, and illegible icons.
+- Use the pointer and `Tab`, `Enter`, and `Space` to check default, hover, keyboard focus, selected, and disabled states where available.
+- When both controls are present, select an item, switch views, return, and deselect it. Confirm that the active view and the committed choice remain distinguishable throughout.
+- For a preview shell, confirm that embedded designs retain their own appearance.
+
+Report any checks you could not perform.
