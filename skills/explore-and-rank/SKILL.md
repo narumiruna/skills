@@ -73,8 +73,8 @@ Otherwise, choose what helps the user see the differences in each group:
 - Use prose and the table alone when they make the tradeoffs clear.
 
 If no group needs HTML, show the ranking tables in Markdown with any supporting material.
-If any group needs HTML, put all groups, their ranking tables, and their supporting material on one standalone HTML page.
-Render Mermaid diagrams on that page rather than linking out or showing their source.
+If any group needs HTML, use one standalone HTML file for all groups, their ranking tables, and their supporting material.
+Render Mermaid diagrams on the decision page rather than linking out or showing their source.
 
 ### Interactive refinement
 
@@ -107,7 +107,7 @@ A decision is not permission to implement it.
 
 ### HTML preview
 
-Unless the user requests another outer style, load the `minimalist` skill for the shell only.
+Unless the user requests another style for the decision page, load the `minimalist` skill for that page only.
 
 - Follow its standalone HTML instructions and use its view controls for previewing, choice button for selecting, and primary button for **Copy decisions**.
 - If `minimalist` is unavailable, use a plain, self-contained shell and mention the fallback.
@@ -122,8 +122,15 @@ Label a modified version **Customized** and match selections by both ID and valu
 - Otherwise, keep the saved choice visible beside **Switch to [name]** with `aria-pressed="false"`.
   If the same option has different edits, show the changed values so the two versions are distinguishable.
 
-Render each UI design and any combined preview in its own titled `<iframe srcdoc>` with its own styles.
-Keep comparison and customization controls, ranking tables, and the decision summary outside the frames.
+Choose how to present each group's UI designs based on the task:
+
+- Show designs side by side to compare visual differences when each remains legible.
+- Switch designs in place when they need more room or users want to fine-tune values live.
+- Open a full-page view of the same HTML file in a new tab for complex workflows or designs that need the entire viewport.
+
+Use a separate document with its own styles for each design and any combined preview.
+A titled `<iframe srcdoc>` is one way to embed a preview.
+Keep comparison and customization controls, ranking tables, and the decision summary on the decision page, outside the designs.
 
 1. Serve the preview from a separate directory on `127.0.0.1` without exposing the target.
    Use the same scenario and sample data within each group.
@@ -138,6 +145,9 @@ Keep comparison and customization controls, ranking tables, and the decision sum
    Keep the summary available for manual copying if clipboard access fails.
    Tell users to paste it into chat to request changes.
 4. Open the served URL and try each option.
+   Check the decision page at a desktop width of at least 1280px.
+   Check that page at mobile widths only if the user requests it, even when using `minimalist`.
+   Test each UI design and any combined preview at the viewport sizes relevant to its users, whether embedded or opened separately.
    Check that switching previews leaves the decision intact and that shell styles do not change the UI designs.
    Where customization is available, apply a preset if offered, then edit a value and compare with the original.
    Switch away and back to check that the draft persists.
