@@ -30,6 +30,19 @@ A delivery request alone changes neither requirement.
   Report exceptions, actual check results, outstanding findings and risks separately.
   Do not issue a verdict for a skipped review or turn an exception into a passing result.
 
+## Resolve blocking checks
+
+A request to push or open a PR authorizes the smallest safe fixes and commits needed to pass required hooks, local checks and CI.
+This includes existing warnings or advice that block delivery, even if they also occur on the base branch.
+Respect explicit edit limits and review-only requests.
+
+- Fix the cause without asking whether to fix it or bypass the check.
+  Do not weaken checks, suppress diagnostics or include unrelated cleanup.
+- Retry the failed check or commit, then run applicable checks and obtain any required independent review for the resulting commit and full comparison.
+  Continue the requested delivery when the requirements pass.
+- If a fix requires a material scope or compatibility decision, risks unrelated work, or needs unavailable access, stop only the affected action.
+  Report the blocker and request only the missing decision or access.
+
 ## Independent review
 
 1. Run the checks that still apply to the proposed commit, even if review is waived.
@@ -157,7 +170,7 @@ Use exactly one verdict:
 After each review, the implementing agent fixes confirmed findings within the original authorization.
 Respect any explicit limit on fix rounds.
 Skip this step for review-only requests, when no findings are confirmed, or when the original task does not authorize edits.
-A request to push or open a PR alone does not authorize fixes.
+The authorization in **Resolve blocking checks** does not extend to unrelated review findings.
 
 1. Select confirmed Critical, Major, and Minor defects within scope, excluding findings the user explicitly accepted for this delivery.
    Report out-of-scope issues and unresolved risks without changing code for them.
