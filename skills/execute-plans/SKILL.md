@@ -69,6 +69,8 @@ Verify the exact version, source revision, destination and applicable release re
    Obtain approval before substituting a different outcome.
 3. Self-review the full diff for correctness, security, lifecycle safety, compatibility, regressions, and scope.
 4. If a commit is authorized, stage only intended changes, inspect the staged diff, and commit them.
+   For a blocked commit or delivery, apply **Resolve blocking checks** in `review-changes`.
+   Treat minimal, behavior-preserving fixes for required checks as part of delivery, even outside the plan's files, unless the user restricted edits.
    For local edits without commit permission, run the applicable checks on the working-tree changes and report them without staging or delivering.
 5. For an authorized push or PR, load `review-changes` and apply its **Delivery rules** separately to each action.
    Run the focused and required checks not covered by an explicit exception on the exact commit, even for a local-only commit.
@@ -77,10 +79,6 @@ Verify the exact version, source revision, destination and applicable release re
    - If unrelated changes or local artifacts would affect the checks, or a check needs a separate working tree, ask how to proceed unless the user already approved a suitable validation location.
      Approval to validate elsewhere does not authorize implementation there.
      After validation, remove only the disposable copy created for this task with the user's approval.
-   - For a blocking check failure, try to fix the cause within scope, even if it also occurs on the base branch.
-     Never weaken what a test verifies to make it pass.
-     If a fix needs approval or an external blocker remains, report what failed and stop before the affected action.
-     Review and commit authorized fixes, then rerun applicable checks on the new commit.
    - Tie results to the commit checked and report them in the PR rather than changing the plan just to add a commit ID.
 6. When independent review applies, give a separate reviewer the plan scope, pinned base and head, working-tree restrictions, check results and any exceptions.
    Wait for the verdict and follow the `review-changes` fix cycle.
