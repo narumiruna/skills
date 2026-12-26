@@ -22,7 +22,8 @@ Read the [Minimalist stylesheet](assets/minimalist.css) for the exact colors, ty
 
 ## Compose the interface
 
-Use dark text on white. Reserve blue for visible keyboard focus.
+Use dark text on white.
+Use `--minimalist-focus` (light slate gray) for keyboard focus outlines.
 
 - Separate groups with space first. Add a light separator or `.minimalist-panel` only when the boundary is still unclear. Avoid nested panels.
 - Use `.minimalist-muted` for secondary text. For a subtitle, place a muted `p` or `small` directly after the heading.
@@ -36,6 +37,14 @@ Use dark text on white. Reserve blue for visible keyboard focus.
   - Unselected (`aria-pressed="false"`): use a white button with dark text and a thin border. On hover or keyboard focus, use a pale gray background and keep the text dark.
   - Selected (`aria-pressed="true"`): use white text on charcoal. Show a check mark only in this state so that color is not the only cue.
 - Switching views must not select or deselect an item. When the user returns to a view, show the item's current selection state.
+
+## Style single-select dropdowns
+
+- Use a labeled native `<select>` with a text label for each option. The stylesheet uses `appearance: base-select` where supported. Keep the native fallback, keyboard behavior, and form submission.
+- For options with icons, put `<button type="button"><selectedcontent></selectedcontent></button>` first inside the select. Place a decorative SVG with `aria-hidden="true"` before each option's text.
+- For an existing custom picker, match the stylesheet's white floating menu, rounded corners, thin border, and subtle shadow.
+  Use a pale gray background on hover and `--minimalist-focus` for the keyboard focus outline.
+  Show bold text and a trailing check mark only for the selected option.
 
 ## Fit the toolbar
 
@@ -52,6 +61,7 @@ Choose layout breakpoints based on the available space and actual labels.
 - Check at 320px, 390px, and at least 1280px wide. Look for horizontal page overflow, overlapping controls, clipped labels, and illegible icons.
 - Use the pointer and `Tab`, `Enter`, and `Space` to check default, hover, keyboard focus, selected, and disabled states where available.
 - When both controls are present, select an item, switch views, return, and deselect it. Confirm that the active view and the committed choice remain distinguishable throughout.
+- In an open dropdown, hover and move with the arrow keys without changing the selection. Check that `Enter` commits, `Escape` cancels, and the menu fits above or below the field.
 - For a preview shell, confirm that embedded designs retain their own appearance.
 
 Report any checks you could not perform.

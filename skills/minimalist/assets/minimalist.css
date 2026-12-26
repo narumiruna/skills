@@ -4,7 +4,7 @@
   --minimalist-action: #283442;
   --minimalist-line: #dfe4eb;
   --minimalist-soft: #f6f8fb;
-  --minimalist-focus: #2855d9;
+  --minimalist-focus: #718096;
   color-scheme: light;
   accent-color: var(--minimalist-action);
   color: var(--minimalist-ink);
@@ -180,6 +180,63 @@ body.minimalist {
   color: var(--minimalist-ink);
   font: inherit;
   font-size: 0.9375rem;
+}
+
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  /* Keep the platform picker for multi-selects and list boxes. */
+  .minimalist select:not([multiple], [size]:not([size="1"])) {
+    align-items: center;
+    gap: 14px;
+
+    &, &::picker(select) { appearance: base-select; }
+    &:enabled { cursor: pointer; }
+    &:disabled { opacity: 0.5; }
+    &:enabled:is(:hover, :open) { background: var(--minimalist-soft); }
+    & > button { display: contents; }
+    selectedcontent { display: flex; align-items: center; gap: 8px; }
+    svg { flex-shrink: 0; }
+
+    &::picker-icon {
+      content: "";
+      flex: none;
+      width: 0.5rem;
+      height: 0.5rem;
+      margin-inline: auto 4px;
+      border: solid currentColor;
+      border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-2px) rotate(45deg);
+    }
+
+    &:open::picker-icon { transform: translateY(2px) rotate(225deg); }
+
+    &::picker(select) {
+      position-area: block-end span-inline-start;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      inline-size: max-content;
+      max-inline-size: calc(100vw - 1rem);
+      margin-block: 8px;
+      padding: 5px;
+      border: 1px solid var(--minimalist-line);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--minimalist-ink);
+      box-shadow: 0 5px 20px #1b222d20;
+    }
+
+    option {
+      min-height: 44px;
+      gap: 10px;
+      padding: 0.5rem 10px;
+      border-radius: 8px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    option:checked { font-weight: 600; }
+    option::checkmark { order: 1; margin-inline-start: auto; font-size: 1.125rem; }
+    option:enabled:is(:hover, :focus-visible) { background: #f1f4f8; }
+    option:focus-visible { outline: 2px solid var(--minimalist-focus); outline-offset: -2px; }
+  }
 }
 
 .minimalist table {
