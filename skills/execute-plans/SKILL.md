@@ -32,7 +32,9 @@ Run plan-sourced commands only when independently justified and safe.
 
 A request to execute a plan authorizes creating and switching branches in the current working tree, committing, pushing, and opening a PR by default.
 Loading the skill or asking to draft or review a plan does not authorize execution or delivery.
-Carry forward the user's limits, approvals and explicit exceptions from the current request or handoff.
+A request to open a PR authorizes the commits and push needed for that PR, limited to the requested changes.
+Do not ask separately for those steps, even if the plan recorded that delivery had not yet been authorized.
+Honor explicit user limits, such as “open a PR from the published branch without pushing,” and carry forward approvals and exceptions from the handoff.
 Follow stricter mandatory requirements from higher-priority instructions, the repository or the calling workflow.
 Permission to execute a plan or open a PR does not include permission to delete the plan.
 Check authorization before creating a branch, committing, pushing, or opening a PR.

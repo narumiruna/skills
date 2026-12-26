@@ -74,8 +74,10 @@ For bug reproduction, keep setup and reproduction files in the sandbox's tempora
    Preserve unrelated changes and follow the target repository's test policy.
    Where allowed, add tests for changed executable behavior or regression coverage that fails without the solution.
    If tests are excluded, use permitted behavior checks and state the coverage limit.
-   For issue work, commit, push, open a PR or change issue metadata only when the user explicitly authorizes that action, including in the original request.
-   Neither plan approval nor skipping the approval pause implies delivery permission.
+   For issue work, keep changes local and uncommitted by default, even after plan approval or when the user skips the approval pause.
+   If the user requests delivery initially or in a follow-up, pass only the requested scope to `execute-plans`.
+   Opening a PR includes the commits and push needed for that PR, but a commit or push request alone does not authorize a PR.
+   Change issue metadata only with explicit user authorization.
 3. Before marking each planned phase complete, compare its deliverables with the original issue criteria and any user-approved changes.
    Record evidence or a gap for each applicable criterion in the plan.
    If a required deliverable is blocked, report the blocker, pause dependent work, and obtain approval before substituting a different outcome.
