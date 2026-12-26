@@ -86,6 +86,19 @@ A decision is not permission to implement it.
 
 ### HTML preview
 
+Unless the user requests a different outer style, inline [Modern minimal](assets/modern-minimal.css) unchanged in a `<style>` element and use `<body class="er-shell">`.
+Choose the layout to suit the content and keep extra shell CSS to layout rules.
+Use `.er-panel` for frames, `.er-muted` for secondary text, and `.er-primary` for **Copy decisions**, not for selecting an option.
+
+- When users can switch previews, put the `.er-tabs` button group on the left of `.er-toolbar` and the `.er-choice` button on the right.
+  In `.er-tabs`, set `aria-pressed="true"` only on the current preview button without changing the decision.
+- On `.er-choice`, show **Select [name]** with `aria-pressed="false"` until the user selects that option.
+  Then show **✓ Selected [name]** with `aria-pressed="true"`; pressing it again returns the group to **Undecided**.
+  When previewing a different option, keep the previous choice visible beside **Switch to [name]** with `aria-pressed="false"`.
+
+When presenting UI designs, render each option and any combined preview in its own titled `<iframe srcdoc>` with its own styles, not the shell stylesheet.
+Keep the comparison controls, ranking tables, and decision summary outside the frames.
+
 1. Serve the preview from a separate directory on `127.0.0.1` without exposing the target.
    Use the same scenario and sample data within each group.
    Simulate actions without calling live services.
@@ -96,6 +109,8 @@ A decision is not permission to implement it.
    Keep the summary available for manual copying if clipboard access fails.
    Tell users to paste it into chat to request changes.
 4. Open the served URL and try each option.
+   In the default shell, check that **Select** and **Switch to** stay dark on light and **Selected** stays white on dark, including on hover and keyboard focus.
+   Check that the shell does not change the colors, typography, or controls of the UI designs.
    Verify that the preview and copied summary reflect the current decisions, including feedback and undecided groups.
    Fix and recheck issues before sharing the verified URL.
    If you cannot run the preview, state what remains unverified.
