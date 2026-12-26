@@ -19,7 +19,7 @@
   #saved { max-width: 28rem; flex: 1 1 15rem }
   #board { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr); gap: 22px; align-items: start }
   #board.single { grid-template-columns: minmax(0, 1fr) }
-  iframe { width: 100%; min-width: 0; border: 0; display: block }
+  iframe { width: 100%; min-width: 0; max-height: 100vh; border: 0; display: block }
   #controls, .fields, .palettes, .color, .range { display: grid; align-items: center; gap: 12px; min-width: 0 }
   #controls { margin-top: 12px }
   .palettes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 1fr)); gap: 4px }
@@ -152,7 +152,7 @@ function updateDesign() {
 function rank(group) {
   $('rule').textContent = group.rule;
   const head = el('tr');
-  const labels = Object.entries(group.criteria).map(([key, max]) => `${key} / ${max}`);
+  const labels = group.criteria.map(([key, max]) => `${key} / ${max}`);
   for (const name of [t('Option', '方案'), ...labels, t('Total / 100', '總分 / 100'), t('Trade-off', '理由與取捨')]) {
     head.append(el('th', name));
   }

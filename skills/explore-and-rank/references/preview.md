@@ -63,11 +63,12 @@ Open the printed URL and perform the skill's browser checks before sharing it.
 - Set `lang` to `zh-Hant` for Traditional Chinese controls (default: English).
   Write the title, group names, advice, rules, option names and reasons in the user's language.
 - Give groups unique alphanumeric IDs starting with a letter and options stable IDs such as `A3`.
-  Put the most important criterion first and give scores in criterion order.
+  Put the most important criterion first and list scores in the same order as the keys in `criteria`, even for numeric labels.
   The builder calculates totals, sorts by total then first score and keeps IDs unchanged.
 - Supply HTML fragments you authored for this task, not untrusted markup from the target.
   Designs run in isolated sandboxed frames with inline styles and local scripts; use self-contained assets, simulated actions and no external requests.
   A group `preview` sets the common design; an option `preview` can replace it.
+  Designs taller than the browser viewport scroll inside the preview frame.
   For a layout-only comparison, omit `controls` and `values` and supply different option previews.
 - Each option's `values` must match the group's editable keys exactly.
   These become CSS custom properties such as `var(--height)` in that group's design.

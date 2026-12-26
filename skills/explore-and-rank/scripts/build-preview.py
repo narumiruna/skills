@@ -116,6 +116,8 @@ def prepare_group(group):
         and sum(criteria.values()) == 100,
         "criterion maxima must total 100",
     )
+    # JavaScript reorders integer-like object keys; keep labels in score order.
+    group["criteria"] = list(criteria.items())
     options = group["options"]
     require(isinstance(options, list) and options, "supply ranked options")
     by_id = {}
