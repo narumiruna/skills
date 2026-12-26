@@ -1,16 +1,24 @@
 .minimalist {
-  --minimalist-ink: #1b222d;
-  --minimalist-muted: #596576;
-  --minimalist-action: #283442;
-  --minimalist-line: #dfe4eb;
-  --minimalist-soft: #f6f8fb;
-  --minimalist-focus: #718096;
-  color-scheme: light;
+  color-scheme: light dark;
+  --minimalist-bg: light-dark(#fff, #141416);
+  --minimalist-surface: light-dark(#fff, #202023);
+  --minimalist-ink: light-dark(#1b222d, #f4f4f5);
+  --minimalist-muted: light-dark(#596576, #b7b7be);
+  --minimalist-line: light-dark(#dfe4eb, #414146);
+  --minimalist-field-line: light-dark(#788493, #85858e);
+  --minimalist-action: light-dark(#283442, #e4e4e7);
+  --minimalist-on-action: var(--minimalist-bg);
+  --minimalist-hover: light-dark(#1b222d, #fff);
+  --minimalist-soft: light-dark(#f6f8fb, #303035);
+  --minimalist-focus: light-dark(#718096, #acb9cc);
   accent-color: var(--minimalist-action);
   color: var(--minimalist-ink);
-  background: #fff;
+  background: var(--minimalist-bg);
   font: 16px/1.55 Inter, "Helvetica Neue", Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
 }
+
+.minimalist[data-scheme="light"] { color-scheme: light; }
+.minimalist[data-scheme="dark"] { color-scheme: dark; }
 
 body.minimalist {
   width: min(100% - 2rem, 76rem);
@@ -57,11 +65,11 @@ body.minimalist {
 .minimalist .minimalist-panel {
   min-width: 0;
   padding: clamp(14px, 1.45vw, 20px);
-  border: 1px solid #dfe3e7;
+  border: 1px solid var(--minimalist-line);
   border-radius: 16px;
-  background: #fff;
-  color: #222a32;
-  box-shadow: 0 2px 5px #1f375205;
+  background: var(--minimalist-surface);
+  color: var(--minimalist-ink);
+  box-shadow: 0 2px 5px light-dark(#1f375205, #0002);
 }
 
 .minimalist button {
@@ -130,12 +138,12 @@ body.minimalist {
 }
 
 .minimalist .minimalist-tabs button:where(:enabled:hover) {
-  background: #e6eaf0;
+  background: color-mix(in srgb, var(--minimalist-soft), var(--minimalist-ink) 7%);
 }
 
 .minimalist button.minimalist-choice {
-  border-color: var(--minimalist-line);
-  background: #fff;
+  border-color: var(--minimalist-field-line);
+  background: var(--minimalist-surface);
 }
 
 .minimalist button.minimalist-choice:where(:enabled:hover, :focus-visible) {
@@ -148,35 +156,31 @@ body.minimalist {
 
 .minimalist .minimalist-tabs button[aria-pressed="true"],
 .minimalist button.minimalist-choice[aria-pressed="true"] {
-  color: #fff;
+  color: var(--minimalist-on-action);
   background: var(--minimalist-action);
   border-color: transparent;
 }
 
-.minimalist button.minimalist-choice[aria-pressed="true"]:enabled:hover {
-  background: var(--minimalist-ink);
-}
-
 .minimalist button.minimalist-primary {
   padding-inline: 1.125rem;
-  color: #fff;
+  color: var(--minimalist-on-action);
   background: var(--minimalist-action);
   border-color: transparent;
   font-size: 0.9375rem;
 }
 
+.minimalist button.minimalist-choice[aria-pressed="true"]:enabled:hover,
 .minimalist button.minimalist-primary:enabled:hover {
-  color: #fff;
-  background: var(--minimalist-ink);
+  background: var(--minimalist-hover);
 }
 
 .minimalist :is(select, textarea, input:not([type]), input[type="text"]) {
   max-width: 100%;
   min-height: 44px;
   padding: 0.5rem 0.75rem;
-  border: 1px solid #9da9b6;
+  border: 1px solid var(--minimalist-field-line);
   border-radius: 8px;
-  background: #fff;
+  background: var(--minimalist-surface);
   color: var(--minimalist-ink);
   font: inherit;
   font-size: 0.9375rem;
@@ -218,9 +222,9 @@ body.minimalist {
       padding: 5px;
       border: 1px solid var(--minimalist-line);
       border-radius: 12px;
-      background: #fff;
+      background: var(--minimalist-surface);
       color: var(--minimalist-ink);
-      box-shadow: 0 5px 20px #1b222d20;
+      box-shadow: 0 5px 20px light-dark(#1b222d20, #0006);
     }
 
     option {
@@ -234,7 +238,7 @@ body.minimalist {
 
     option:checked { font-weight: 600; }
     option::checkmark { order: 1; margin-inline-start: auto; font-size: 1.125rem; }
-    option:enabled:is(:hover, :focus-visible) { background: #f1f4f8; }
+    option:enabled:is(:hover, :focus-visible) { background: var(--minimalist-soft); }
     option:focus-visible { outline: 2px solid var(--minimalist-focus); outline-offset: -2px; }
   }
 }
