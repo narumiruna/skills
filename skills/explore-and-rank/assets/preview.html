@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore &amp; Rank</title>
+<style>/* minimalist */</style>
+<style>
+  .minimalist :is(header, .actions, .choice, .decision, .editor-head) {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  header, .decision, .editor-head { justify-content: space-between }
+  header { border-bottom: 1px solid var(--minimalist-line, #ccc); padding-block: 6px 20px }
+  header h1, .decision > span { flex: 1 1 20rem }
+  header, button, .decision, #saved, #status, #combination { overflow-wrap: anywhere }
+  section { margin-top: 28px }
+  #nav, #toolbar, #board, #table, #lines, #combination { margin-top: 16px }
+  .choice { margin-inline-start: auto; justify-content: end }
+  #saved { max-width: 28rem; flex: 1 1 15rem }
+  #board { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr); gap: 22px; align-items: start }
+  #board.single { grid-template-columns: minmax(0, 1fr) }
+  iframe { width: 100%; min-width: 0; border: 0; display: block }
+  #controls, .fields, .palettes, .color, .range { display: grid; align-items: center; gap: 12px; min-width: 0 }
+  #controls { margin-top: 12px }
+  .palettes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 1fr)); gap: 4px }
+  .palettes button { flex-direction: column; padding: 8px 4px; min-width: 0 }
+  .swatches { display: flex; width: 100%; gap: 2px; height: 20px }
+  .swatches > span { flex: 1; border-radius: 3px }
+  .fields { grid-template-columns: repeat(auto-fit, minmax(min(100%, 164px), 1fr)); gap: 18px }
+  .color { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 4px 8px }
+  .color label, .range label { overflow-wrap: anywhere }
+  .color label { grid-column: 1 / 3 }
+  .color small { font-variant-numeric: tabular-nums }
+  .color input[type=text] { grid-column: 2 / -1 }
+  .color input { width: 100%; height: 44px; min-width: 0 }
+  .range { grid-column: 1 / -1; grid-template-columns: 1fr auto auto; gap: 6px }
+  input[type=number] { width: 5.5rem; min-height: 40px; padding: 6px; font: inherit }
+  input[type=range] { width: 100%; margin: 0; height: 36px; grid-column: 1 / -1 }
+  #table { overflow: auto }
+  :is(th,td):not(:last-child) { white-space: nowrap }
+  td:last-child { min-width: 14rem }
+  .decision { padding-block: 10px; border-bottom: 1px solid var(--minimalist-line, #ccc) }
+  .decision input { flex: 1 0 100% }
+  #status { display: block; margin-top: 12px; white-space: pre-wrap }
+  @media(max-width: 850px) { #board { grid-template-columns: minmax(0, 1fr) } }
+</style>
+</head>
+<body class="minimalist">
+<header><h1 id="title"></h1><button id="jump"><span id="count"></span></button></header>
+<nav class="minimalist-tabs" id="nav"></nav>
+<main>
+  <section>
+    <h2 id="heading"></h2>
+    <p class="minimalist-muted" id="advice"></p>
+    <div id="toolbar" class="minimalist-toolbar">
+      <div class="minimalist-tabs" id="views"></div>
+      <div class="choice"><small id="saved" class="minimalist-muted"></small><button class="minimalist-choice" id="select"></button></div>
+    </div>
+    <div id="combination"></div>
+    <div id="board">
+      <iframe id="design" sandbox="allow-scripts" title="Preview"></iframe>
+      <aside id="editor" class="minimalist-panel">
+        <div class="editor-head"><h3 id="customize"></h3><div class="actions"><button id="compare"></button><button id="reset"></button></div></div>
+        <div id="controls"></div>
+      </aside>
+    </div>
+  </section>
+  <section id="ranking">
+    <h2 id="rankTitle"></h2><p id="rule" class="minimalist-muted"></p>
+    <div id="table"><table aria-labelledby="rankTitle" aria-describedby="rule"><thead></thead><tbody></tbody></table></div>
+  </section>
+  <section id="decisions" tabindex="-1">
+    <div class="minimalist-toolbar">
+      <div><h2 id="summaryTitle"></h2><p id="hint" class="minimalist-muted"></p></div>
+      <button id="copy" class="minimalist-primary"></button>
+    </div>
+    <div id="lines"></div><small id="status" role="status"></small>
+  </section>
+</main>
+<script type="application/json" id="spec"><!-- spec --></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const spec = JSON.parse($('spec').textContent);
+document.documentElement.lang = spec.lang || 'en';
+const t = (en, zh) => document.documentElement.lang.startsWith('zh') ? zh : en;
+const combinedTitle = t('Combined preview', '組合預覽');
+let activeGroup, syncControls, savedMode = false;
+
+function el(tag, content = '', className = '') {
+  const node = document.createElement(tag);
+  node.textContent = content;
+  node.className = className;
+  return node;
+}
+
+function button(label, action) {
+  const node = el('button', label);
+  node.onclick = action;
+  return node;
+}
+
+/* controls.js */
+/* decisions.js */
+
+// Runs inside the isolated design. Only the design's size crosses back to the page.
+function connectDesign() {
+  addEventListener('message', event => {
+    if (event.source !== parent || !event.data?.variables) return;
+    const root = document.documentElement;
+    for (const [key, value] of Object.entries(event.data.variables)) root.style.setProperty('--' + key, value);
+    for (const [id, option] of Object.entries(event.data.ids)) root.setAttribute('data-' + id, option);
+  });
+  addEventListener('DOMContentLoaded', () => {
+    new ResizeObserver(() => parent.postMessage({ height: document.body.offsetHeight }, '*')).observe(document.body);
+  });
+}
+
+const frame = $('design');
+window.addEventListener('message', event => {
+  if (event.source === frame.contentWindow && Number.isFinite(event.data?.height)) {
+    frame.height = Math.max(1, Math.ceil(event.data.height));
+  }
+});
+
+function mount(html, title) {
+  frame.title = title;
+  frame.onload = updateDesign;
+  frame.srcdoc = `<!doctype html><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+    <style>body{margin:0;display:flow-root}</style>
+    <script>(${connectDesign.toString()})()<\/script><body>${html}</body>`;
+}
+
+function combinedView(group) {
+  return savedMode ? (group.saved || group.options[0]) : current(group);
+}
+
+function updateDesign() {
+  const variables = {}, ids = {};
+  for (const group of activeGroup ? [activeGroup] : spec.groups) {
+    const view = activeGroup ? current(group) : combinedView(group);
+    ids[group.id] = view.id;
+    for (const [key, field] of Object.entries(group.controls)) {
+      variables[activeGroup ? key : group.id + '-' + key] = view.values[key] + (field.unit || '');
+    }
+  }
+  frame.contentWindow.postMessage({ variables, ids }, '*');
+}
+
+function rank(group) {
+  $('rule').textContent = group.rule;
+  const head = el('tr');
+  const labels = Object.entries(group.criteria).map(([key, max]) => `${key} / ${max}`);
+  for (const name of [t('Option', '方案'), ...labels, t('Total / 100', '總分 / 100'), t('Trade-off', '理由與取捨')]) {
+    head.append(el('th', name));
+  }
+  document.querySelector('thead').replaceChildren(head);
+  const body = document.querySelector('tbody');
+  body.replaceChildren();
+  for (const option of group.options) {
+    const row = el('tr');
+    row.append(el('th', nameOf(group, option)));
+    for (const value of [...option.scores, option.total, option.reason]) row.append(el('td', value));
+    body.append(row);
+  }
+}
+
+function render() {
+  const group = activeGroup;
+  const changed = overrides(group, { id: group.active.id, values: group.active.draft }).length > 0;
+  $('compare').disabled = $('reset').disabled = !changed;
+  $('compare').textContent = group.original ? t('Back to draft', '回到草稿') : t('View original', '查看原版');
+  $('customize').textContent = group.original ? t('Original', '原版') : t('Customize', '自訂');
+  syncControls(current(group).values, group.original);
+  updateChoice(group);
+  updateDesign();
+}
+
+function showOption(group, option) {
+  group.active = option;
+  for (const o of group.options) o.tab.setAttribute('aria-pressed', o === option);
+  mount(option.preview || group.preview, group.name + ' · ' + nameOf(group, option));
+  render();
+}
+
+function showCombined() {
+  $('heading').textContent = combinedTitle;
+  $('advice').textContent = savedMode ? t('Undecided groups use the top-ranked original.', '未選定的組別暫用排名第一的原版。') : t('Includes unsaved drafts.', '包含目前預覽中尚未選定的調整。');
+  $('combination').textContent = spec.groups.map(g => version(g, combinedView(g))).join(' / ');
+  [...$('views').children].forEach((tab, i) => tab.setAttribute('aria-pressed', Boolean(i) === savedMode));
+  updateDesign();
+}
+
+function show(group) {
+  activeGroup = group;
+  for (const g of spec.groups) g.tab.setAttribute('aria-pressed', g === group);
+  combinedTab.setAttribute('aria-pressed', !group);
+  $('views').replaceChildren();
+  $('combination').hidden = !!group;
+  $('ranking').hidden = document.querySelector('.choice').hidden = !group;
+  $('editor').hidden = !group || !Object.keys(group.controls).length;
+  $('board').classList.toggle('single', $('editor').hidden);
+  if (!group) {
+    for (const [i, label] of [t('Current views', '目前預覽'), t('Selected', '已選方案')].entries()) {
+      $('views').append(button(label, () => { savedMode = Boolean(i); showCombined(); }));
+    }
+    mount(spec.combined, combinedTitle);
+    showCombined();
+    return;
+  }
+  $('heading').textContent = group.name;
+  $('advice').textContent = group.advice;
+  for (const option of group.options) {
+    option.tab = button(nameOf(group, option), () => {
+      if (group.active !== option) {
+        group.original = false;
+        showOption(group, option);
+      }
+    });
+    $('views').append(option.tab);
+  }
+  syncControls = createControls($('controls'), group, changes => {
+    Object.assign(group.active.draft, changes);
+    render();
+  });
+  $('compare').onclick = () => { group.original = !group.original; render(); };
+  $('reset').onclick = () => {
+    group.active.draft = { ...group.active.values };
+    group.original = false;
+    render();
+  };
+  rank(group);
+  showOption(group, group.active);
+}
+
+$('title').textContent = document.title = spec.title;
+$('jump').prepend(t('Decisions ', '決策 '));
+$('jump').onclick = () => $('decisions').focus();
+$('reset').textContent = t('Reset', '重設');
+$('rankTitle').textContent = t('Original ranking', '原版排名');
+$('summaryTitle').textContent = t('Decisions', '決策摘要');
+$('hint').textContent = t('Select to save a version. Paste the copied decisions into chat.', '選擇後才會保存該版本。複製決策後，請貼回對話。');
+$('copy').textContent = t('Copy decisions', '複製決策');
+$('copy').onclick = copyDecisions;
+for (const group of spec.groups) {
+  addDecision(group);
+  group.tab = button(group.id + ' ' + group.name, () => show(group));
+  $('nav').append(group.tab);
+}
+const combinedTab = button(combinedTitle, () => show(null));
+if (spec.combined) $('nav').append(combinedTab);
+$('nav').hidden = $('nav').childElementCount === 1;
+show(spec.groups[0]);
+refreshDecisions();
+</script>
+</body>
+</html>

@@ -76,6 +76,24 @@ If no group needs HTML, show the ranking tables in Markdown with any supporting 
 If any group needs HTML, use one standalone HTML file for all groups, their ranking tables, and their supporting material.
 Render Mermaid diagrams on the decision page rather than linking out or showing their source.
 
+### Reusable preview
+
+For interactive previews that switch designs in place, use the bundled [preview builder](scripts/build-preview.py) instead of rewriting the controls and decision logic.
+Read the [input example](references/preview.md) when building a page.
+Supply your own ranked proposals, recommendations and isolated design fragments.
+Choose or replace the [preset palettes](assets/palettes.json) to suit the design, not the other way around.
+
+From a temporary workspace, set `skill_dir` to the absolute directory containing this skill's `SKILL.md`:
+
+```sh
+mkdir -p public
+uv run "$skill_dir/scripts/build-preview.py" proposals.json public/index.html
+```
+
+The builder inlines the [page](assets/preview.html), [controls](assets/controls.js) and [decision logic](assets/decisions.js).
+Serve only `public/` and run the HTML preview checks below.
+If the builder cannot provide the requested presentation, use a custom standalone page with the same decision behavior.
+
 ### Interactive refinement
 
 When a decision depends on adjustable values, offer **Customize** alongside the ranked options.
