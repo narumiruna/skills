@@ -19,7 +19,10 @@
   #saved { max-width: 28rem; flex: 1 1 15rem }
   #board { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(360px, 1fr); gap: 22px; align-items: start }
   #board.single { grid-template-columns: minmax(0, 1fr) }
-  iframe { width: 100%; min-width: 0; max-height: 100vh; border: 0; display: block }
+  iframe {
+    display: block; width: 100%; min-width: 0; border: 0;
+    min-height: min(7rem, 100vh); max-height: 100vh;
+  }
   #controls, .fields, .palettes, .color, .range { display: grid; align-items: center; gap: 12px; min-width: 0 }
   #controls { margin-top: 12px }
   .palettes { grid-template-columns: repeat(auto-fit, minmax(min(100%, 116px), 1fr)); gap: 4px }
