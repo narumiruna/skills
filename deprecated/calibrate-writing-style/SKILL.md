@@ -1,9 +1,14 @@
 ---
 name: calibrate-writing-style
-description: Use only when the user explicitly invokes `$calibrate-writing-style` to build or refine reusable English and Taiwan Traditional Chinese writing-style prompts through a multiple-choice preference interview.
+description: Deprecated internal reference for refining English and Taiwan Traditional Chinese writing-style prompts through a preference interview.
+metadata:
+  internal: true
 ---
 
-# Calibrating Writing Style
+# Calibrating Writing Style (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
+Use `explore-and-rank` to propose and rank alternative phrasings.
 
 Turn demonstrated wording preferences into small, reusable prompt rules.
 Maintain [the English prompt](assets/english-writing-style.md) and [the Taiwan Traditional Chinese prompt](assets/zh-tw-writing-style.md) as the only preference records.
