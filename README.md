@@ -174,7 +174,6 @@ Source: `writing/skills/`.
 | Skill | Use it for |
 | --- | --- |
 | `apply-imrad` | Evidence-traceable IMRaD fit checks, reviews, transformations, and drafts. |
-| `calibrate-writing-style` | Explicit-invocation interviews that refine reusable English and Taiwan Traditional Chinese writing-style prompts. |
 | `prompt-gpt` | Creating, revising, and reviewing prompts with GPT-specific behavior, API constraints, and migration references for the user-specified or detected runtime model. |
 
 ## 🗄️ Deprecated Skills
@@ -184,6 +183,7 @@ does not discover them.
 
 | Skill | Notes |
 | --- | --- |
+| `calibrate-writing-style` | Legacy interview for refining English and Taiwan Traditional Chinese writing-style prompts. Use [`explore-and-rank`](skills/explore-and-rank/SKILL.md) to propose and rank alternative phrasings. |
 | `rex-pi-agents` | Legacy workflow for managing Pi agents in Rex panes, including from WSL. |
 | `give-language-feedback` | Legacy workflow for offering one grammar or wording tip alongside the main task without an explicit request. |
 | `apply-asd-ste100` | Legacy workflow for drafting, revising, and reviewing technical documentation using ASD-STE100 Simplified Technical English. Includes an Issue 9 guide. |
