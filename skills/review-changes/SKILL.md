@@ -47,8 +47,12 @@ Respect explicit edit limits and review-only requests.
 
 By default, allow at most **3 independent reviews and 2 automatic fix rounds** per delivery.
 Count the initial review as round 1 and group fixes from each verdict into one fix round.
-Keep the counts across commits and skill handoffs for the same change.
+Keep both counts across commits and skill handoffs for the same delivery.
 Honor explicit user limits and do not start another fix round after the final review (normally round 3).
+
+When resuming a delivery, check the conversation or handoff for both counts.
+If either count is unclear, ask the user to confirm it.
+Wait for confirmation before further reviews, automatic fixes or publication.
 
 1. Run the checks that still apply to the proposed commit, even if review is waived.
    If independent review is waived, proceed to **Verify delivery** once all remaining requirements are met.
@@ -222,6 +226,6 @@ Identify the head repository and branch in both modes and include the PR URL onl
 Keep the section order, fill the required placeholders, and omit inapplicable optional sections and fields.
 If required evidence is unavailable, state what is missing.
 Remove HTML comments and `(optional)` markers before returning the report.
-For delivery, report the number of rounds, why the cycle ended and any deferred findings.
+For delivery, report how many reviews and automatic fix rounds ran, why the cycle ended and any deferred findings.
 Report each round's fix outcomes separately from the verdict for the reviewed commit.
 Do not apply that verdict to a later commit or to uncommitted fixes.
