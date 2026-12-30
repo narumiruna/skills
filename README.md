@@ -109,7 +109,7 @@ Use `/skill:<name>` to invoke a skill with arguments:
 ## Explicit instructions and defaults
 
 By default, [`review-changes`](skills/review-changes/SKILL.md#independent-review) allows up to 3 independent reviews and 2 automatic fix rounds per delivery.
-The first fix round includes Minor findings.
+Automatic fixes include Minor findings only for the first review.
 From the second review onward, Minor findings are reported but do not block delivery.
 If Critical or Major findings remain at the limit, delivery stops.
 
