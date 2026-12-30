@@ -52,7 +52,7 @@ Honor explicit user limits and do not start another fix round after the final re
 
 1. Run the checks that still apply to the proposed commit, even if review is waived.
    If independent review is waived, proceed to **Verify delivery** once all remaining requirements are met.
-2. If an independent approval in this conversation matches the repositories, branches, base tip, merge base, actual comparison base and head commit, reuse it and go to step 4.
+2. If a completed independent review in this conversation matches the repositories, branches, base tip, merge base, actual comparison base and head commit, reuse its verdict and go to step 4.
    Keep its original round number and apply only the exceptions for the current action.
 3. If no review round remains, stop before publication and report which commit still needs review.
    Otherwise delegate the full review to an independent reviewer who did not implement the change.
@@ -125,7 +125,7 @@ If the target or base is unclear, ask for clarification on an explicit request o
 3. Review every changed file between the comparison base and the pinned head.
    Exclude unrelated local and base-branch changes.
    For a non-fast-forward push, also review the full diff from the pinned destination tip to the proposed head, including any work the push would remove.
-   Reuse approval for that push only if it covers this exact replacement.
+   Reuse a review for that push only if it covers this exact replacement.
 4. Establish the goal, acceptance criteria, change type, approach, and observable before-and-after behavior.
    Trace changed behavior through relevant callers, data flows, tests, documentation, generated artifacts, and consumers.
    Assess applicable API, configuration, persistence, dependency, build, release, deployment, migration, rollback, and operational effects.
