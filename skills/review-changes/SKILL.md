@@ -56,17 +56,18 @@ Wait for confirmation before further reviews, automatic fixes or publication.
 
 1. Run the checks that still apply to the proposed commit, even if review is waived.
    If independent review is waived, proceed to **Verify delivery** once all remaining requirements are met.
-2. If a completed independent review in this conversation matches the repositories, branches, base tip, merge base, actual comparison base and head commit, reuse its verdict and go to step 4.
-   Keep its original round number and apply only the exceptions for the current action.
+2. Find the latest completed independent review in this conversation that matches the repositories, branches, base tip, merge base, actual comparison base and head commit.
+   Go to step 3 if no review matches or if that review returned `Needs more context` and its blocker is resolved.
+   Otherwise, reuse the verdict and its original round number and go to step 4.
 3. If no review round remains, stop before publication and report which commit still needs review.
    Otherwise delegate the full review to an independent reviewer who did not implement the change.
    Provide the task, pinned comparison, relevant constraints and check results.
    Wait for the reviewer's verdict; self-review, tests and CI do not replace it.
-4. Apply the first matching rule without changing the verdict:
+4. Apply only the exceptions for the current action and keep the verdict unchanged.
+   Use the first matching rule:
    - If review is unavailable, incomplete or labeled `Needs more context`, stop before publication and report what is missing.
    - On `Approve` or if the user explicitly accepts all remaining findings for this action, proceed to **Verify delivery**.
-   - From round 2 onward, `Approve with minor comments` also satisfies the review requirement.
-     Report the remaining Minor findings as deferred and proceed to **Verify delivery**.
+   - From round 2 onward, if only Minor findings remain unaccepted for this action, report them as deferred and proceed to **Verify delivery**.
    - Otherwise follow **Fix confirmed findings**.
 
 ## Read-only review
