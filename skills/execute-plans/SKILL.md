@@ -83,10 +83,10 @@ Verify the exact version, source revision, destination and applicable release re
      After validation, remove only the disposable copy created for this task with the user's approval.
    - Tie results to the commit checked and report them in the PR rather than changing the plan just to add a commit ID.
 6. When independent review applies, give a separate reviewer the plan scope, pinned base and head, working-tree restrictions, check results and any exceptions.
-   Wait for the verdict and follow the `review-changes` fix cycle.
+   Wait for the verdict and follow the `review-changes` rules for fixes, deferred findings and delivery.
    Self-review and passing tests are not independent approval.
-   If a required review or fix is blocked, stop before publication and report the remaining work.
-   Repeat steps 5 and 6 for each new commit, including plan tracking and CI fixes, even when one step is waived.
+   Repeat steps 5 and 6 for each new commit, including plan tracking and CI fixes, without resetting the round counts or rerunning waived steps.
+   If a required review or fix is blocked or would exceed the limits, stop before publication and report the remaining work.
 7. Deliver only the pinned commit that meets the applicable requirements for that action.
    Recheck the base, head and destination before pushing.
    After an authorized push, verify the remote commit.

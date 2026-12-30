@@ -45,17 +45,25 @@ Respect explicit edit limits and review-only requests.
 
 ## Independent review
 
+By default, allow at most **3 independent reviews and 2 automatic fix rounds** per delivery.
+Count the initial review as round 1 and group fixes from each verdict into one fix round.
+Keep the counts across commits and skill handoffs for the same change.
+Honor explicit user limits and do not start another fix round after the final review (normally round 3).
+
 1. Run the checks that still apply to the proposed commit, even if review is waived.
    If independent review is waived, proceed to **Verify delivery** once all remaining requirements are met.
+2. If an independent approval in this conversation matches the repositories, branches, base tip, merge base, actual comparison base and head commit, reuse it and go to step 4.
+   Keep its original round number and apply only the exceptions for the current action.
+3. If no review round remains, stop before publication and report which commit still needs review.
    Otherwise delegate the full review to an independent reviewer who did not implement the change.
    Provide the task, pinned comparison, relevant constraints and check results.
    Wait for the reviewer's verdict; self-review, tests and CI do not replace it.
-2. Reuse an independent approval in this conversation only if the repositories, branches, base tip, merge base, actual comparison base and head commit all match.
-   If another workflow supplies that review, use its evidence instead of starting a duplicate.
-3. Require `Approve` with no unresolved findings by default.
-   If the user accepts all remaining findings for this delivery, proceed without changing the actual verdict, including `Approve with minor comments`.
-   If review is required but unavailable, incomplete or labeled `Needs more context`, stop before publication and report what is missing.
-   For any unaccepted findings, follow **Fix confirmed findings** or stop if fixes are not authorized.
+4. Apply the first matching rule without changing the verdict:
+   - If review is unavailable, incomplete or labeled `Needs more context`, stop before publication and report what is missing.
+   - On `Approve` or if the user explicitly accepts all remaining findings for this action, proceed to **Verify delivery**.
+   - From round 2 onward, `Approve with minor comments` also satisfies the review requirement.
+     Report the remaining Minor findings as deferred and proceed to **Verify delivery**.
+   - Otherwise follow **Fix confirmed findings**.
 
 ## Read-only review
 
@@ -167,12 +175,20 @@ Use exactly one verdict:
 
 ## Fix confirmed findings
 
-After each review, the implementing agent fixes confirmed findings within the original authorization.
-Respect any explicit limit on fix rounds.
-Skip this step for review-only requests, when no findings are confirmed, or when the original task does not authorize edits.
+Only the implementing agent makes fixes, within the original authorization.
+Keep review-only requests read-only.
 The authorization in **Resolve blocking checks** does not extend to unrelated review findings.
 
-1. Select confirmed Critical, Major, and Minor defects within scope, excluding findings the user explicitly accepted for this delivery.
+Stop without publishing and report the unresolved findings and next steps if any of these conditions apply:
+
+- No authorized fix can make progress.
+- A fix or its required re-review would exceed a round limit.
+- The same Critical or Major finding remains after two attempts to fix it.
+  Reassess the approach instead of trying a third fix.
+
+1. Select confirmed defects in scope, excluding findings the user explicitly accepted for this action.
+   In round 1, include all severities, even if only Minor findings remain.
+   From round 2 onward, fix only Critical and Major defects and report Minor findings as deferred.
    Report out-of-scope issues and unresolved risks without changing code for them.
    If a fix requires a product or architecture decision, ask the user and defer that fix while continuing independent work.
 2. Before editing, verify that the authorized working tree and target branch still match the reviewed head.
@@ -182,11 +198,9 @@ The authorization in **Resolve blocking checks** does not extend to unrelated re
    Use the same isolation for checks that execute project code, with the fixes applied to the sandbox copy.
    If verification fails or is blocked, stop before committing or pushing unless the delivery rules permit proceeding with that specific gap.
 4. Commit the fixes only if authorized.
-   Reapply the delivery rules to the new commit and full comparison.
-5. Repeat steps 1–4 for remaining or new findings that require fixes.
-   Do not ask for renewed approval just because another fix round is needed.
+   Reapply the delivery rules to the new commit and full comparison within the same round limits.
+   Do not ask for renewed approval just because another authorized fix round is needed.
    If a finding recurs, use new evidence or a different approach instead of repeating the same fix.
-   If no authorized fix can make progress, stop without publishing and report the unresolved findings and what is needed to continue.
 
 ## Verify delivery
 
@@ -208,5 +222,6 @@ Identify the head repository and branch in both modes and include the PR URL onl
 Keep the section order, fill the required placeholders, and omit inapplicable optional sections and fields.
 If required evidence is unavailable, state what is missing.
 Remove HTML comments and `(optional)` markers before returning the report.
+For delivery, report the number of rounds, why the cycle ended and any deferred findings.
 Report each round's fix outcomes separately from the verdict for the reviewed commit.
 Do not apply that verdict to a later commit or to uncommitted fixes.

@@ -108,6 +108,11 @@ Use `/skill:<name>` to invoke a skill with arguments:
 
 ## Explicit instructions and defaults
 
+By default, [`review-changes`](skills/review-changes/SKILL.md#independent-review) allows up to 3 independent reviews and 2 automatic fix rounds per delivery.
+The first fix round includes Minor findings.
+From the second review onward, Minor findings are reported but do not block delivery.
+If Critical or Major findings remain at the limit, delivery stops.
+
 Name the action and target when changing a workflow default.
 For example, “push this branch and open a PR without review” skips independent review for both actions, not checks.
 “Open this PR without review” does not skip review for a push.
