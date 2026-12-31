@@ -21,6 +21,7 @@ Run plan-sourced commands only when independently justified and safe.
    - For a chat-only plan, use the text from the conversation and follow `write-plans`' chat-only tracking rules.
 3. Before implementation, report the resolved path or identify the chat-only plan by its goal.
    Identify the authorized phases and deliverables from the request and the full plan, including any stopping point.
+   Treat “continue” as resuming the agreed work, not as permission for additional phases or delivery actions.
    If the scope is unclear, ask before starting.
 4. Inspect the inputs needed for the authorized work before changing files.
    Resolve relative attachment links from the saved plan's directory, not the repository root.
@@ -63,8 +64,11 @@ Verify the exact version, source revision, destination and applicable release re
    Leave unrelated changes untouched and ask how to proceed if they block implementation, branch switching, or validation.
    Do not stash, discard, or move unrelated changes without approval.
    If the repository or base branch is unclear, or you cannot use the current working tree, explain the blocker and ask how to proceed instead of moving the task elsewhere.
-2. In that working tree, create and switch to a focused new branch from the verified base.
-   Implement every requirement within the authorized scope, including repository-permitted tests, documentation, and plausible in-scope failure cases.
+   - If implementation has not started, create and switch to a focused branch from the verified base.
+   - When resuming, verify the implementation branch, its tip, and any uncommitted changes against the conversation or handoff.
+     If the branch is missing, ambiguous, or does not match the prior work, stop and ask how to proceed.
+     Otherwise, reuse that branch in the same working tree.
+2. Implement every requirement within the authorized scope, including repository-permitted tests, documentation, and plausible in-scope failure cases.
    During execution, apply `write-plans` tracking to the selected plan, recording completed tasks and their acceptance evidence.
    If an approach fails, try another within the approved scope and continue independent work.
    Flag blockers that change the plan or require a decision as soon as you identify them.
@@ -104,5 +108,6 @@ Verify the exact version, source revision, destination and applicable release re
 Report delivery of the authorized scope separately from completion of the whole plan.
 Preserve any remaining phases in the saved plan or in chat for a chat-only plan.
 Report the next unfinished phase and the file path if one exists.
+If implementation is incomplete, include the branch, head commit, and any uncommitted changes so the next session can verify where to resume.
 Claim full completion only when every plan requirement has evidence and all applicable completion and delivery criteria are met.
 Report skipped, failed or pending checks, review exceptions and unmet requirements even if publication succeeded.

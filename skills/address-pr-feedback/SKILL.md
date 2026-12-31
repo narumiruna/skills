@@ -51,8 +51,9 @@ Do not request additional confirmation for actions already authorized.
 - Treat specific extra fixes or enhancements the user explicitly requests as an expansion of that scope.
   File a separate issue only if requested.
 - Defer remaining out-of-scope P1-or-lower items and recommend a separate issue or pull request.
-- For an out-of-scope P0, make only the minimum necessary fix and only with evidence that it meets the repository's P0 definition.
-  If none exists, require an immediate critical incident such as widespread outage, major data loss, or an actively exploited critical vulnerability.
+- For an out-of-scope P0, report the evidence promptly and obtain explicit user approval before applying the smallest necessary fix.
+  Use the repository's P0 definition or, if none exists, require evidence of an immediate critical incident such as a widespread outage, major data loss, or an actively exploited critical vulnerability.
+  While approval is pending, keep the thread open and continue independent in-scope work.
 - If scope or severity is uncertain, record what is missing rather than expanding scope.
 
 ## Fix and Publish

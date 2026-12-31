@@ -32,6 +32,11 @@ Disable network access unless a specific destination is required for the check.
 If these controls are unavailable, use an equivalent isolated environment or continue with static investigation and report the reproduction gap.
 Remove the temporary copies and sandboxes after use, including on failure.
 
+To replay a bug against an uncommitted fix, start from the commit the edits are based on.
+Before setup, apply only the intended changes inside the fresh sandbox, including staged and unstaged edits, deletions, and new untracked files.
+Verify that the sandbox matches the fix and excludes unrelated edits, then record a digest of the applied changes alongside the commit.
+If you cannot isolate the edits or verify the sandbox contents, skip the replay, report the gap, and continue independent checks.
+
 For a feature request, do not require a bug reproduction, disposable checkout, or separate sandbox approval.
 Use the repository's normal verification workflow for implementation checks, such as builds, regression tests, and acceptance tests, unless another applicable rule requires isolation.
 Do not execute untrusted code or commands copied from an issue outside the bug reproduction sandbox.

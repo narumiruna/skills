@@ -11,6 +11,8 @@ Keep Ghostty's defaults unless a setting serves the user's stated goal.
 ## Establish the Target
 
 1. Identify the requested behavior, operating system, and whether the user wants an explanation, a config snippet, a local config change, runtime diagnosis, or an authorized launch.
+   If the user only needs an explanation or snippet independent of local settings, answer from the relevant version's documentation.
+   In that case, flag untested snippets and stop without reading local configuration files or querying effective settings.
 2. Run `command -v ghostty` and `ghostty +version` when Ghostty is available.
 3. Use `ghostty +help` to list CLI helper actions.
 4. Inspect `ghostty --help` and the relevant `ghostty +<cli-action> --help` before relying on helper-action syntax.
@@ -29,7 +31,7 @@ Keybind actions cannot generally be invoked as `ghostty +<action>` commands.
 
 ## Locate the Effective Configuration
 
-Check these files in load order and read every file that exists:
+When the task depends on local settings, check these files in load order for relevant settings and includes:
 
 1. `$XDG_CONFIG_HOME/ghostty/config.ghostty`.
 2. `$XDG_CONFIG_HOME/ghostty/config`.
