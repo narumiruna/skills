@@ -4,7 +4,7 @@ This file records reusable format preferences by comparison type. A dash means n
 
 | Comparison type | Confirmed format | Candidate format |
 | --- | --- | --- |
-| Repository changes and PRs | — | — |
+| Repository changes and PRs | — | Mermaid |
 | Versions or before-and-after changes outside Git | — | — |
 | Alternatives compared across shared criteria | — | — |
 | Two subjects with a few key contrasts | — | — |
