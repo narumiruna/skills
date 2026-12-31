@@ -28,4 +28,7 @@ Available references:
 
 Use the [earlier GPT-6 Astra reference](references/gpt-6-astra.md) only for comparison.
 
-For Programmatic Tool Calling, confirm support in the selected guide before consulting the [API and output notes](references/gpt-5.6.md#programmatic-tool-calling).
+For Programmatic Tool Calling, check the selected guide for support on the target model and API.
+If the guide does not cover that combination, check OpenAI's [model documentation](https://developers.openai.com/api/docs/models) and [Programmatic Tool Calling guide](https://developers.openai.com/api/docs/guides/tools-programmatic-tool-calling).
+If support remains unclear, report it as unverified rather than inferring it from another model.
+Consult the [Responses API and output notes](references/gpt-5.6.md#programmatic-tool-calling) only after confirming support for that model in the Responses API.

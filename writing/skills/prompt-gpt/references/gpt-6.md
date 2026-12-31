@@ -1,6 +1,6 @@
 # Using GPT-6
 
-Source: adapted from the [official GPT-6 guide](https://developers.openai.com/api/docs/guides/latest-model), including its [prompting best practices](https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices) and [migration guidance](https://developers.openai.com/api/docs/guides/latest-model#migration-quickstart).
+Source: adapted from the [official GPT-6 and GPT-6.1 guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra) and its [migration quickstart](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-6-astra-migration-quickstart).
 
 ## Models and Reasoning Effort
 
@@ -23,7 +23,7 @@ It does not establish other aliases or cover later models by name alone.
 
 ## Model-Specific Behavior
 
-The [official prompting notes](https://developers.openai.com/api/docs/guides/latest-model#prompting-best-practices) report these behaviors for GPT-6 Astra, not measured results for every GPT-6 model:
+The [official prompting notes](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6-astra#gpt-6-astra-prompting-best-practices) report these behaviors for GPT-6 Astra, not measured results for every GPT-6 model:
 
 - More clarification and approval pauses than earlier models, including when the user expects continued work.
 - Greater sensitivity to unclear or conflicting instructions in skills and `AGENTS.md` files.
