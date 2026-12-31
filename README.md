@@ -145,6 +145,7 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | [`lean-to-markdown`](skills/lean-to-markdown/SKILL.md) | Turning existing Lean 4 proofs, declarations, or `.lean` files into code-free English Markdown for readers who don’t know Lean. Presents the original argument in textbook style and flags proof gaps separately. |
 | `lean-verify` | Mathematical proof requests, even without an explicit Lean request, and formal verification of claims such as program properties and algorithm correctness. For ordinary proof requests, check with Lean when an existing setup is sufficient. |
 | [`minimalist`](skills/minimalist/SKILL.md) | Applying the Minimalist style to a web page, app screen, or interactive HTML preview when requested by you or another skill. The stylesheet follows the system or uses a fixed light or dark scheme, with an optional accent color. |
+| `prompt-gpt` | Creating, revising, and reviewing prompts with GPT-specific behavior, API constraints, and migration references for the user-specified or detected runtime model. |
 | `prune-code-comments` | Auditing and pruning source comments, tracking workarounds as issues, moving decisions to ADRs, and preventing new comments with a lint baseline. |
 | `prune-docs` | Explicitly pruning documentation by removing or simplifying claims that code confirms are redundant, incorrect, or outdated. Deletes wholly outdated documents, leaves code unchanged, and reports a high-level Git-style diff. |
 | `refine-docs` | Polishing wording, reorganizing sections, or removing repeated ideas within or across specified documents (Markdown by default), without changing meaning or verifying claims against code. |
@@ -179,7 +180,6 @@ Source: `writing/skills/`.
 | Skill | Use it for |
 | --- | --- |
 | `apply-imrad` | Evidence-traceable IMRaD fit checks, reviews, transformations, and drafts. |
-| `prompt-gpt` | Creating, revising, and reviewing prompts with GPT-specific behavior, API constraints, and migration references for the user-specified or detected runtime model. |
 
 ## 🗄️ Deprecated Skills
 
