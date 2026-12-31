@@ -2,11 +2,8 @@
 
 Follow global defaults; this file contains only repository-specific additions and overrides.
 
-## Communication & Documentation
+## Documentation
 
-- Lead with the main point and explain it simply before adding necessary detail.
-- Use a clear structure, familiar words, and short, accurate sentences; omit repetition and unnecessary detail.
-- Make documented rules specific and verifiable.
 - Use `README.md` for how the project is presented to users and how they install and discover skills; document maintainer workflow here.
   - Update the README catalog when a skill is added, deprecated, renamed, or recategorized, or when its trigger changes materially.
   - Keep a skill's frontmatter description and catalog entry aligned when its trigger or purpose changes.
@@ -14,12 +11,12 @@ Follow global defaults; this file contains only repository-specific additions an
 
 ## Code Style
 
-- Follow KISS (Keep It Simple) and YAGNI (You Aren't Gonna Need It).
 - Use lowercase kebab-case for skill directories and name every required entry file exactly `SKILL.md`.
 - Preserve a skill's original intent when naming or renaming it; use `<verb-ing>-<object>` only if it preserves that intent.
 - Keep skills that serve as useful explicit mode shortcuts, even if their behavior can be inferred
 - Keep examples repository-relative and executable when practical.
-- Use uv with PEP 723 inline metadata for new or modified standalone Python scripts, following the [official script guide](https://docs.astral.sh/uv/guides/scripts/).
+- Include PEP 723 inline metadata in every tracked `.py` file, including library modules.
+- Use [uv](https://docs.astral.sh/uv/guides/scripts/) for standalone Python scripts:
   - Initialize new scripts with `uv init --script path/to/script.py`.
   - Add or update third-party dependencies with `uv add --script path/to/script.py <package>`.
   - Run scripts with `uv run path/to/script.py`.
@@ -42,13 +39,15 @@ Follow global defaults; this file contains only repository-specific additions an
   - Report the command and result, and name any paths you could not verify because of credentials, network access, or missing dependencies.
 - If one-off `uv run --with ...` validation fails because `~/.cache/uv` is read-only, set `UV_CACHE_DIR=/tmp/uv-cache`.
   - Request temporary network access only if an uncached dependency still cannot resolve.
-- Run `prek run -a` and `prek run lint-python-scripts -a`; report any failure before opening a pull request.
+- For authorized changes, run `prek run -a` and report any failures before opening a pull request.
+  - Hooks can rewrite files. If the checkout contains unrelated edits, run the hooks in an isolated copy with only the intended changes.
+  - The full run includes `lint-python-scripts`. Use `prek run lint-python-scripts -a` only to check Python metadata and executable headers separately.
 - Run `git diff --check` and review the final diff for out-of-scope changes or repeated guidance.
 
 ## Repository structure
 
 - Keep active skills in their source roots:
-  - Global skills: `skills/<skill-name>/SKILL.md`, except for grouped skills at `skills/design/<skill-name>/SKILL.md` and `skills/sim/<skill-name>/SKILL.md`.
+  - Global skills: `skills/<skill-name>/SKILL.md`, except for SIM skills at `skills/sim/<skill-name>/SKILL.md`.
   - Category skills: `writing/skills/<skill-name>/SKILL.md`, with no deeper category directories.
 - Use `.agents/skills` for local discovery, not as a source root.
 - Keep deprecated skills in `deprecated/skills/<skill-name>/SKILL.md`, outside active discovery.
