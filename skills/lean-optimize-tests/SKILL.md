@@ -8,23 +8,24 @@ compatibility: Formal checks require the lean-verify skill and Lean 4 with Lake.
 
 **Reduce elapsed test time without changing which implementations pass.**
 The agent proposes changes, Lean checks the model, and benchmarks measure the result.
-Keep the original tests unless the whole suite passes the equivalence, replay, and speedup checks.
+Keep the original tests unless every affected run preserves its checks and independent measurements confirm a speedup.
 Recommend changes by default.
 Get authorization before editing tests or CI, installing Lean, or adding dependencies.
 Do not change production behavior to speed up tests.
 
 ## Establish the baseline
 
-1. Identify the target suite and check repository instructions and CI configuration for its command, required tests, and environments.
-   Distinguish the time available for optimization from the runtime budget for a test run.
-   Default to preserving the full suite's behavior.
-   If the user wants a fast subset, treat that as a separate scheduling decision, not permission to remove tests.
+1. Identify the full suite and each affected run profile from repository instructions and CI configuration.
+   A profile is a supported invocation with its job, environment, command, filters, and shard selection.
+   Record these profiles before changing tests, including PR and nightly runs.
+   A request for a fast subset is a scheduling decision, not permission to remove tests.
 2. Record the source revision or hashes and inspect tests, parameter rows, fixtures, implementation, and available contracts or bug reports.
-   Note the collected IDs, outcomes, skips, retries, and unstable results.
+   For each profile, record mandatory checks, collected test IDs, outcomes, skips, retries, and unstable results.
    Do not hide pre-existing failures or bypass project gates.
-3. For a reduction, record the baseline command, elapsed time, and run conditions before changing anything.
-   Capture existing coverage results and per-test or fixture timings where available.
-   Use the project's benchmark protocol and acceptance threshold when available.
+3. For a reduction, define the elapsed-time metric, target runs, and acceptance rule before searching.
+   Use the project's benchmark protocol and threshold when available.
+   Record baseline timings, run conditions, and available coverage and fixture costs.
+   Use these timings for search, not final acceptance.
    If safe timing is unavailable, continue the analysis but keep the original suite.
 
 ## Find candidates
@@ -45,7 +46,7 @@ Do not change production behavior to speed up tests.
 ### Search for a cheaper full suite
 
 Keep mandatory tests and their dependencies.
-Use the test-to-failure map to find cheaper sets that still check every original obligation.
+Use the test-to-failure map to find cheaper sets that preserve each obligation in every profile that checked it.
 When costs are additive, this is a minimum-cost set cover problem.
 Otherwise, estimate the cost of the group, including shared setup and parallel execution.
 Prioritize low-risk changes with high potential time savings, not the largest drop in test count.
@@ -54,13 +55,15 @@ Check the most promising candidates in Lean rather than asking Lean to search th
 
 ### Select a run under a budget
 
-Start with mandatory tests and their dependencies.
-Ask for a missing limit if it affects the choice.
+Distinguish a hard completion deadline from an expected runtime target and from the time allowed for optimization.
+Ask if the limit or its meaning is unclear and affects the choice.
+Start with mandatory tests and include dependencies for every selection.
 If mandatory work exceeds the budget, report the conflict instead of dropping it.
 
 - Assign each obligation its agreed risk weight, or state that all weights are equal.
   Maximize the sum of weights of distinct covered obligations within the budget.
-  Account for shared setup and parallel scheduling when estimating incremental cost.
+  Account for shared setup, cleanup, and parallel scheduling when estimating incremental cost.
+  Use justified upper bounds for hard deadlines and estimated means for expected runtime.
 - Compare feasible subsets directly for small sets.
   For larger sets, use an available solver or repeatedly choose the feasible addition with the most new weight per unit of extra cost.
   Recompute after each choice, taking useful zero-cost additions first.
@@ -72,28 +75,38 @@ If mandatory work exceeds the budget, report the conflict instead of dropping it
 ## Verify the proposed change
 
 Load `lean-verify` for the proof workspace, source correspondence, checks, and evidence.
-For assumptions, different fixtures, or shared state, read [proof patterns](references/proof-patterns.md).
+For filtered runs, timing models, assumptions, or shared state, read [proof patterns](references/proof-patterns.md).
 For a worked reduction and budgeted selection, read [Shipping.lean](references/Shipping.lean) and run `lean references/Shipping.lean` from this skill directory.
 
-For a **budgeted run**, check mandatory constraints, cost, and the weight of the covered obligations in Lean against the recorded inputs.
-Unknown costs cannot establish that a run fits.
-Claim optimality only with a checked bound over all feasible alternatives in the stated candidate set.
+For a **budgeted run**, check mandatory constraints, cost, and covered weight in Lean against the recorded inputs.
+Claim optimality only within that model and with a checked bound over all feasible alternatives.
+After selection, measure the complete run repeatedly under the target CI conditions, including setup and cleanup.
+Report the range and how often the run exceeded the limit.
+If safe measurement or cost evidence is unavailable, keep the proposal provisional and leave CI unchanged.
+If the selection misses the target, reject it and choose another feasible set or report the conflict.
 
-For a **permanent reduction**, model `P(T, w)` as “test or suite T passes in world w.”
+- **Hard deadline:** require a justified upper bound on end-to-end completion time within the limit.
+  A timeout, a sample maximum, or a proof about estimates cannot guarantee completion.
+  Reject a bound contradicted by any run.
+- **Expected runtime:** compare the measured mean with the target and label it an estimate.
+  Do not sum per-test medians or promise that every run will finish on time.
+
+For a **permanent reduction**, let `original(r)` and `proposed(r)` be the tests selected by profile `r` before and after the change.
+Model `P(T, w)` as “test or suite T passes in world w.”
 Quantify over all admissible implementations and initial conditions, including faulty ones.
-Prove each required implication from the actual checks, not from a hypothesis that assumes the desired result.
-Show that the original suite can pass without restricting the model to the current build.
+Prove each implication from the actual checks and show that each original profile can pass.
+Do not assume the desired result or restrict the model to the current build.
 Use conjunction only for independent checks.
 Include relevant errors, timeouts, side effects, and nondeterminism.
 For stateful tests, relate the initial states and compare execution sequences through cleanup.
 
-- **Remove A:** prove `P(K, w) → P(A, w)` for every admissible `w`, where `K` is the final retained suite.
-  The reverse implication is insufficient.
+- **Remove A:** for each profile `r` that ran A, prove `P(proposed(r), w) → P(A, w)` for every admissible `w`.
+  Neither the reverse implication nor a replacement that runs only in another job is sufficient.
   For a supposedly ineffective test, check whether it always passes even for faulty behavior.
 - **Merge C and D into E:** prove `P(E, w) ↔ (P(C, w) ∧ P(D, w))` for independent tests.
   Verify that each check still sees the required state and reports its result even when another check fails.
   Pass/fail equivalence alone cannot establish this.
-- **Check the whole reduction:** prove `∀ w, admissible w → (P(proposed, w) ↔ P(original, w))` before adding new checks.
+- **Check the whole reduction:** before adding new checks, prove `∀ r w, admissible r w → (P(proposed(r), w) ↔ P(original(r), w))` for the full suite and every affected profile.
   Two duplicates must not justify deleting each other.
   A witness where the proposed suite passes but the original fails identifies a lost check.
   A failed proof attempt is not a counterexample.
@@ -108,18 +121,21 @@ If Lean is unavailable, a proof is incomplete, or that connection is unjustified
 
 1. For an authorized change, try the candidate in an isolated copy first.
    Match the actual assertions and fixtures to the proof and recheck any changed model.
-   Replay affected checks and available known failures on both versions.
-   Confirm the same failures are detected for the same reasons.
-   Rerun existing coverage checks and investigate losses before accepting the change.
-2. Benchmark the same suite scope with the same runner, machine, workers, inputs, cache policy, and warm-up.
+   Run each recorded profile on both versions and compare collected IDs with the modeled selections.
+   Replay known regressions in each profile and confirm both versions detect the same failures for the same reasons.
+   Keep the original tests if any affected profile cannot be verified or replayed.
+   Rerun existing coverage checks and investigate losses.
+2. After ranking candidates, freeze one candidate and the measurement protocol.
+   Collect fresh baseline and candidate timings; never reuse samples that informed selection or tuning.
+   Benchmark the same scope with the same runner, machine, workers, inputs, cache policy, and warm-up.
    Measure elapsed time including setup and cleanup, not the sum of individual durations.
    Report one-time proof costs separately and include any recurring verification in the CI comparison.
-   Follow the project protocol or alternate baseline and candidate runs for at least three pairs.
-   Report the median and range for each version.
+   Follow the project protocol or alternate baseline and candidate runs for a fixed count of at least three pairs.
    Without an agreed threshold, require the slowest candidate run to beat the fastest baseline run.
-3. Apply only the verified change if replay passes and the improvement meets the acceptance rule.
-   If timing is missing, incomparable, or inconclusive, leave the original suite in place.
-   Recheck the affected suite after applying the change; if it regresses, undo only your own edits.
+3. Apply only the verified change if every replay passes and the fresh measurements meet the acceptance rule.
+   If confirmation fails, is missing, or is inconclusive, keep the original suite and end this search.
+   Do not switch to a runner-up or add trials to obtain a passing result.
+   Recheck the affected profiles after applying the change; if they regress, undo only your own edits.
 
 Stop when the agreed optimization time expires or no remaining candidate has both a verified guarantee and a reproducible net benefit.
 
@@ -127,5 +143,7 @@ Stop when the agreed optimization time expires or no remaining candidate has bot
 
 Lead with what to keep, change, or defer, the measured time difference or budget used, and what remains uncovered.
 For each removal, merge, deferral, or new case, give the test IDs, the failure at stake, and the surviving check or reason for the tradeoff.
-Separate Lean results and assumptions from observed coverage changes, timings, estimates, and unresolved risks.
+Report proof and replay status per profile, including coverage changes and unresolved risks.
+Separate Lean assumptions, search timings, and fresh confirmation results.
+For reductions, report the confirmation median and range for each version.
 Include the theorem names, proof paths, source revision, commands, results, and any blocked checks.

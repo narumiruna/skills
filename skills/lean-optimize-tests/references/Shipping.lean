@@ -43,6 +43,24 @@ theorem boundaryMatters :
   unfold below above combined
   decide
 
+-- Only the full run selects fee and badge. The PR filter selects these three checks.
+def quick (q : Quote) := below q ∧ responds q ∧ above q
+
+def missingAtTen : Quote := fun n =>
+  if n = 10 then none else freeFrom 10 n
+
+-- The full-suite reduction holds, but dropping responds lets a broken PR run pass.
+theorem quickRegression :
+    (below missingAtTen ∧ above missingAtTen) ∧ ¬ quick missingAtTen := by
+  unfold quick below above responds
+  decide
+
+-- Keep responds in both runs and merge only the checks selected together.
+theorem preserveBothProfiles (q : Quote) (full : Bool) :
+    (quick q ∧ (full = true → combined q)) ↔
+    (quick q ∧ (full = true → fee q ∧ badge q)) := by
+  rw [merge]
+
 -- The fee runs first. A missing badge result means the second check did not run.
 def report (q : Quote) (failFast : Bool) : Bool × Option Bool :=
   let result := q 10
@@ -73,7 +91,7 @@ def value (lo f both hi : Bool) : Nat :=
   (if lo then 4 else 0) + (if f || both then 5 else 0) +
   (if both then 2 else 0) + (if hi then 3 else 0)
 
--- Check feasibility and an upper bound over all 16 subsets, not just the greedy path.
+-- This proves optimality for the fixed costs above, not a wall-clock guarantee.
 theorem bestForFive :
     cost true false true false ≤ 5 ∧ value true false true false = 11 ∧
     ∀ lo f both hi : Bool, cost lo f both hi ≤ 5 → value lo f both hi ≤ 11 := by
@@ -84,6 +102,8 @@ theorem bestForFive :
 #print axioms reduction
 #print axioms canPass
 #print axioms boundaryMatters
+#print axioms quickRegression
+#print axioms preserveBothProfiles
 #print axioms sameVerdict
 #print axioms hiddenFailure
 #print axioms bestForFive

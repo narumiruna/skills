@@ -15,6 +15,21 @@ The function with `f 0 = 1` and `f 1 = 0` defeats the proposed removal.
 Assuming `f 0 = f 1` hides the fault unless an independent constraint actually rules it out.
 The same problem occurs when two inputs belong to the same partition of the current implementation.
 
+## Check each run profile
+
+In the shipping example, the nightly job runs all five checks.
+The PR filter selects only `below`, `responds`, and `above`.
+The replacement `combined` has no PR marker.
+
+- `reduction` proves that the three remaining checks give the same nightly verdict as the original five.
+- `quickRegression` shows why applying that reduction to both jobs loses a failure.
+  A missing response at 10 escapes the two remaining PR checks at 9 and 11.
+- `preserveBothProfiles` keeps `responds` in both jobs and merges only `fee` and `badge` in the nightly job.
+  The Boolean `full` selects the job; the proof covers both values.
+
+Confirm the runner collects those checks for each command.
+The proof does not verify CI configuration or test discovery.
+
 ## Relate the states before sharing setup
 
 When fixture states differ, define a relation between the original and proposed states.
@@ -39,3 +54,11 @@ For an order of 10, `hiddenFailure` shows how the reports differ when free shipp
 
 If both results matter, share only an immutable response and keep independent checks, or collect both results before reporting failure.
 Check this behavior with a case where both assertions fail, not just a passing run.
+
+## Separate a cost model from elapsed time
+
+`bestForFive` checks a fixed cost table, not how long CI will take.
+Suppose three serial runs measure A at 1, 1, and 4 seconds and B at 4, 1, and 1 seconds.
+Adding the per-test medians predicts 2 seconds.
+The paired totals are 5, 2, and 5 seconds, with a mean of 4 seconds.
+This misses a 3-second mean target and violates a 3-second deadline twice.
