@@ -50,19 +50,30 @@ Check every unmarked section and keep the template order among sections you reta
 For bounded edits, reviews, or action-policy changes, use only the relevant section.
 Include only verified guidance the agent needs, then replace placeholders and remove prompts, unused sections, and any `(optional)` markers from the finished guide.
 
-## Writing Rules
+## Content selection
 
-- Organize rules under descriptive `##` section headings and write each rule as a concise, enforceable, one-sentence bullet list item.
-- Name the required outcome, how to check it, and which actions need approval.
-- Require a particular method or sequence only when alternatives would violate a project constraint or change the result.
 - State each rule once in the smallest scope where it belongs.
-- Use direct wording and exact paths, commands, conditions, evidence, and stopping points.
+- Name the required outcome, how to verify it, and when to stop.
+  - Require a particular method or sequence only when alternatives would violate a project constraint or change the result.
 - Include only the scope, commands, code and test conventions, security or data limits, and collaboration or release rules that an agent needs.
+  - Refer to automated checks instead of repeating the conventions they enforce.
 - Keep product descriptions and human walkthroughs in human docs.
 - Keep examples or writing-style rules only when they encode a project requirement or prevent a demonstrated mistake.
-- Name unclear points that require a question.
-- Do not require blanket approval for safe local work.
+- Identify decisions that need clarification and actions that need approval.
+  - Do not require blanket approval for safe local work.
 
 Add automation rules only for workflows the repository uses.
 For small automation workflows, define the stage, allowed tools, required evidence, limits, and stopping point.
 State when judgment or approval must take over.
+
+## Writing style
+
+- Group rules under descriptive `##` headings.
+- Write one actionable rule per bullet, preferably in one short sentence.
+- Use plain language, active voice, and direct instructions.
+  - Prefer positive instructions when the required action is known.
+  - Reserve absolute terms such as `always` and `never` for rules without exceptions.
+- Start conditional rules with a condition the agent can observe.
+- Nest exceptions and dependent rules under the rule they qualify.
+- Use exact paths, commands, identifiers, and verification criteria.
+- Explain the reason for a constraint only when it changes how the agent should apply it.
