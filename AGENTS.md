@@ -46,9 +46,7 @@ Follow global defaults; this file contains only repository-specific additions an
 
 ## Repository structure
 
-- Keep active skills in their source roots:
-  - Global skills: `skills/<skill-name>/SKILL.md`, except for SIM skills at `skills/sim/<skill-name>/SKILL.md`.
-  - Category skills: `writing/skills/<skill-name>/SKILL.md`, with no deeper category directories.
+- Keep active skills at `skills/<skill-name>/SKILL.md`, except for SIM skills at `skills/sim/<skill-name>/SKILL.md`.
 - Use `.agents/skills` for local discovery, not as a source root.
 - Keep deprecated skills in `deprecated/skills/<skill-name>/SKILL.md`, outside active discovery.
 - Keep optional supporting material inside its skill directory under `references/`, `scripts/`, `assets/`, or `agents/`.

@@ -12,9 +12,7 @@ checkout, run:
 npx skills add narumiruna/skills/skills --global
 ```
 
-Add [project skills](#project-skills) as needed for each project.
-
-Then open Codex and run `/skills` to inspect what was installed. Invoke a skill explicitly with `$skill-name`, or describe the task normally and let Codex choose a match.
+Open Codex and run `/skills` to inspect what was installed. Invoke a skill explicitly with `$skill-name`, or describe the task normally and let Codex choose a match.
 
 ## 📦 Install
 
@@ -26,17 +24,6 @@ When using `npx skills`, install the `skills/sim/` group separately if needed.
 ```shell
 npx skills add narumiruna/skills/skills/sim --global
 ```
-
-#### Project skills
-
-To install the writing and publishing skills for one project, run this command
-from the project directory:
-
-```shell
-npx skills add narumiruna/skills/writing
-```
-
-If you used the former `optional/skills/` collection, use this command to install the writing skills.
 
 ### Local checkout with a directory symlink
 
@@ -50,8 +37,8 @@ just install
 ```
 
 This creates one symlink, `~/.agents/skills`, pointing to this checkout's entire
-`skills/` directory. GNU Stow is not required. Category collections are not
-included. Running `just install` again leaves the same link unchanged. The
+`skills/` directory. GNU Stow is not required.
+Running `just install` again leaves the same link unchanged. The
 recipes call [`scripts/manage-skills.sh`](scripts/manage-skills.sh) to manage
 the symlink.
 
@@ -91,7 +78,7 @@ location.
 ## 🧭 How To Use In Codex
 
 - Run `/skills` to inspect the installed collection.
-- Type `$review-pull-requests`, `$apply-imrad`, or another skill name to invoke one explicitly.
+- Type `$review-pull-requests`, `$refine-docs`, or another skill name to invoke one explicitly.
 - Describe the task normally and let Codex choose a matching skill.
 
 If Codex does not pick up a local skill change, restart Codex and try again.
@@ -169,25 +156,14 @@ Use `/skill:blood-cookbook` in Pi or `$blood-cookbook` in Codex.
 The former `create-agent-skills` skill is now named `write-agent-skills`.
 The former `propose-ranked-options` skill is now named `explore-and-rank`.
 
-### Category Skills
-
-Category skills live under `<category>/skills/<skill-name>/` and remain available for selective installation.
-
-#### Writing and Publishing
-
-Source: `writing/skills/`.
-
-| Skill | Use it for |
-| --- | --- |
-| `apply-imrad` | Evidence-traceable IMRaD fit checks, reviews, transformations, and drafts. |
-
 ## 🗄️ Deprecated Skills
 
-Retired skills are kept in `./deprecated/` for reference. `npx skills add`
-does not discover them.
+Retired skills are kept in `deprecated/skills/` for reference. `npx skills add`
+excludes them by default.
 
 | Skill | Notes |
 | --- | --- |
+| `apply-imrad` | Legacy workflow for assessing IMRaD fit and reviewing, restructuring, or drafting evidence-based IMRaD documents. |
 | `calibrate-writing-style` | Legacy interview for refining English and Taiwan Traditional Chinese writing-style prompts. Use [`explore-and-rank`](skills/explore-and-rank/SKILL.md) to propose and rank alternative phrasings. |
 | `rex-pi-agents` | Legacy workflow for managing Pi agents in Rex panes, including from WSL. |
 | `give-language-feedback` | Legacy workflow for offering one grammar or wording tip alongside the main task without an explicit request. |

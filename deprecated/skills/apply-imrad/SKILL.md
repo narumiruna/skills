@@ -1,9 +1,13 @@
 ---
 name: apply-imrad
-description: Decide whether IMRaD fits, review an IMRaD draft, transform mixed material into IMRaD, or draft a new evidence-traceable IMRaD output without fabricating results.
+description: Deprecated internal reference for assessing whether IMRaD fits and for reviewing, restructuring, or drafting evidence-based IMRaD documents.
+metadata:
+  internal: true
 ---
 
-# Applying IMRaD
+# Applying IMRaD (Deprecated Reference)
+
+This workflow is excluded from active discovery and retained for reference.
 
 Use IMRaD only when a clear question, a real or responsibly inferable method, results or explicitly non-empirical outputs, and interpretation all exist. Do not force it onto simple explanations, tutorials, brainstorming, or style-only edits.
 
