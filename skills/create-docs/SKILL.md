@@ -13,7 +13,7 @@ Use the document type the user requests, or choose one by the outcome they need.
 | --- | --- | --- |
 | Explain how a system or subsystem is organized and how its components interact | [Architecture overview](assets/architecture.md) | `docs/architecture/<topic>.md` |
 | Preserve a specific architecture decision and why it was made | [ADR](assets/adr.md) | `docs/decisions/NNNN-title-with-dashes.md` |
-| Propose a change and ask reviewers for feedback | [RFC](assets/rfc.md) | `docs/rfc/<topic>.md` |
+| Propose a change and ask reviewers for feedback | [RFC](assets/rfc.md) | `docs/rfc/NNNN-title-with-dashes.md` |
 | Define a user problem, product requirements, and how to verify them | [PRD](assets/prd.md) | `docs/prd/<topic>.md` |
 | Assess whether a proposed solution can meet technical requirements under the given constraints | [Technical feasibility assessment](assets/technical-feasibility.md) | `docs/feasibility/<topic>.md` |
 | Explain what a project or package does and help a reader get started | [README](assets/readme.md) | `README.md` at the project or package root |
@@ -39,7 +39,7 @@ For a copy, use a distinct destination.
 
 Use the default output only when neither the user nor the project specifies one.
 For the default architecture path, use a lowercase `<topic>`.
-For the default ADR path, use the next four-digit number (start at `0001`) and a lowercase title with hyphens.
+For the default ADR and RFC paths, use the next four-digit number in the destination directory (start at `0001`) and a lowercase title with hyphens.
 
 ## Create the document
 
