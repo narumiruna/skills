@@ -74,9 +74,10 @@ Report the exact tool, authentication, permission, or validation blocker if deli
    If reuse would republish unrelated changes or overwrite work, explain the conflict and ask for a safe destination.
 
 2. Implement each authorized fix on the selected branch.
+   Apply the `review-changes` delivery rules separately to each push and PR creation, carrying forward explicit exceptions for the actions they cover.
    Run applicable validation, then commit and push as authorized.
-   Apply the `review-changes` delivery rules before each push and PR, carrying forward explicit check or review exceptions.
-3. Open or update the authorized publication target when fixes were implemented.
+   Pushing fixes to an existing PR does not trigger independent review.
+3. After verifying the push, confirm the existing PR includes the fixes or open the authorized follow-up PR.
 4. Reply to each thread with the outcome and evidence for that reviewer.
    If a proposed fix would cause a regression, explain the failing case and address any valid underlying concern.
    Keep the full review ledger out of individual replies.

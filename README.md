@@ -95,14 +95,16 @@ Use `/skill:<name>` to invoke a skill with arguments:
 
 ## Explicit instructions and defaults
 
-By default, [`review-changes`](skills/review-changes/SKILL.md#independent-review) allows up to 3 independent reviews and 2 automatic fix rounds per delivery.
+[`review-changes`](skills/review-changes/SKILL.md#delivery-rules) checks the commit before a push and verifies the remote branch afterward.
+Pushing does not trigger review, even when the branch has an open PR.
+By default, independent review runs after any required push and before opening a PR (including a draft) or marking a draft ready.
+The [review cycle](skills/review-changes/SKILL.md#independent-review) allows up to 3 independent reviews and 2 automatic fix rounds per delivery.
 Automatic fixes include Minor findings only for the first review.
 From the second review onward, Minor findings are reported but do not block delivery.
 If Critical or Major findings remain at the limit, delivery stops.
 
 Name the action and target when changing a workflow default.
-For example, “push this branch and open a PR without review” skips independent review for both actions, not checks.
-“Open this PR without review” does not skip review for a push.
+For example, “open a draft PR without review” skips independent review for opening the draft, not checks or review when marking it ready.
 Skills pass these instructions through handoffs without treating them as permission for unrelated work.
 Mandatory repository and platform rules still apply.
 Skipped checks, unverified results and user-accepted risks are reported separately from successful verification.
@@ -125,7 +127,7 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `configure-ghostty` | Configuring, validating, diagnosing, and operating Ghostty with version-aware file, keybinding, runtime, and launch guidance. General explanations and standalone examples do not require access to your settings. |
 | `create-docs` | Creating a new architecture overview (`docs/architecture/<topic>.md`), ADR, RFC, PRD, technical feasibility assessment, project `README.md`, glossary (`docs/glossary.md`), contributor guide (`CONTRIBUTING.md`), Jira Task draft, issue draft, or pull request draft from a Markdown template. Replacement, a separate copy, or publication requires an explicit request. |
 | `eli5` | Short explanations with no assumed background, including “explain like I’m five” requests or requests for the gist. Leads with one compact visual, then gives the main answer in plain language and uses short steps when needed. |
-| `execute-plans` | Executing the authorized phases of a plan on a focused branch. Resumes on the same branch after verifying prior work. By default, runs local checks, obtains independent review, pushes and opens a PR. Honors explicit limits and exceptions for each action. Later phases stay in the plan. Use `write-plans` to draft or track plans. |
+| `execute-plans` | Executing the authorized phases of a plan on a focused branch. Resumes on the same branch after verifying prior work. By default, runs local checks, pushes the checked commit, then obtains independent review before opening a PR. Honors explicit limits and exceptions for each action. Later phases stay in the plan. Use `write-plans` to draft or track plans. |
 | `explore-and-rank` | Finding improvements, ranking your proposals, or choosing a plan goal. Explores independent areas for improvement by default and ranks options out of 100 for each decision. When HTML helps, one preview shows all groups and keeps each design separate from the `minimalist` shell. The [preview builder](skills/explore-and-rank/references/preview.md) bundles color palettes, sliders and decisions in one offline HTML file. Choose a recommendation as is or fine-tune relevant values live. Copy decisions with exact changes back to chat or request new options for one group without losing the others. |
 | `improve-agent-harnesses` | Testing and automatically applying measured improvements to skills under `~/.agents/skills/`, including itself, on request or after a reproducible skill failure. Use `write-agent-skills` for direct edits without optimization trials. |
 | `lean-find-bugs` | Finding internal contradictions in a file or directory (default: the current working directory). Confirmed findings require both a Lean 4 proof and a replay in the original program. Request unverified leads separately. |
@@ -139,7 +141,7 @@ The two Self-Improvement Memory (SIM) skills are grouped under `skills/sim/`.
 | `refine-docs` | Polishing wording, reorganizing sections, or removing repeated ideas within or across specified documents (Markdown by default), without changing meaning or verifying claims against code. |
 | [`refine-uiux`](skills/refine-uiux/SKILL.md) | Finding what gets in the way in an existing app, web flow, or terminal UI (TUI), then making small fixes or showing comparable samples. You can request source-based edits without a walkthrough; runtime behavior stays unverified. |
 | `resolve-github-issues` | Investigating GitHub issues, planning and handing off implementation, then verifying the outcome. Ask to implement directly to skip the plan approval pause. Issue work stays local and uncommitted until you request delivery. Replays of local fixes exclude unrelated edits. Asking to open a PR includes the commits and push needed for that PR. |
-| [`review-changes`](skills/review-changes/SKILL.md) | Reviewing changes on request or before pushing a branch change, opening a PR (including a draft), or marking a draft ready. Delivery includes minimal safe fixes for blocking checks and independent review by default. You can request an exception for a specific action. Review-only requests stay read-only. |
+| [`review-changes`](skills/review-changes/SKILL.md) | Reviewing changes on request and verifying branch pushes without triggering review. By default, independent review runs before opening a PR (including a draft) or marking a draft ready. Delivery includes minimal safe fixes for blocking checks. You can request an exception for a specific action. Review-only requests stay read-only. |
 | `review-pull-requests` | Read-only PR assessments and merge verdicts with pinned commits, base/head bug reproduction, impact, risks, and verification. Explicitly requested follow-up runs after the verdict. |
 | [`rex-wsl`](skills/rex-wsl/SKILL.md) | Controlling Windows-hosted Rex from WSL with `rex.exe`, including opening Pi in a split, sending prompts, and verifying terminal output. |
 | `show-diff` | Comparing subjects or repository changes, even without a diff request. Chooses a Git-style summary, table, or Mermaid diagram, with versioned format preferences by comparison type. Shows the actual patch on request when available. |

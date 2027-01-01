@@ -1,6 +1,6 @@
 ---
 name: execute-plans
-description: Execute an implementation plan identified in the current conversation on a focused branch. Run local checks and independent review before pushing by default. Honor explicit delivery limits and exceptions, then open a PR unless excluded.
+description: Execute an implementation plan identified in the current conversation on a focused branch. By default, run local checks, push the checked commit, then obtain independent review before opening a PR. Honor explicit delivery limits and exceptions.
 ---
 
 # Execute Plans
@@ -80,26 +80,26 @@ Verify the exact version, source revision, destination and applicable release re
    For local edits without commit permission, run the applicable checks on the working-tree changes and report them without staging or delivering.
 5. For an authorized push or PR, load `review-changes` and apply its **Delivery rules** separately to each action.
    Run the focused and required checks on the exact commit, even for a local-only commit.
-   Skip a check or review only if the user's explicit exception covers this commit and action.
+   Skip a required check or review only if the user's explicit exception covers this commit and action.
    Use the same working tree, committed source and documented prerequisites.
    This is separate from the reviewer's sandboxed reproduction and fix verification.
    - If unrelated changes or local artifacts would affect the checks, or a check needs a separate working tree, ask how to proceed unless the user already approved a suitable validation location.
      Approval to validate elsewhere does not authorize implementation there.
      After validation, remove only the disposable copy created for this task with the user's approval.
    - Tie results to the commit checked and report them in the PR rather than changing the plan just to add a commit ID.
-6. When independent review applies, give a separate reviewer the plan scope, pinned base and head, working-tree restrictions, check results and any exceptions.
-   Wait for the verdict and follow the `review-changes` rules for fixes, deferred findings and delivery.
+6. For an authorized push, recheck the local commit and destination, push only the checked commit and verify the remote head.
+   A push does not trigger independent review.
+7. Before opening an authorized PR, apply the independent review rules in `review-changes` to the verified base and remote head.
+   When review applies, give a separate reviewer the plan scope, pinned comparison, working-tree restrictions, check results and any exceptions.
+   Wait for the verdict and follow the rules for fixes and deferred findings.
    Self-review and passing tests are not independent approval.
-   Repeat steps 5 and 6 for each new commit, including plan tracking and CI fixes, without resetting the round counts.
-   If a required review or fix is blocked or would exceed the limits, stop before publication and report the remaining work.
-7. Deliver only the pinned commit that meets the applicable requirements for that action.
-   Recheck the base, head and destination before pushing.
-   After an authorized push, verify the remote commit.
-   Open a PR only when authorized, against the verified base and remote head.
+   Repeat steps 5–7 for each new commit, including plan tracking and CI fixes, without resetting the round counts.
+   If a required review or fix is blocked or would exceed the limits, stop before opening the PR and report the remaining work.
+   Open the PR against the verified base and remote head.
    Explain the behavior change, verification evidence, and remaining risks or unverified paths for reviewers.
    Omit private planning notes and local handoff details.
    Use closing keywords only for resolved issues, such as `Closes #123`; link unresolved issues without them.
-8. For a new or updated PR, verify the PR comparison as specified in `review-changes`.
+8. After opening a PR, verify the PR comparison as specified in `review-changes`.
    Apply the same delivery rules to remote checks and any subsequent fixes.
    Report the commits, check results, any remaining risks or unverified paths, and the PR URL if applicable.
 
