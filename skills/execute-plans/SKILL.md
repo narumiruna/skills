@@ -1,6 +1,6 @@
 ---
 name: execute-plans
-description: Execute an implementation plan identified in the current conversation on a focused branch. By default, run local checks, push the checked commit, then obtain independent review before opening a PR. Honor explicit delivery limits and exceptions.
+description: Execute an implementation plan identified in the current conversation on a focused branch. By default, run local checks, push the checked commit and open a PR without independent review. Honor explicit delivery limits and exceptions.
 ---
 
 # Execute Plans
@@ -82,19 +82,19 @@ Verify the exact version, source revision, destination and applicable release re
    Run the focused and required checks on the exact commit, even for a local-only commit.
    Skip a required check or review only if the user's explicit exception covers this commit and action.
    Use the same working tree, committed source and documented prerequisites.
-   This is separate from the reviewer's sandboxed reproduction and fix verification.
+   If a reviewer is involved, keep these checks separate from the reviewer's sandboxed reproduction and fix verification.
    - If unrelated changes or local artifacts would affect the checks, or a check needs a separate working tree, ask how to proceed unless the user already approved a suitable validation location.
      Approval to validate elsewhere does not authorize implementation there.
      After validation, remove only the disposable copy created for this task with the user's approval.
    - Tie results to the commit checked and report them in the PR rather than changing the plan just to add a commit ID.
 6. For an authorized push, recheck the local commit and destination, push only the checked commit and verify the remote head.
-   A push does not trigger independent review.
-7. Before opening an authorized PR, apply the independent review rules in `review-changes` to the verified base and remote head.
-   When review applies, give a separate reviewer the plan scope, pinned comparison, working-tree restrictions, check results and any exceptions.
-   Wait for the verdict and follow the rules for fixes and deferred findings.
-   Self-review and passing tests are not independent approval.
-   Repeat steps 5–7 for each new commit, including plan tracking and CI fixes, without resetting the round counts.
-   If a required review or fix is blocked or would exceed the limits, stop before opening the PR and report the remaining work.
+   Neither pushing nor opening a PR triggers independent review.
+7. Before opening an authorized PR, pin the comparison as specified in `review-changes`.
+   If the user explicitly requests review before this action or a mandatory rule requires it, follow **Independent review** in `review-changes`:
+   - Give the reviewer the plan scope, pinned comparison, working-tree restrictions, check results and any exceptions.
+   - Wait for the verdict and follow the rules for fixes, round limits and deferred findings.
+
+   Repeat steps 5–7 for each new commit, including plan tracking and CI fixes, without resetting any review counts.
    Open the PR against the verified base and remote head.
    Explain the behavior change, verification evidence, and remaining risks or unverified paths for reviewers.
    Omit private planning notes and local handoff details.
